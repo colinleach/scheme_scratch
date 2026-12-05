@@ -1,0 +1,852 @@
+{
+  "language": "Scheme",
+  "slug": "scheme",
+  "active": true,
+  "status": {
+    "concept_exercises": false,
+    "test_runner": true,
+    "representer": false,
+    "analyzer": false
+  },
+  "blurb": "Programming languages should be designed not by piling feature on top of feature, but by removing the weaknesses and restrictions that make additional features appear necessary.",
+  "version": 3,
+  "online_editor": {
+    "indent_style": "space",
+    "indent_size": 2,
+    "highlightjs_language": "scheme"
+  },
+  "test_runner": {
+    "average_run_time": 1
+  },
+  "files": {
+    "solution": [
+      "%{kebab_slug}.scm"
+    ],
+    "test": [
+      "test.scm",
+      "test-util.ss"
+    ],
+    "example": [
+      ".meta/example.scm"
+    ],
+    "exemplar": [
+      ".meta/exemplar.scm"
+    ]
+  },
+  "exercises": {
+    "practice": [
+      {
+        "slug": "accumulate",
+        "name": "Accumulate",
+        "uuid": "9c4c95d1-bd65-4663-9bc7-b48210a6f485",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 1,
+        "status": "deprecated",
+        "topics": [
+          "list"
+        ]
+      },
+      {
+        "slug": "armstrong-numbers",
+        "name": "Armstrong Numbers",
+        "uuid": "84e07f6a-ee1e-4874-b73a-de27f5c09bb6",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 1,
+        "topics": [
+          "math"
+        ]
+      },
+      {
+        "slug": "collatz-conjecture",
+        "name": "Collatz Conjecture",
+        "uuid": "dbab5247-54d1-4830-a159-655397bd91e4",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 1,
+        "topics": [
+          "math",
+          "recursion"
+        ]
+      },
+      {
+        "slug": "hello-world",
+        "name": "Hello World",
+        "uuid": "f2936612-edc4-44f9-a403-c60f7c6486e4",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 1,
+        "topics": [
+          "warmup"
+        ]
+      },
+      {
+        "slug": "robot-name",
+        "name": "Robot Name",
+        "uuid": "62a5a71c-a9eb-416b-809c-c862a4828e8b",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 1,
+        "status": "deprecated"
+      },
+      {
+        "slug": "acronym",
+        "name": "Acronym",
+        "uuid": "72567f88-e651-4537-99dc-e53760ed2ff1",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 2,
+        "topics": [
+          "string"
+        ]
+      },
+      {
+        "slug": "darts",
+        "name": "Darts",
+        "uuid": "932323e0-8fb3-4539-96eb-d6cb8ce785e3",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 2
+      },
+      {
+        "slug": "eliuds-eggs",
+        "name": "Eliud's Eggs",
+        "uuid": "f7ab1c26-e756-46e2-9670-57746f7ebd1c",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 2
+      },
+      {
+        "slug": "leap",
+        "name": "Leap",
+        "uuid": "b94548df-3b35-4ce1-80c7-36179d2b3b86",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 2,
+        "topics": [
+          "conditionals",
+          "control_flow"
+        ]
+      },
+      {
+        "slug": "line-up",
+        "name": "Line Up",
+        "uuid": "a2867201-40f7-42e5-b735-3f4dfb19812e",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 2
+      },
+      {
+        "slug": "octal",
+        "name": "Octal",
+        "uuid": "19cec98f-1fca-4bde-9000-75db12f5416e",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 2,
+        "status": "deprecated",
+        "topics": [
+          "conditionals",
+          "loop",
+          "math",
+          "string"
+        ]
+      },
+      {
+        "slug": "pangram",
+        "name": "Pangram",
+        "uuid": "511b0c8b-0dee-43a5-b107-a08fc8ea0103",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 2,
+        "topics": [
+          "string"
+        ]
+      },
+      {
+        "slug": "queen-attack",
+        "name": "Queen Attack",
+        "uuid": "c38e9025-4b47-41ef-a91a-5ca9cca2a91f",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 2,
+        "topics": [
+          "chess"
+        ]
+      },
+      {
+        "slug": "rna-transcription",
+        "name": "RNA Transcription",
+        "uuid": "26bf9c24-ba92-473e-9270-8964f1bf71f2",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 2,
+        "topics": [
+          "string"
+        ]
+      },
+      {
+        "slug": "roman-numerals",
+        "name": "Roman Numerals",
+        "uuid": "f1159ca1-8639-4519-8f96-a7f26a536f7e",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 2,
+        "topics": [
+          "conditionals",
+          "loop",
+          "string"
+        ]
+      },
+      {
+        "slug": "space-age",
+        "name": "Space Age",
+        "uuid": "c6bfaef2-89b4-4bf2-826e-c19a2038c169",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 2
+      },
+      {
+        "slug": "square-root",
+        "name": "Square Root",
+        "uuid": "86870e6e-65a3-4f63-b7d1-7e0db2837580",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 2
+      },
+      {
+        "slug": "strain",
+        "name": "Strain",
+        "uuid": "703df259-b73e-422a-a175-15d065598f61",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 2,
+        "topics": [
+          "conditionals",
+          "control_flow",
+          "list"
+        ]
+      },
+      {
+        "slug": "sum-of-multiples",
+        "name": "Sum of Multiples",
+        "uuid": "5cc081d8-1e48-4a42-8473-9a5f231f6012",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 2,
+        "topics": [
+          "math"
+        ]
+      },
+      {
+        "slug": "triangle",
+        "name": "Triangle",
+        "uuid": "d3ee5c3d-1d5e-4843-b390-e83d72615ea7",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 2,
+        "topics": [
+          "conditionals"
+        ]
+      },
+      {
+        "slug": "trinary",
+        "name": "Trinary",
+        "uuid": "05159700-b0d9-4d05-8ed3-9b461adbae35",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 2,
+        "status": "deprecated",
+        "topics": [
+          "conditionals",
+          "math"
+        ]
+      },
+      {
+        "slug": "binary-search",
+        "name": "Binary Search",
+        "uuid": "38ebcac5-4080-41e2-ba80-d809c4a637ac",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 3,
+        "topics": [
+          "search",
+          "vector"
+        ]
+      },
+      {
+        "slug": "difference-of-squares",
+        "name": "Difference of Squares",
+        "uuid": "a3c7a4d2-ba08-47c9-a88e-2311ad02d945",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 3,
+        "topics": [
+          "list",
+          "math"
+        ]
+      },
+      {
+        "slug": "grains",
+        "name": "Grains",
+        "uuid": "397d9cfc-43f9-4c57-bc55-5c94ae8f532e",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 3,
+        "topics": [
+          "math"
+        ]
+      },
+      {
+        "slug": "hamming",
+        "name": "Hamming",
+        "uuid": "ce513303-471b-459a-bcf1-6c69f4d83ae7",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 3,
+        "topics": [
+          "list"
+        ]
+      },
+      {
+        "slug": "isbn-verifier",
+        "name": "ISBN Verifier",
+        "uuid": "0fc38aaf-9c2c-443d-9137-4d181bfa82bc",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
+        "slug": "kindergarten-garden",
+        "name": "Kindergarten Garden",
+        "uuid": "77573e43-b169-4302-9482-856a68179b52",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
+        "slug": "luhn",
+        "name": "Luhn",
+        "uuid": "44dc7279-4295-49f2-9619-6f691dc5a9fe",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
+        "slug": "nucleotide-count",
+        "name": "Nucleotide Count",
+        "uuid": "d72cf2c3-9f30-4df1-a69b-04c638bb2426",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 3,
+        "topics": [
+          "hashtable",
+          "string"
+        ]
+      },
+      {
+        "slug": "protein-translation",
+        "name": "Protein Translation",
+        "uuid": "cc1f3b87-9ec0-483b-8524-7b31939b4b25",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
+        "slug": "rotational-cipher",
+        "name": "Rotational Cipher",
+        "uuid": "067ff4f0-df23-4a48-842c-65e375361f2b",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 3,
+        "topics": [
+          "cipher",
+          "string"
+        ]
+      },
+      {
+        "slug": "scrabble-score",
+        "name": "Scrabble Score",
+        "uuid": "5b44ccd4-b1f4-4b86-89c8-f1dec5905ccb",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 3,
+        "topics": [
+          "list",
+          "string"
+        ]
+      },
+      {
+        "slug": "secret-handshake",
+        "name": "Secret Handshake",
+        "uuid": "07358264-42fa-4075-b760-0d8f2ee4efab",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
+        "slug": "series",
+        "name": "Series",
+        "uuid": "a91b4d6d-db4f-4937-b3ef-2b8c915e908b",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
+        "slug": "two-fer",
+        "name": "Two Fer",
+        "uuid": "3ecc2d1c-55e0-45c9-ba35-57d7d8cfd51e",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 3,
+        "topics": [
+          "control_flow",
+          "string"
+        ]
+      },
+      {
+        "slug": "all-your-base",
+        "name": "All Your Base",
+        "uuid": "98e611af-92d5-4cd2-ab13-b4443a6c0409",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 4
+      },
+      {
+        "slug": "anagram",
+        "name": "Anagram",
+        "uuid": "c550055c-4bd5-478b-8e91-94347a314aef",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 4,
+        "topics": [
+          "list",
+          "string"
+        ]
+      },
+      {
+        "slug": "atbash-cipher",
+        "name": "Atbash Cipher",
+        "uuid": "82169e85-3938-48da-ada9-7394adadc57a",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 4,
+        "topics": [
+          "cipher",
+          "string"
+        ]
+      },
+      {
+        "slug": "bob",
+        "name": "Bob",
+        "uuid": "4cf6697c-ad9e-426c-a2d8-6c3695812421",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 4,
+        "topics": [
+          "string"
+        ]
+      },
+      {
+        "slug": "diamond",
+        "name": "Diamond",
+        "uuid": "5c94691e-9d3e-412a-bea5-55a7f03669b8",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 4
+      },
+      {
+        "slug": "house",
+        "name": "House",
+        "uuid": "e1c83abd-5036-411b-b8b5-055e8882e021",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 4
+      },
+      {
+        "slug": "largest-series-product",
+        "name": "Largest Series Product",
+        "uuid": "b0f98043-6fea-4ffe-9e2f-51f977ff72ed",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 4
+      },
+      {
+        "slug": "nth-prime",
+        "name": "Nth Prime",
+        "uuid": "78e6a985-9001-4ac5-b1c9-708fd83e5523",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 4
+      },
+      {
+        "slug": "pascals-triangle",
+        "name": "Pascal's Triangle",
+        "uuid": "d5caff8b-ffaa-4055-9bb9-7d31a4480956",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 4,
+        "topics": [
+          "list",
+          "math",
+          "recursion"
+        ]
+      },
+      {
+        "slug": "phone-number",
+        "name": "Phone Number",
+        "uuid": "8ed74044-2361-459e-aca5-abd73ed5c1cb",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 4,
+        "topics": [
+          "string"
+        ]
+      },
+      {
+        "slug": "proverb",
+        "name": "Proverb",
+        "uuid": "328601fc-c321-40ed-a123-d6be3a9d9d3f",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 4
+      },
+      {
+        "slug": "raindrops",
+        "name": "Raindrops",
+        "uuid": "9f13b913-a650-4cbf-a392-4b5614e1aa2a",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 4
+      },
+      {
+        "slug": "twelve-days",
+        "name": "Twelve Days",
+        "uuid": "802ff283-0554-4589-b52e-df3c4017cb77",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 4
+      },
+      {
+        "slug": "word-count",
+        "name": "Word Count",
+        "uuid": "9460b65d-dc80-4a95-8782-b395d2cc979e",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 4,
+        "topics": [
+          "hashtable",
+          "parsing",
+          "string"
+        ]
+      },
+      {
+        "slug": "yacht",
+        "name": "Yacht",
+        "uuid": "633c88ee-6d64-4d16-af16-a68d32607454",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 4
+      },
+      {
+        "slug": "change",
+        "name": "Change",
+        "uuid": "6f2d8731-2c2c-4faa-a9bf-11f785c2e5bc",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 5,
+        "topics": [
+          "dynamic_programming",
+          "graph",
+          "recursion"
+        ]
+      },
+      {
+        "slug": "crypto-square",
+        "name": "Crypto Square",
+        "uuid": "02758233-adad-43c6-9a63-114a696169ad",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 5
+      },
+      {
+        "slug": "food-chain",
+        "name": "Food Chain",
+        "uuid": "4f7eea63-2cda-401c-af8c-b5007e5baffe",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 5
+      },
+      {
+        "slug": "list-ops",
+        "name": "List Ops",
+        "uuid": "903374d2-8155-4fe3-bf90-5b6359c7b5cc",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 5
+      },
+      {
+        "slug": "matching-brackets",
+        "name": "Matching Brackets",
+        "uuid": "fa78d295-adc0-41ae-bfe2-4a6eb8c40f9d",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 5,
+        "topics": [
+          "fold",
+          "parsing",
+          "stack",
+          "string"
+        ]
+      },
+      {
+        "slug": "perfect-numbers",
+        "name": "Perfect Numbers",
+        "uuid": "68a1d62a-fc10-41f4-9960-ebebc099404b",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 5,
+        "topics": [
+          "math"
+        ]
+      },
+      {
+        "slug": "pig-latin",
+        "name": "Pig Latin",
+        "uuid": "4726ece6-2522-4fa4-bf0e-631f858730a0",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 5
+      },
+      {
+        "slug": "prime-factors",
+        "name": "Prime Factors",
+        "uuid": "e9f82c77-fde0-41fd-a0b6-e459bd3b71d9",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 5,
+        "topics": [
+          "math"
+        ]
+      },
+      {
+        "slug": "pythagorean-triplet",
+        "name": "Pythagorean Triplet",
+        "uuid": "18d7f4b0-039f-4e05-8c56-2f2807b285f7",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 5
+      },
+      {
+        "slug": "run-length-encoding",
+        "name": "Run-Length Encoding",
+        "uuid": "33c52440-1ce2-488c-af9a-17a30278203d",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 5
+      },
+      {
+        "slug": "state-of-tic-tac-toe",
+        "name": "State of Tic-Tac-Toe",
+        "uuid": "77d5b2d7-51de-4a79-8bf9-2bb7e0536909",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 5
+      },
+      {
+        "slug": "variable-length-quantity",
+        "name": "Variable Length Quantity",
+        "uuid": "92e21ff9-b967-4a75-86fb-db41c0848563",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 5
+      },
+      {
+        "slug": "affine-cipher",
+        "name": "Affine Cipher",
+        "uuid": "c8969b0a-232a-4c88-ab2a-0047e8b4b6d0",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 6,
+        "topics": [
+          "cipher",
+          "math",
+          "string"
+        ]
+      },
+      {
+        "slug": "flower-field",
+        "name": "Flower Field",
+        "uuid": "71385dd7-c040-448a-ad31-513061e6902e",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 6
+      },
+      {
+        "slug": "intergalactic-transmission",
+        "name": "Intergalactic Transmission",
+        "uuid": "1b64e8eb-d90d-422a-a9ba-611387ae6c28",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 6
+      },
+      {
+        "slug": "palindrome-products",
+        "name": "Palindrome Products",
+        "uuid": "23ddbe9b-ea40-4cd2-ab48-5bd7feb1456e",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 6
+      },
+      {
+        "slug": "rail-fence-cipher",
+        "name": "Rail Fence Cipher",
+        "uuid": "bdf916cf-995e-4121-b306-7dc1c52e28fe",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 6
+      },
+      {
+        "slug": "say",
+        "name": "Say",
+        "uuid": "64ac47fe-68cb-41fa-ae67-cf21077fbd55",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 6
+      },
+      {
+        "slug": "sieve",
+        "name": "Sieve",
+        "uuid": "732e4c98-675d-4b67-b672-37ef9c848733",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 6,
+        "topics": [
+          "bits",
+          "math",
+          "vector"
+        ]
+      },
+      {
+        "slug": "transpose",
+        "name": "Transpose",
+        "uuid": "f2dc14e3-89e9-4942-80b6-6578b7a7f71b",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 6,
+        "topics": [
+          "list"
+        ]
+      },
+      {
+        "slug": "book-store",
+        "name": "Book Store",
+        "uuid": "522cbd0e-3e3d-48cf-8da3-cf977128140b",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 7
+      },
+      {
+        "slug": "rectangles",
+        "name": "Rectangles",
+        "uuid": "3911d784-a82c-44d7-9bf9-840d5dd8050a",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 7
+      },
+      {
+        "slug": "connect",
+        "name": "Connect",
+        "uuid": "d7d65f65-230f-4192-81bd-8e5b3fb7b799",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 8
+      },
+      {
+        "slug": "dominoes",
+        "name": "Dominoes",
+        "uuid": "74d2e1de-66c8-4ce7-b86e-7f3004ed232a",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 8
+      },
+      {
+        "slug": "forth",
+        "name": "Forth",
+        "uuid": "09cb9d2b-3a04-4685-95d5-10fe0128be8f",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 8,
+        "topics": [
+          "interpreter",
+          "language",
+          "stack_machine"
+        ]
+      },
+      {
+        "slug": "knapsack",
+        "name": "Knapsack",
+        "uuid": "96f2a7e3-1283-4fca-944d-8cf2fe463c56",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 8,
+        "topics": [
+          "dynamic_programming",
+          "optimization",
+          "search"
+        ]
+      },
+      {
+        "slug": "wordy",
+        "name": "Wordy",
+        "uuid": "5acf1a4c-78d8-40d6-8eac-149c5f8caa35",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 8
+      }
+    ]
+  },
+  "key_features": [
+    {
+      "title": "Compact",
+      "content": "Scheme supplies a small number of general-purpose features.",
+      "icon": "small"
+    },
+    {
+      "title": "Functional",
+      "content": "Inspired by lambda calculus, scopes and loops are expressed by defining and calling functions.",
+      "icon": "functional"
+    },
+    {
+      "title": "Suitable for embedding",
+      "content": "Some applications use Scheme as their extension language.",
+      "icon": "embeddable"
+    },
+    {
+      "title": "S-expressions",
+      "content": "Both source code and data are expressed using nested lists.",
+      "icon": "homoiconic"
+    },
+    {
+      "title": "Numeric tower",
+      "content": "Scheme supports exact and inexact numbers.",
+      "icon": "scientific"
+    },
+    {
+      "title": "Hygienic macros",
+      "content": "Scheme supports hygienic macros, allowing the syntax to be extended reliably.",
+      "icon": "extensible"
+    }
+  ],
+  "tags": [
+    "execution_mode/interpreted",
+    "paradigm/functional",
+    "platform/linux",
+    "platform/mac",
+    "platform/windows",
+    "runtime/language_specific",
+    "typing/dynamic",
+    "typing/strong",
+    "used_for/scripts"
+  ]
+}

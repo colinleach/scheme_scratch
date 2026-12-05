@@ -1,0 +1,26 @@
+{
+  "authors": [
+    "pminten",
+    "colinleach"
+  ],
+  "contributors": [
+    "canweriotnow",
+    "cyborgsphinx",
+    "guygastineau",
+    "jitwit",
+    "kytrinyx"
+  ],
+  "files": {
+    "solution": [
+      "list-ops.scm"
+    ],
+    "test": [
+      "test.scm",
+      "test-util.ss"
+    ],
+    "example": [
+      ".meta/example.scm"
+    ]
+  },
+  "blurb": "Implement basic list operations."
+}

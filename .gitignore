@@ -1,0 +1,15 @@
+.DS_Store
+*.log
+.#*
+_build/*
+closet/track-configs.fasl
+closet/json/*
+*~
+*.html
+ci
+problem-specifications/*
+bin/configlet
+
+.idea/
+
+CLAUDE.md
