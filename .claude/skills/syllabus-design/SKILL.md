@@ -30,8 +30,8 @@ These are enforced by `bin/configlet lint` or are track policy:
 - Each exercise must be solvable with its own concept plus those up its prerequisite chain.
 
 The 1:1 rule makes the start of the syllabus harder to design: `conditionals` and `numbers` tend to compete for which comes first.
-Show where the choice comes up and state the trade-off, rather than settling it silently.
-It is listed under **Open questions** in the roadmap until the user decides.
+The roadmap records the user's provisional choice (Julia's order: `numbers` and `booleans` side by side, then `conditionals`) under **Open questions**.
+The user may revisit it; don't change it without asking.
 
 ## Scheme-specific constraints
 

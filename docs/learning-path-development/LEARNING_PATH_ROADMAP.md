@@ -17,7 +17,11 @@ The `add-concept` and `add-concept-exercise` skills read it.
 
 ## Open questions
 
-- Whether `conditionals` or `numbers` comes first after `basics` has not been decided.
+- **`conditionals` versus `numbers` (provisionally decided, 2026-12-06)**: following Julia, `numbers` and `booleans` both depend only on `basics`, and `conditionals` depends on both.
+  The cost is that the `numbers` exercise cannot use any branching.
+  The user may revisit this once more exercises exist.
+- **Strings without search (decided, 2026-12-06)**: R6RS has no procedure to search inside a string (`string-contains` and `string-index` are Guile-only, and unbound in Chez).
+  The `strings` exercise is adapted so that text is found at positions worked out from `string-length`, rather than by searching.
 
 ## Concepts
 
@@ -29,3 +33,149 @@ A ✅ marks a concept whose docs and exercise both exist.
 - **Teaches**: Prefix-notation expressions, `+`, `-`, `*` and `/` on integers, `define` for top-level values and for procedures, implicit return of the last expression, naming conventions, `(import (rnrs))`, and `;` comments.
 - **Concept Exercise**: *Lasagna* (`lasagna`, existing story, forked from `julia/lasagna`): compute preparation, remaining and total cooking times with simple procedures.
 - **Note**: The stub has only comments, because this concept teaches how to define a procedure; later exercises define every name with an `'implement-me!` placeholder.
+
+### `numbers`
+
+- **Prerequisites**: `basics`
+- **Teaches**: Exact integers and fractions versus inexact decimals, `exact` and `inexact`, `floor`, `ceiling`, `round` and `truncate`, `div` and `mod` (and how they differ from C-like `/` and `%` on negative numbers), `abs`, `min`, `max`, `expt` and `sqrt`.
+- **Concept Exercise**: *Currency Exchange* (`currency-exchange`, existing story, from `julia/currency-exchange`): work out exchanged values, numbers of bills and leftovers.
+- **Note**: The exercise must not need `if` or `cond`, since `conditionals` comes later.
+
+### `booleans`
+
+- **Prerequisites**: `basics`
+- **Teaches**: `#t` and `#f`, `and`, `or` and `not`, and the rule that only `#f` counts as false.
+- **Concept Exercise**: *Annalyn's Infiltration* (`annalyns-infiltration`, existing story, from `julia/annalyns-infiltration`): decide which rescue actions are possible from boolean flags.
+
+### `conditionals`
+
+- **Prerequisites**: `numbers`, `booleans`
+- **Teaches**: Numeric comparisons (`=`, `<`, `>`, `<=`, `>=`), `if`, `cond` with `else`, and `when` and `unless`.
+- **Concept Exercise**: *Cars, Assemble!* (`cars-assemble`, existing story, from `julia/cars-assemble`): compute success rates and production by speed band.
+
+### `lists`
+
+- **Prerequisites**: `conditionals`
+- **Teaches**: Pairs and proper lists, `cons`, `car` and `cdr` (and `cadr`), `list`, quoted list literals such as `'(1 2 3)`, the empty list `'()`, `null?` and `pair?`, `length`, `append`, `reverse`, `list-ref` and `member`.
+- **Concept Exercise**: *Tracks on Tracks on Tracks* (`tracks-on-tracks-on-tracks`, existing story, from `elm` or `fsharp`): build and query a list of programming languages.
+- **Note**: Quoting is introduced here only for list literals; `symbols` covers it properly.
+
+### `recursion`
+
+- **Prerequisites**: `lists`
+- **Teaches**: Recursive procedures over lists, base cases, and building a result with `cons` on the way back.
+- **Concept Exercise**: *Bird Count* (`bird-count`, existing story, from `elixir`, `elm` or `gleam`): total and query daily bird counts held in a list.
+
+### `strings`
+
+- **Prerequisites**: `conditionals`
+- **Teaches**: String literals and escapes, `string-length`, `string-ref`, `substring`, `string-append`, `string=?` and `string<?`, `string-upcase` and `string-downcase`, and `number->string` and `string->number`.
+- **Concept Exercise**: *Log Levels* (`log-levels`, existing story, from `julia/log-levels`, adapted): extract the level and message from log lines.
+- **Note**: R6RS has no string search, so the tasks are adapted so that the level and message are found at positions worked out from `string-length` (see **Open questions**).
+
+### `symbols`
+
+- **Prerequisites**: `lists`, `strings`
+- **Teaches**: Symbols, `quote` and `'`, `symbol?`, `symbol->string` and `string->symbol`, and comparing symbols with `eq?`.
+- **Concept Exercise**: *Port of Palermo* (`port-palermo`, existing story, from `ruby/port-palermo`): turn port names into symbol identifiers and pick a terminal for each ship.
+
+### `chars`
+
+- **Prerequisites**: `strings`, `recursion`
+- **Teaches**: Character literals such as `#\a` and `#\space`, `char-alphabetic?`, `char-numeric?` and `char-whitespace?`, `char-upcase` and `char-downcase`, `char->integer` and `integer->char`, and `string->list` and `list->string`.
+- **Concept Exercise**: *Squeaky Clean* (`squeaky-clean`, existing story, from `julia/squeaky-clean`): clean up identifiers character by character.
+
+### `let`
+
+- **Prerequisites**: `numbers`
+- **Teaches**: Local bindings with `let` and `let*`, internal `define`, and scope.
+- **Concept Exercise**: *Mario's Marvellous Lasagna* (`marios-marvellous-lasagna`, existing story, from `elm/marios-marvellous-lasagna`).
+- **Note**: The Elm exercise has only one task, so it needs more tasks.
+
+### `lambda`
+
+- **Prerequisites**: `let`, `lists`
+- **Teaches**: Anonymous procedures with `lambda`, procedures as values, procedures that return procedures, and closures.
+- **Concept Exercise**: *Coordinate Transformation* (`coordinate-transformation`, existing story, from `clojure` or `javascript`): build and compose transformation procedures.
+
+### `higher-order-functions`
+
+- **Prerequisites**: `lambda`
+- **Teaches**: `map`, `for-each`, `filter`, `partition`, `fold-left` and `fold-right`, `find`, and `apply`.
+- **Concept Exercise**: *Lucy's Magnificent Mapper* (`lucys-magnificent-mapper`, existing story, from `common-lisp`), or *Cheese Club* (`cheese-club`, from `julia`).
+- **Note**: The Common Lisp exercise has only two tasks; compare it with Julia's before choosing.
+
+### `tail-recursion`
+
+- **Prerequisites**: `recursion`, `let`
+- **Teaches**: Tail calls, accumulator arguments, named `let`, and `do`.
+- **Concept Exercise**: *Piper's Pie* (`pipers-pie`, existing story, from `elm/pipers-pie`): factorials and series computed with tail-recursive loops.
+
+### `association-lists`
+
+- **Prerequisites**: `symbols`, `higher-order-functions`
+- **Teaches**: Dotted pairs, association lists, `assq`, `assv` and `assoc`, and updating by building a new list.
+- **Concept Exercise**: *Inventory Management* (`inventory-management`, existing story, from `julia/inventory-management`).
+
+### `hash-tables`
+
+- **Prerequisites**: `association-lists`
+- **Teaches**: R6RS hash tables: `make-eqv-hashtable`, `make-hashtable` with `equal-hash` and `equal?`, `hashtable-set!`, `hashtable-ref`, `hashtable-update!`, `hashtable-delete!`, `hashtable-contains?` and `hashtable-keys`.
+- **Concept Exercise**: *High Scores* (`high-scores`, existing story, from `common-lisp/high-scores`).
+- **Note**: R6RS has no `make-equal-hashtable` (it is a Chez extension, unbound in Guile); use `(make-hashtable equal-hash equal?)`.
+
+### `vectors`
+
+- **Prerequisites**: `lists`, `tail-recursion`
+- **Teaches**: Vector literals, `make-vector`, `vector-ref`, `vector-set!`, `vector-length`, `vector->list` and `list->vector`, `vector-map` and `vector-for-each`.
+- **Concept Exercise**: *Elyse's Enchantments* (`elyses-enchantments`, existing story, from `julia` or `r`): manage a stack of cards.
+
+### `equality`
+
+- **Prerequisites**: `chars`, `symbols`, `vectors`
+- **Teaches**: `eq?`, `eqv?` and `equal?`, and the type-specific `=`, `char=?` and `string=?`.
+- **Concept Exercise**: *Key Comparison* (`key-comparison`, existing story, from `common-lisp/key-comparison`).
+
+### `records`
+
+- **Prerequisites**: `symbols`, `conditionals`
+- **Teaches**: R6RS `define-record-type` with `fields`, `mutable` fields, constructors, predicates, accessors and mutators.
+- **Concept Exercise**: *Bandwagoner* (`bandwagoner`, existing story, from `fsharp` or `elm`): model sports teams and their coaches.
+- **Note**: Guile's own `define-record-type` is SRFI-9, with a different syntax; the R6RS form works because solutions start with `(import (rnrs))`.
+
+### `errors`
+
+- **Prerequisites**: `records`
+- **Teaches**: `error`, `raise`, `assert`, `guard`, and conditions with `condition-message`, `condition-who` and `condition-irritants`.
+- **Concept Exercise**: *Factory Sensors* (`factory-sensors`, existing story, from `julia/factory-sensors`).
+
+### `rational-numbers`
+
+- **Prerequisites**: `numbers`, `higher-order-functions`
+- **Teaches**: Exact fractions as Scheme's default, `numerator` and `denominator`, `exact` and `inexact` on fractions, and `rationalize`.
+- **Concept Exercise**: *Problematic Probabilities* (`problematic-probabilities`, existing story, from `julia/problematic-probabilities`).
+
+### `sorting`
+
+- **Prerequisites**: `higher-order-functions`
+- **Teaches**: `list-sort` and `vector-sort` from R6RS, with custom comparison procedures.
+- **Concept Exercise**: *Ordering Ordeal* (`ordering-ordeal`, existing story, from `julia/ordering-ordeal`).
+
+### `bitwise-operations`
+
+- **Prerequisites**: `numbers`, `conditionals`
+- **Teaches**: `bitwise-and`, `bitwise-ior`, `bitwise-xor`, `bitwise-not`, `bitwise-arithmetic-shift-left` and `-right`, and `bitwise-bit-set?`.
+- **Concept Exercise**: *Secrets* (`secrets`, existing story, from `julia/secrets`).
+
+## Later ideas
+
+These are not yet planned in detail, and each would need a new story.
+
+- `quasiquote`: `quasiquote`, `unquote` and `unquote-splicing`; prerequisite `symbols`.
+- `macros`: `define-syntax` with `syntax-rules`; prerequisites `quasiquote` and `lambda`.
+- `multiple-values`: `values`, `call-with-values` and `let-values`; prerequisite `let`.
+- `string-ports`: `display` and `write` to ports, and `call-with-string-output-port`; prerequisites `strings` and `higher-order-functions`.
+  `format` works in both Guile and Chez but is not R6RS.
+
+Not planned, because R6RS does not cover them: dates and times, regular expressions, and random numbers.
+Continuations (`call/cc`) are left out for now as too advanced.
