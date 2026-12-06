@@ -16,13 +16,18 @@ Read the concept's entry in the roadmap, `docs/learning-path-development/LEARNIN
 Its **Teaches** list sets the scope of `about.md`, and its **Prerequisites** say what the reader already knows.
 If the concept has no entry, propose one (see `syllabus-design`) and confirm it with the user before writing any files.
 
+Each concept is practised by a single concept exercise, which should be easy for an experienced Schemer and challenging, but not too hard, for a learner.
+If the **Teaches** list covers too many distinct procedures, forms or ideas for one exercise, stop and suggest splitting the concept into smaller ones before writing anything.
+
 ## Files to create
 
 Under `concepts/<slug>/`:
 
 - `about.md`: the full documentation of the concept, with plenty of links to further reading.
+  The learner reads it after the exercise, as a lasting reference, so it covers the whole **Teaches** list, with nuances, edge cases and common pitfalls.
   This is the most important file.
-- `introduction.md`: can start as a stub with only a `# Introduction` heading.
+- `introduction.md`: the learner reads it before and during the exercise, so keep it short: only what the exercise needs, without giving away the solution.
+  It can start as a stub with only a `# Introduction` heading.
   Fill it in when the concept exercise is written, since the exercise's `.docs/introduction.md` is generated from it.
 - `links.json`: an array of `{"url": ..., "description": ...}` objects.
 - `.meta/config.json`: `blurb` (at most 350 characters), `authors` (GitHub usernames) and `contributors` (may be empty).
@@ -37,14 +42,16 @@ Then add an entry to `concepts[]` in the top-level `config.json`:
 }
 ```
 
-The track has no concepts yet, so the `concepts` key may need to be created.
+Never guess a documentation URL.
+Check that every link in `about.md`, `introduction.md` and `links.json` loads (for example with `curl -sIL -o /dev/null -w '%{http_code}' <url>`), and that each anchor exists on its page.
 
-Finish with `bin/configlet lint`.
+Finish with `bin/configlet lint`, then `git status` and `git diff` to check that only the concept's files and its `config.json` entry changed.
+Report which checks ran and their results; if one could not run, say so.
 
 ## Next step
 
-Each concept is taught by exactly one concept exercise.
-Once the concept is drafted, offer to write its exercise with the `add-concept-exercise` skill.
+Offer to review the docs with the `review-concept-docs` skill.
+Each concept is taught by exactly one concept exercise, so then offer to write its exercise with the `add-concept-exercise` skill.
 
 ## Sources
 

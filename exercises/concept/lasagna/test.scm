@@ -8,7 +8,9 @@
 
 (define task-2
   `((test-success "2. preparation time for one layer" = preparation-time '(1) 2)
+    (test-success "2. preparation time for no layers" = preparation-time '(0) 0)
     (test-success "2. preparation time for two layers" = preparation-time '(2) 4)
+    (test-success "2. preparation time for four layers" = preparation-time '(4) 8)
     (test-success "2. preparation time for eight layers" = preparation-time '(8) 16)))
 
 (define task-3

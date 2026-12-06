@@ -9,6 +9,7 @@ Exercises are written to work with [Chez Scheme][ref-chez-guide] too where possi
 Scheme code is written as [S-expressions][wiki-sexp]: values, names, and lists of expressions in parentheses.
 
 To call a procedure (Scheme's word for a function), put the procedure first and its arguments after it, all inside one pair of parentheses.
+Arguments are separated by spaces, not commas.
 This is called [prefix notation][wiki-prefix].
 
 ```scheme
@@ -16,8 +17,9 @@ This is called [prefix notation][wiki-prefix].
 (* 2 (+ 3 4))  ; => 14
 ```
 
-The parentheses matter.
-Every pair of parentheses is a procedure call (or a special form, such as `define`), so you cannot add extra ones for grouping as you might in other languages: `((+ 2 3))` is an error, because it tries to call the number `5`.
+Parentheses are not just for grouping: each pair either calls a procedure or forms part of a special form such as `define` (see below).
+So you cannot add extra ones as you might in other languages.
+`((+ 2 3))` is an error, because it tries to call the number `5` as a procedure.
 
 In this syllabus, `; =>` in a code example shows the value that the expression returns.
 
@@ -31,7 +33,7 @@ The [arithmetic procedures][ref-r6rs-arithmetic] are ordinary procedures, so the
 (- 10 4)     ; => 6
 (- 5)        ; => -5
 (* 2 3 4)    ; => 24
-(expt 2 10)  ; => 1024
+(expt 2 10)  ; => 1024 (2 to the power 10)
 ```
 
 Division of two integers gives an exact result, which may be a fraction.
@@ -42,8 +44,10 @@ If either number is a decimal, the result is a decimal.
 (/ 8 3)    ; => 8/3
 (/ 8.0 3)  ; => 2.6666666666666665
 (div 8 3)  ; => 2 (integer division)
-(mod 8 3)  ; => 2 (remainder)
+(mod 8 3)  ; => 2 (modulo)
 ```
+
+For negative numbers, `div` and `mod` differ from `/` and `%` in C-like languages: `(mod -8 3)` is `1`.
 
 ## Definitions
 
@@ -97,11 +101,12 @@ These two definitions are equivalent:
 ## Names
 
 Scheme allows many more characters in names than most languages.
+Names can contain characters such as `-`, `?`, `!`, `*`, `<`, `>` and `=`, so `list->string` and `<=?` are ordinary names.
 By convention, names are lowercase words separated by hyphens, such as `total-working-time`.
 
 Other conventions you will meet:
 
-- a name ending in `?` is a predicate, a procedure that returns true or false, such as `even?`;
+- a name ending in `?` is a predicate, a procedure that returns `#t` (true) or `#f` (false), such as `even?`;
 - a name ending in `!` changes something in place, such as `set!`;
 - `->` marks a conversion, such as `number->string`.
 

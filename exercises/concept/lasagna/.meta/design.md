@@ -30,6 +30,7 @@ There are no prerequisites.
 ## Notes for maintainers
 
 - Because this exercise teaches how to define a value and a procedure, the stub has only comments naming what to define, as in the Julia version.
-  Until every name is defined, the whole test file fails with an unbound-variable error, rather than task by task.
+  Until every name is defined, the website reports a single unbound-variable error rather than results per task.
+  Locally, tasks before the first undefined name still pass.
   Later concept exercises define every name in the stub with the placeholder `'implement-me!` instead.
 - `test.scm` has one suite per task, and each description starts with its task number.

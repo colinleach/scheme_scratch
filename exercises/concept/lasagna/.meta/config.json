@@ -2,7 +2,6 @@
   "authors": [
     "colinleach"
   ],
-  "contributors": [],
   "files": {
     "solution": [
       "lasagna.scm"

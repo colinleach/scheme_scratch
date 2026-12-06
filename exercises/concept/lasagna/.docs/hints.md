@@ -4,11 +4,12 @@
 
 - Values and procedures are both created with [`define`][ref-r6rs-define].
 - Arithmetic uses prefix notation: the [procedure][ref-r6rs-arithmetic] comes first, then its arguments.
+- The tests stop at the first name that isn't defined yet, so until you have defined all four, expect an "Unbound variable" error naming a later task.
 
 ## 1. Define the expected bake time
 
 - This is a value, not a procedure, so it needs no parameter list.
-- The cooking book gives the number of minutes.
+- A name can refer to a plain number; only procedures need parentheses around the name.
 
 ## 2. Calculate the preparation time in minutes
 
@@ -18,7 +19,7 @@
 
 ## 3. Calculate the remaining oven time in minutes
 
-- A procedure body can use any name defined at the top level, including the value from task 1.
+- You can use the value from task 1.
 - Subtract the time already spent from the time needed.
 
 ## 4. Calculate the total working time in minutes

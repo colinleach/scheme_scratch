@@ -63,7 +63,7 @@ When adding an exercise, also add it to the top-level `config.json` (with a UUID
 
 `exercises/concept/<slug>/` uses the same `<slug>.scm`, `test.scm`, `test-util.ss` and `Makefile` as practice exercises, with `.meta/exemplar.scm` as the reference solution, plus `.docs/` (`introduction.md`, `instructions.md`, `hints.md`) and `.meta/design.md`. `lasagna` (concept `basics`) is the first, and the model for the rest:
 
-- The stub defines every name with the placeholder `'implement-me!`, so tests for finished tasks pass while later tasks are still stubs. A missing definition instead fails the whole file with an unbound variable. `lasagna` itself is the exception: `basics` teaches how to define a procedure, so its stub has only comments (as in Julia), and nothing passes until every name is defined.
+- The stub defines every name with the placeholder `'implement-me!`, so tests for finished tasks pass while later tasks are still stubs. A missing definition instead stops the run with an unbound variable: locally the suites before it still pass, but `--docker` mode (what the website shows) reports a single error and no results per task. `lasagna` itself is the exception: `basics` teaches how to define a procedure, so its stub has only comments (as in Julia), and the website shows no per-task results until every name is defined.
 - `test.scm` has one suite per task (`task-1`, `task-2`, ...), passed in order to `run-with-cli`, and each description starts with its task number. Locally, the first failing suite stops the run; `--docker` mode reports every test.
 - A top-level value (not a procedure) is tested by passing it as the `proc` argument with `'()` args: `test-run-solution` returns non-procedures as they are.
 - The exercise's `.docs/introduction.md` is generated from `.docs/introduction.md.tpl` (`# Introduction` then `%{concept:<concept>}`) by `bin/configlet generate -e <slug> -u -y`, which pulls in the concept's `introduction.md`. Never edit it by hand; rerun the command after changing the concept's introduction.
@@ -78,7 +78,8 @@ These rules apply to concept docs, exercise docs and other Markdown in the track
 
 - Use "ventilated prose": one sentence per line, so diffs show only the sentences that changed.
 - Put a blank line before and after every heading and every list.
-- Use reference-style links whose label has a prefix that says what kind of link it is:
+- Give every document a level-1 heading (`# ...`), and go down only one heading level at a time (`#` to `##`, not `#` to `###`).
+- Use reference-style links (`[text][label]`, with `[label]: url` at the bottom of the file), not inline links. Give each label a prefix that says what kind of link it is:
   - `ref-r6rs-`, `ref-chez-` and `ref-guile-` for official documentation: the R6RS report, the Chez Scheme User's Guide and the Guile manual;
   - `wiki-` for Wikipedia pages;
   - `concept-` for links to other concepts in this syllabus;
@@ -89,6 +90,10 @@ The [Scheme][wiki-scheme] programming language...
 
 [wiki-scheme]: https://en.wikipedia.org/wiki/Scheme_(programming_language)
 ```
+
+## Finishing a task
+
+Before finishing, look at `git status` and `git diff`, and run the checks that fit the change (see Commands). Report which checks ran and their results, and which could not run; never claim that a check passed if it did not run.
 
 ## Stale material: don't trust
 
