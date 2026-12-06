@@ -6,16 +6,17 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A private hard fork of the Exercism Scheme track (`../scheme/`), used for experimentation. Commit and push directly to `master`; there is no PR workflow here, and no `.github/` (so no CI runs on push).
 
-Each practice exercise must work under both **Chez Scheme** (`scheme`) and **GNU Guile**, so solutions and test code should stick to portable R6RS features.
+Every exercise must work under both **Chez Scheme** (`scheme`) and **GNU Guile**, so solutions and test code should stick to portable R6RS features.
 
 ## Commands
 
 ```sh
-# Verify every non-deprecated exercise's example solution under Guile (what upstream CI runs)
+# Verify every non-deprecated exercise under Guile (what upstream CI runs): concept exercises
+# against .meta/exemplar.scm, practice exercises against .meta/example.scm
 bin/verify-exercises            # or: make ci
 bin/verify-exercises-chez       # same, under Chez (skips Guile-only acronym)
 
-# Either script takes -e/--exercise <slug> to verify just one exercise
+# Either script takes -e/--exercise <slug> (concept or practice) to verify just one exercise
 bin/verify-exercises -e collatz-conjecture
 bin/verify-exercises-chez --exercise collatz-conjecture
 bin/verify-exercises --validate-output   # also validate test-runner output locally
@@ -42,7 +43,7 @@ bin/configlet uuid
 bin/reorder-exercises           # sort config.json practice exercises by difficulty, then name
 ```
 
-`acronym` is excluded from Chez verification because it is Guile-only.
+`acronym` is excluded from Chez verification because it is Guile-only. `bin/verify-exercises-chez` currently fails at `practice/house` (its example uses an unquoted vector literal, which Chez rejects), which stops the run there; this predates the fork.
 
 ## Exercise layout
 
@@ -56,9 +57,38 @@ bin/reorder-exercises           # sort config.json practice exercises by difficu
 
 When adding an exercise, also add it to the top-level `config.json` (with a UUID from `bin/configlet uuid`).
 
+### Concept exercises and concepts
+
+`concepts/<slug>/` holds `about.md`, `introduction.md`, `links.json` and `.meta/config.json`; each concept also needs an entry in the top-level `concepts[]`. The syllabus is strictly one concept per concept exercise.
+
+`exercises/concept/<slug>/` uses the same `<slug>.scm`, `test.scm`, `test-util.ss` and `Makefile` as practice exercises, with `.meta/exemplar.scm` as the reference solution, plus `.docs/` (`introduction.md`, `instructions.md`, `hints.md`) and `.meta/design.md`. `lasagna` (concept `basics`) is the first, and the model for the rest:
+
+- The stub defines every name with the placeholder `'implement-me!`, so tests for finished tasks pass while later tasks are still stubs. A missing definition instead fails the whole file with an unbound variable.
+- `test.scm` has one suite per task (`task-1`, `task-2`, ...), passed in order to `run-with-cli`, and each description starts with its task number. Locally, the first failing suite stops the run; `--docker` mode reports every test.
+- A top-level value (not a procedure) is tested by passing it as the `proc` argument with `'()` args: `test-run-solution` returns non-procedures as they are.
+- The exercise's `.docs/introduction.md` is a copy of the concept's `introduction.md`.
+
 ### Test generation
 
 Some exercises have `.meta/template.j2`. `bin/generate_tests` reads `canonical-data.json` from problem-specifications, which it finds only in configlet's cache, `$XDG_CACHE_HOME/exercism/configlet/problem-specifications` (default `~/.cache/...`). It flattens nested case groups, filters by `tests.toml`, converts JSON booleans to `#t`/`#f`, and renders the template with `cases`, `header`, `name`, `solution`. Each case also gets `descriptions` (group path) and `expect_error` / `expect_error_msg`. Values are inserted as Python reprs of the JSON, so templates must convert lists and strings into Scheme syntax themselves (e.g. with the `tojson` filter or custom logic). See `collatz-conjecture` for a minimal working template. Exercises without a template have hand-written `test.scm` files.
+
+## Writing Markdown docs
+
+These rules apply to concept docs, exercise docs and other Markdown in the track. Exercism's guide is at <https://exercism.org/docs/building/markdown>.
+
+- Use "ventilated prose": one sentence per line, so diffs show only the sentences that changed.
+- Put a blank line before and after every heading and every list.
+- Use reference-style links whose label has a prefix that says what kind of link it is:
+  - `ref-r6rs-`, `ref-chez-` and `ref-guile-` for official documentation: the R6RS report, the Chez Scheme User's Guide and the Guile manual;
+  - `wiki-` for Wikipedia pages;
+  - `concept-` for links to other concepts in this syllabus;
+  - `web-` for any other web page.
+
+```markdown
+The [Scheme][wiki-scheme] programming language...
+
+[wiki-scheme]: https://en.wikipedia.org/wiki/Scheme_(programming_language)
+```
 
 ## Stale material: don't trust
 

@@ -34,6 +34,18 @@
     ]
   },
   "exercises": {
+    "concept": [
+      {
+        "slug": "lasagna",
+        "name": "Lasagna",
+        "uuid": "65800b25-26e1-49d7-be24-d87283859ae0",
+        "concepts": [
+          "basics"
+        ],
+        "prerequisites": [],
+        "status": "wip"
+      }
+    ],
     "practice": [
       {
         "slug": "accumulate",
@@ -848,5 +860,12 @@
     "typing/dynamic",
     "typing/strong",
     "used_for/scripts"
+  ],
+  "concepts": [
+    {
+      "uuid": "ecd9672f-2eeb-48ba-ad21-b659c1e9e558",
+      "slug": "basics",
+      "name": "Basics"
+    }
   ]
 }

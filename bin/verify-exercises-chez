@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 
 # Synopsis:
-# Verify that each example solution passes the tests.
-# By default this runs all non-deprecated practice exercises.
+# Verify that each reference solution passes the tests:
+# .meta/exemplar.scm for concept exercises, .meta/example.scm for practice exercises.
+# By default this runs all non-deprecated concept and practice exercises.
 #
 # Options:
 #   -e, --exercise <slug>   Verify only the given exercise.
@@ -34,22 +35,34 @@ while [[ $# -gt 0 ]]; do
 done
 
 if [[ -n "${exercise_slug}" ]]; then
-    if [[ ! -d "exercises/practice/${exercise_slug}" ]]; then
+    active_exercises=()
+    for kind in concept practice; do
+        [[ -d "exercises/${kind}/${exercise_slug}" ]] && active_exercises+=("${kind}/${exercise_slug}")
+    done
+    if [[ ${#active_exercises[@]} -eq 0 ]]; then
         echo "No such exercise: ${exercise_slug}" >&2
         exit 1
     fi
-    active_exercises=("${exercise_slug}")
 else
-    # Fetch non-deprecated exercises. Acronym is excluded since it's Guile-only.
+    # Fetch non-deprecated exercises, as <kind>/<slug>. Acronym is excluded since it's Guile-only.
     mapfile -t active_exercises < <(
-        jq -r '.exercises.practice[] | select(.status != "deprecated" and .slug != "acronym") | .slug' config.json
+        jq -r '.exercises | to_entries[] | .key as $kind | .value[]
+               | select(.status != "deprecated" and .slug != "acronym") | "\($kind)/\(.slug)"' config.json
     )
 fi
 
+reference_solution() {
+    case "$1" in
+        concept/*) echo .meta/exemplar.scm ;;
+        *) echo .meta/example.scm ;;
+    esac
+}
+
 for exercise in "${active_exercises[@]}"; do
-    target_dir="exercises/practice/${exercise}"
+    target_dir="exercises/${exercise}"
+    reference="$(reference_solution "${exercise}")"
     [[ -d "${target_dir}" ]] || continue
 
     echo "Verifying ${target_dir}..."
-    make -C "${target_dir}" chez solution=.meta/example.scm
+    make -C "${target_dir}" chez solution="${reference}"
 done
