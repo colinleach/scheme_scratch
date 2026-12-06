@@ -10,6 +10,12 @@ Follow the Markdown and link style in `CLAUDE.md`.
 
 A concept has no executable code, only snippets for illustration, so its files have the same layout in every track.
 
+## Scope
+
+Read the concept's entry in the roadmap, `docs/learning-path-development/LEARNING_PATH_ROADMAP.md`.
+Its **Teaches** list sets the scope of `about.md`, and its **Prerequisites** say what the reader already knows.
+If the concept has no entry, propose one (see `syllabus-design`) and confirm it with the user before writing any files.
+
 ## Files to create
 
 Under `concepts/<slug>/`:
@@ -17,7 +23,7 @@ Under `concepts/<slug>/`:
 - `about.md`: the full documentation of the concept, with plenty of links to further reading.
   This is the most important file.
 - `introduction.md`: can start as a stub with only a `# Introduction` heading.
-  Fill it in when the concept exercise is written, since the exercise's `.docs/introduction.md` is usually derived from it.
+  Fill it in when the concept exercise is written, since the exercise's `.docs/introduction.md` is generated from it.
 - `links.json`: an array of `{"url": ..., "description": ...}` objects.
 - `.meta/config.json`: `blurb` (at most 350 characters), `authors` (GitHub usernames) and `contributors` (may be empty).
 

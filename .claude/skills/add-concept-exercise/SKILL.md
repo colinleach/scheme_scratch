@@ -16,8 +16,8 @@ Read it before starting, and copy its structure, except for its stub (see below)
 - The concept must already exist in `concepts/<concept>/` and in `concepts[]` of `config.json`.
   If it doesn't, run the `add-concept` skill first.
 - Each concept is taught by exactly one exercise, so check that no entry in `exercises.concept[]` already lists this concept.
-- Find the prerequisites: the concepts the student will already know.
-  If the user hasn't given them, propose them from the syllabus (see `syllabus-design`) and confirm.
+- Read the concept's entry in the roadmap, `docs/learning-path-development/LEARNING_PATH_ROADMAP.md`: its **Prerequisites**, **Teaches** list and **Concept Exercise** idea.
+  If the concept has no entry, propose one (see `syllabus-design`) and confirm it with the user before continuing.
   The exercise may use only its own concept plus those up its prerequisite chain.
 - Find a source exercise to adapt with the `find-concept-exercises` skill.
   Prefer an existing story (Julia and R first) over inventing one.
@@ -41,8 +41,17 @@ In `exercises/concept/<slug>/`:
   End with `(run-with-cli "<slug>.scm" (list task-1 task-2 ...))`.
   To test a top-level value rather than a procedure, pass it as the procedure with `'()` as the arguments.
   Aim for 3 or more tests per task, including edge cases from the instructions.
-- `.docs/introduction.md`: a copy of the concept's `introduction.md`.
-  If that is still a stub, write it now, then copy it here.
+- `.docs/introduction.md.tpl`: exactly these lines, which pull in the concept's `introduction.md`:
+
+  ```markdown
+  # Introduction
+
+  %{concept:<concept>}
+  ```
+
+  If the concept's `introduction.md` is still a stub, write it first.
+  Then generate `.docs/introduction.md` with `bin/configlet generate -e <slug> -u -y`; never edit the generated file by hand.
+  Whenever the concept's `introduction.md` changes, run the same command again.
 - `.docs/instructions.md`: a short story, then a `## N. Title` section per task.
   Each section names the procedure, says what it takes and returns, and shows an example as a Scheme code block with `; =>` before the result.
 - `.docs/hints.md`: a `## General` section, then a section per task with the same `## N. Title` headings as the instructions.
@@ -100,9 +109,12 @@ Run each of these from the repository root unless noted, and fix anything that f
 
    A local run prints "Well done!" once for each suite that passes, and stops at the first suite that fails, so expect K of them.
 
-4. `bin/configlet lint` passes.
+4. `bin/configlet lint` passes, and `bin/configlet generate` reports nothing outdated.
 
 ## Finish
+
+Update the concept's entry in `docs/learning-path-development/LEARNING_PATH_ROADMAP.md`: mark it ✅, and correct its **Teaches** list or **Concept Exercise** line if the exercise turned out different from the plan.
+
 
 Summarize the exercise for the user: the tasks, the prerequisites, the source it was adapted from, and anything that didn't fit Scheme.
 Leave the changes uncommitted for the user to review.

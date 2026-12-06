@@ -31,6 +31,7 @@ These are enforced by `bin/configlet lint` or are track policy:
 
 The 1:1 rule makes the start of the syllabus harder to design: `conditionals` and `numbers` tend to compete for which comes first.
 Show where the choice comes up and state the trade-off, rather than settling it silently.
+It is listed under **Open questions** in the roadmap until the user decides.
 
 ## Scheme-specific constraints
 
@@ -42,5 +43,11 @@ Call out each exception where a concept depends on one of these.
 
 ## What to produce
 
-1. An ordered table with the columns: concept slug, exercise slug, prerequisites, source track/exercise to adapt.
-2. On request, a draft of `concepts[]` and `exercises.concept[]` for `config.json`, with `status: "wip"` and placeholder UUIDs that `bin/configlet uuid` will replace.
+The plan lives in `docs/learning-path-development/LEARNING_PATH_ROADMAP.md`, which the other skills read.
+Read it first, and propose changes to it rather than starting again.
+
+1. Show the proposal as an ordered table with the columns: concept slug, exercise slug, prerequisites, source track/exercise to adapt.
+2. Once the user agrees, write it into the roadmap: one ``### `<concept>` `` entry per concept, in syllabus order, each with **Prerequisites**, **Teaches**, **Concept Exercise** and, where needed, **Note** lines, following the `basics` entry.
+   Don't change entries marked ✅ without asking, since their docs and exercise already exist.
+   Record undecided choices under **Open questions**.
+3. On request, a draft of `concepts[]` and `exercises.concept[]` for `config.json`, with `status: "wip"` and placeholder UUIDs that `bin/configlet uuid` will replace.

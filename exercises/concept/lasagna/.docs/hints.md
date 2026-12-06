@@ -3,26 +3,28 @@
 ## General
 
 - Values and procedures are both created with [`define`][ref-r6rs-define].
-- Arithmetic uses prefix notation: the [procedure][ref-r6rs-arithmetic] comes first, as in `(+ 1 2)`.
+- Arithmetic uses prefix notation: the [procedure][ref-r6rs-arithmetic] comes first, then its arguments.
 
 ## 1. Define the expected bake time
 
-- Use `define` to give the name `expected-bake-time` to a number.
+- This is a value, not a procedure, so it needs no parameter list.
+- The cooking book gives the number of minutes.
 
 ## 2. Calculate the preparation time in minutes
 
-- Define a procedure with one parameter, `(define (preparation-time layers) ...)`.
-- Multiply the number of layers by `2` with `*`.
+- This is a procedure with one parameter: the number of layers.
+- In the procedure form of `define`, the name and the parameters go together in one list.
+- Each layer takes the same time, so multiply.
 
 ## 3. Calculate the remaining oven time in minutes
 
-- You can use `expected-bake-time` inside a procedure body.
-- Subtract with `-`.
+- A procedure body can use any name defined at the top level, including the value from task 1.
+- Subtract the time already spent from the time needed.
 
 ## 4. Calculate the total working time in minutes
 
-- Call the `preparation-time` procedure you defined in task 2.
-- Add with `+`.
+- This procedure has two parameters.
+- A procedure can call another procedure, such as the one you wrote in task 2.
 
 [ref-r6rs-define]: https://www.r6rs.org/final/html/r6rs/r6rs-Z-H-14.html#node_sec_11.2
 [ref-r6rs-arithmetic]: https://www.r6rs.org/final/html/r6rs/r6rs-Z-H-14.html#node_sec_11.7
