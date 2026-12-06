@@ -1,7 +1,8 @@
 # Introduction
 
 Scheme is a small dialect of Lisp.
-This track uses the R6RS standard, and your code is tested with both Chez Scheme and GNU Guile.
+This track uses the R6RS standard, and your code is tested with GNU Guile.
+Exercises are written to work with Chez Scheme too where possible, but this is not guaranteed.
 
 ## Expressions
 
@@ -64,6 +65,6 @@ By convention, names are lowercase words separated by hyphens, such as `total-wo
 
 ## Libraries and comments
 
-Exercism solutions start with `(import (rnrs))`, which loads the R6RS standard library.
+Exercism solutions usually start with `(import (rnrs))`, which loads the R6RS standard library.
 
 A semicolon `;` starts a comment that runs to the end of the line.

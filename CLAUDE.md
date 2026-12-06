@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A private hard fork of the Exercism Scheme track (`../scheme/`), used for experimentation. Commit and push directly to `master`; there is no PR workflow here, and no `.github/` (so no CI runs on push).
 
-Every exercise must work under both **Chez Scheme** (`scheme`) and **GNU Guile**, so solutions and test code should stick to portable R6RS features.
+The test runner uses only **GNU Guile**, so every exercise must work under Guile. **Chez Scheme** (`scheme`) is no longer fully supported, but some students prefer it (especially on Windows), so write solutions and test code in portable R6RS that works under Chez too where possible. Solutions usually start with `(import (rnrs))`, but some need other libraries (`acronym` uses `(use-modules (ice-9 regex))`).
 
 ## Commands
 
@@ -63,7 +63,7 @@ When adding an exercise, also add it to the top-level `config.json` (with a UUID
 
 `exercises/concept/<slug>/` uses the same `<slug>.scm`, `test.scm`, `test-util.ss` and `Makefile` as practice exercises, with `.meta/exemplar.scm` as the reference solution, plus `.docs/` (`introduction.md`, `instructions.md`, `hints.md`) and `.meta/design.md`. `lasagna` (concept `basics`) is the first, and the model for the rest:
 
-- The stub defines every name with the placeholder `'implement-me!`, so tests for finished tasks pass while later tasks are still stubs. A missing definition instead fails the whole file with an unbound variable.
+- The stub defines every name with the placeholder `'implement-me!`, so tests for finished tasks pass while later tasks are still stubs. A missing definition instead fails the whole file with an unbound variable. `lasagna` itself is the exception: `basics` teaches how to define a procedure, so its stub has only comments (as in Julia), and nothing passes until every name is defined.
 - `test.scm` has one suite per task (`task-1`, `task-2`, ...), passed in order to `run-with-cli`, and each description starts with its task number. Locally, the first failing suite stops the run; `--docker` mode reports every test.
 - A top-level value (not a procedure) is tested by passing it as the `proc` argument with `'()` args: `test-run-solution` returns non-procedures as they are.
 - The exercise's `.docs/introduction.md` is a copy of the concept's `introduction.md`.

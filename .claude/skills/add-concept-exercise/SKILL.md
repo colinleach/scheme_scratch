@@ -1,6 +1,6 @@
 ---
 name: add-concept-exercise
-description: Write a complete concept exercise for the Exercism Scheme track, given a concept slug. Creates exercises/concept/<slug>/ with the stub, exemplar, task-by-task tests and all docs, adds the entry to config.json, then verifies it under Chez and Guile. Use when asked to add, write, scaffold or port a concept exercise for a concept, or after add-concept has drafted a concept.
+description: Write a complete concept exercise for the Exercism Scheme track, given a concept slug. Creates exercises/concept/<slug>/ with the stub, exemplar, task-by-task tests and all docs, adds the entry to config.json, then verifies it under Guile (and Chez where possible). Use when asked to add, write, scaffold or port a concept exercise for a concept, or after add-concept has drafted a concept.
 ---
 
 # Add Concept Exercise
@@ -9,7 +9,7 @@ Full documentation is at <https://exercism.org/docs/building/tracks/concept-exer
 Follow the Markdown and link style in `CLAUDE.md`.
 
 `exercises/concept/lasagna/` (concept `basics`) is the model for every concept exercise.
-Read it before starting, and copy its structure.
+Read it before starting, and copy its structure, except for its stub (see below).
 
 ## Before starting
 
@@ -32,6 +32,7 @@ In `exercises/concept/<slug>/`:
   Start with `(import (rnrs))`, then define every name the tasks ask for, with the placeholder `'implement-me!` as the value or procedure body.
   Use the parameter names from the instructions.
   Every name must be defined, or the whole test file fails with an unbound variable instead of failing task by task.
+  `lasagna` is the one exception: `basics` teaches how to define a procedure, so its stub has only comments naming what to define, as in Julia.
 - `.meta/exemplar.scm`: the reference solution.
   It should be idiomatic, and use only the concept and its prerequisites.
 - `test.scm`: start with `(load "test-util.ss")`.
@@ -64,15 +65,15 @@ Then add an entry to `exercises.concept[]` in `config.json`, in syllabus order:
 
 ## Portability
 
-Code must run under both Chez Scheme (`scheme`) and Guile.
-Keep to R6RS.
-If a task needs a feature where the two differ, change the task rather than relying on one implementation.
+The test runner uses only Guile, so code must run under Guile.
+Chez Scheme is not fully supported, but some students prefer it (especially on Windows), so keep to R6RS and make the exercise work under Chez too where possible.
+If something works only under Guile, say so in the summary for the user.
 
 ## Verify
 
 Run each of these from the repository root unless noted, and fix anything that fails.
 
-1. The exemplar passes under both implementations:
+1. The exemplar passes under Guile, and under Chez where possible:
 
    ```sh
    bin/verify-exercises -e <slug>
@@ -80,8 +81,9 @@ Run each of these from the repository root unless noted, and fix anything that f
    bin/verify-exercises --validate-output -e <slug>
    ```
 
-2. The stub runs and fails cleanly under both implementations: each should report `Passed 0/N tests` for task 1 and list the failures, not stop with an unbound-variable error or a read error.
+2. The stub runs and fails cleanly: each implementation should report `Passed 0/N tests` for task 1 and list the failures, not stop with an unbound-variable error or a read error.
    `-k` keeps `make` going to Guile after the expected Chez failure.
+   Skip this step and the next for `lasagna`, whose stub is only comments.
 
    ```sh
    make -k -C exercises/concept/<slug> check-all

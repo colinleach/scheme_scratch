@@ -1,7 +1,8 @@
 # About
 
 [Scheme][wiki-scheme] is a small dialect of Lisp, designed in the 1970s and still widely used for teaching and research.
-This track uses the [R6RS][ref-r6rs-report] standard, and your code is tested with both [Chez Scheme][ref-chez-guide] and [GNU Guile][ref-guile-manual].
+This track uses the [R6RS][ref-r6rs-report] standard, and your code is tested with [GNU Guile][ref-guile-manual].
+Exercises are written to work with [Chez Scheme][ref-chez-guide] too where possible, but this is not guaranteed.
 
 ## Expressions
 
@@ -106,7 +107,7 @@ Other conventions you will meet:
 
 ## Libraries
 
-Exercism solutions start with:
+Exercism solutions usually start with:
 
 ```scheme
 (import (rnrs))

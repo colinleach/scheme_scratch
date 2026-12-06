@@ -29,6 +29,7 @@ There are no prerequisites.
 
 ## Notes for maintainers
 
-- The stub defines every name with the placeholder `'implement-me!`, so that a student who has finished only some tasks sees those tasks' tests pass.
-  If a student deletes a stub definition, the whole test file fails with an unbound-variable error.
+- Because this exercise teaches how to define a value and a procedure, the stub has only comments naming what to define, as in the Julia version.
+  Until every name is defined, the whole test file fails with an unbound-variable error, rather than task by task.
+  Later concept exercises define every name in the stub with the placeholder `'implement-me!` instead.
 - `test.scm` has one suite per task, and each description starts with its task number.

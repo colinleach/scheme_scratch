@@ -34,7 +34,8 @@ Show where the choice comes up and state the trade-off, rather than settling it 
 
 ## Scheme-specific constraints
 
-Exercises must run under both Chez Scheme and Guile.
+The test runner uses only Guile, so exercises must run under Guile.
+Chez Scheme is not fully supported, but exercises should also work under it where possible.
 Keep to what R6RS covers and both implementations support.
 Some topics vary by implementation, such as hash tables, string ports, records (R6RS `define-record-type` versus SRFI-9), and `format`.
 Call out each exception where a concept depends on one of these.

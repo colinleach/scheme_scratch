@@ -53,7 +53,8 @@ For other Lisps, see Clojure and Common Lisp.
 
 Adapted text will contain claims that are not true of Scheme.
 
-- Rewrite every snippet in Scheme, and run each one under both `scheme` (Chez) and `guile`.
+- Rewrite every snippet in Scheme, and run each one under `guile`, which the test runner uses, and under `scheme` (Chez).
 - Keep to R6RS where possible.
   Where Chez and Guile differ, say so explicitly rather than describing one of them as "Scheme".
+  Guile is the one the track guarantees; Chez is supported only where possible.
 - Drop sections about features Scheme does not have, rather than forcing an analogy.

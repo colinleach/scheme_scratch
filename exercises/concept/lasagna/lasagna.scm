@@ -1,13 +1,9 @@
 (import (rnrs))
 
-(define expected-bake-time
-  'implement-me!)
+; Define `expected-bake-time`.
 
-(define (preparation-time layers)
-  'implement-me!)
+; Define the `(preparation-time layers)` procedure.
 
-(define (remaining-time time-in-oven)
-  'implement-me!)
+; Define the `(remaining-time time-in-oven)` procedure.
 
-(define (total-working-time layers time-in-oven)
-  'implement-me!)
+; Define the `(total-working-time layers time-in-oven)` procedure.
