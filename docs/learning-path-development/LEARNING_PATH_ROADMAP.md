@@ -137,11 +137,12 @@ A ✅ marks a concept whose docs and exercise both exist.
 - **Concept Exercise**: *Elyse's Enchantments* (`elyses-enchantments`, existing story, from `julia/elyses-enchantments`; the R version has the same tasks): manage a stack of cards, with seven tasks: `get-card`, `set-card!`, `make-stack`, `enchant`, `swap-top-and-bottom!`, `find-card` and `stack-total`.
 - **Note**: Julia's tasks mostly insert and remove cards, but R6RS vectors have a fixed length, so the user chose on 2026-12-07 to keep the story and tasks 1 and 2, and replace the rest with tasks that suit vectors (`vector-length`, `make-vector`, `vector-map`, swapping with `vector-set!`, converting to a list). `higher-order-functions` is a prerequisite because `vector-map` and `vector-for-each` take procedures.
 
-### `equality`
+### `equality` ✅
 
 - **Prerequisites**: `chars`, `symbols`, `vectors`
 - **Teaches**: `eq?`, `eqv?` and `equal?`, and the type-specific `=`, `char=?` and `string=?`.
-- **Concept Exercise**: *Key Comparison* (`key-comparison`, existing story, from `common-lisp/key-comparison`).
+- **Concept Exercise**: *Key Comparison* (`key-comparison`, existing story, from `common-lisp/key-comparison`): a key (predicate) for each room of a maze.
+- **Note**: Scheme has no `equalp`, so the keys that ignore case or exactness inside pairs and vectors combine `char-ci=?`, `=` and `for-all`. Pairs are explained in the introduction, since `association-lists` is not a prerequisite.
 
 ### `records`
 
