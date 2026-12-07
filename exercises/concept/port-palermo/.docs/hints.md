@@ -3,7 +3,7 @@
 ## General
 
 - A symbol has no procedures for its characters, so convert it to a string to look inside it, and back to a symbol to return it.
-- The procedures from the Strings concept, such as `substring` and `string-upcase`, do the rest.
+- The procedures from the [Strings concept][concept-strings], such as `substring` and `string-upcase`, do the rest.
 - The [R6RS section on symbols][ref-r6rs-symbols] describes the symbol procedures used here.
 
 ## 1. Create the identifier for Palermo
@@ -31,3 +31,4 @@
 - A string is all in uppercase if changing it to uppercase gives the same string.
 
 [ref-r6rs-symbols]: https://www.r6rs.org/final/html/r6rs/r6rs-Z-H-14.html#node_sec_11.10
+[concept-strings]: https://exercism.org/tracks/scheme/concepts/strings

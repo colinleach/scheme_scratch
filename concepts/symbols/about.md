@@ -101,7 +101,7 @@ If an argument isn't a symbol, Chez Scheme raises an error, while Guile returns 
 ```
 
 `eq?` is the usual choice.
-It accepts any two values, but gives reliable answers only for symbols, booleans and the empty list: it can say that two equal numbers are different.
+It accepts any two values, but only for symbols, booleans and the empty list does "the same object" always mean "equal": two equal numbers can be different objects.
 Use `=` for numbers.
 
 Strings are different: two strings with the same characters are usually *different* objects, so `eq?` on strings is unreliable.

@@ -31,6 +31,7 @@ Teach the `symbols` concept: using symbols as names from a fixed set, comparing 
 - Adapted from Ruby's `port-palermo`.
   Ruby's `get_identifier` and `get_terminal` become `port-identifier` and `terminal`, in Scheme style.
 - Task 3, `ship-cargo`, is new, so that task 4 compares symbols with `eq?` rather than comparing strings as in Ruby.
+  The tests can't tell the difference: a solution to task 4 that takes a substring and compares it with `string=?` passes too, so mentors should look for `eq?`.
 - Task 5, `valid-identifier?`, is new, to practise `symbol?`, and the short-circuit `and` from `booleans` that protects `symbol->string`.
 - Symbols are case-sensitive in R6RS, Guile and Chez Scheme, so `'PALE` and `'Pale` are different.
 - The tests compare symbols with `eq?`, which also fails cleanly when an unfinished task returns `'implement-me!`.
