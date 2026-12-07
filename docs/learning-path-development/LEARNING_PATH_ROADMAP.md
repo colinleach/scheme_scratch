@@ -93,11 +93,12 @@ A ✅ marks a concept whose docs and exercise both exist.
 - **Concept Exercise**: *Mario's Marvellous Lasagna* (`marios-marvellous-lasagna`, existing story, from `elm/marios-marvellous-lasagna`): the remaining cooking time with `let`, the sauce left over with `let*`, and the cost of the shopping with an internal helper.
 - **Note**: The Elm exercise has only one task, so tasks 2 and 3 are new, one for `let*` and one for internal `define`.
 
-### `lambda`
+### `lambda` ✅
 
 - **Prerequisites**: `let`, `lists`
 - **Teaches**: Anonymous procedures with `lambda`, procedures as values, procedures that return procedures, and closures.
-- **Concept Exercise**: *Coordinate Transformation* (`coordinate-transformation`, existing story, from `clojure` or `javascript`): build and compose transformation procedures.
+- **Concept Exercise**: *Coordinate Transformation* (`coordinate-transformation`, existing story, from `clojure/coordinate-transformation`): build, compose and bound transformation procedures.
+- **Note**: Clojure's task 4 memoizes a transformation, which needs mutation, so it is replaced by `bounded-transform`, which keeps points on a canvas.
 
 ### `higher-order-functions`
 
