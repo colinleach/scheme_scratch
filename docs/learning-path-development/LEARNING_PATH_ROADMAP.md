@@ -152,11 +152,12 @@ A ✅ marks a concept whose docs and exercise both exist.
 - **Decision**: the user chose the F# version over Elm's, and a team's coach is replaced in place with a mutator (`replace-coach!`), so that mutable fields are practised.
 - **Note**: Guile also has SRFI-9 `define-record-type` (with `(use-modules (srfi srfi-9))`), with a different syntax; the R6RS form works because solutions start with `(import (rnrs))`. Guile's `equal?` compares record fields, but Chez Scheme's (following R6RS) doesn't.
 
-### `errors`
+### `errors` ✅
 
-- **Prerequisites**: `records`
-- **Teaches**: `error`, `raise`, `assert`, `guard`, and conditions with `condition-message`, `condition-who` and `condition-irritants`.
+- **Prerequisites**: `records`, `let`
+- **Teaches**: `error`, `assertion-violation`, `raise`, `assert`, `guard`, and conditions with `error?`, `assertion-violation?`, `condition-message`, `condition-who` and `condition-irritants`.
 - **Concept Exercise**: *Factory Sensors* (`factory-sensors`, existing story, from `julia/factory-sensors`).
+- **Note**: Julia's log messages are dropped: checks return `#t`, and the `machine-error` record carries the problems as symbols. `let` was added as a prerequisite so that `machine-monitor` can name both problems before deciding whether to raise.
 
 ### `rational-numbers`
 
