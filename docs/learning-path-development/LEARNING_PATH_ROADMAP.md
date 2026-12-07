@@ -34,7 +34,7 @@ A ✅ marks a concept whose docs and exercise both exist.
 - **Concept Exercise**: *Lasagna* (`lasagna`, existing story, forked from `julia/lasagna`): compute preparation, remaining and total cooking times with simple procedures.
 - **Note**: The stub has only comments, because this concept teaches how to define a procedure; later exercises define every name with an `'implement-me!` placeholder.
 
-### `numbers`
+### `numbers` ✅
 
 - **Prerequisites**: `basics`
 - **Teaches**: Exact integers and fractions versus inexact decimals, `exact` and `inexact`, `floor`, `ceiling`, `round` and `truncate`, `div` and `mod` (and how they differ from C-like `/` and `%` on negative numbers), `abs`, `min`, `max`, `expt` and `sqrt`.
