@@ -17,7 +17,7 @@ This is called [prefix notation][wiki-prefix].
 (* 2 (+ 3 4))  ; => 14
 ```
 
-Parentheses are not just for grouping: each pair either calls a procedure or forms part of a special form such as `define` (see below).
+Parentheses are not just for grouping: each pair either calls a procedure or forms part of a *special form*, such as `define`, which looks like a procedure call but has its own rules.
 So you cannot add extra ones as you might in other languages.
 `((+ 2 3))` is an error, because it tries to call the number `5` as a procedure.
 
@@ -47,7 +47,8 @@ If either number is a decimal, the result is a decimal.
 (mod 8 3)  ; => 2 (modulo)
 ```
 
-For negative numbers, `div` and `mod` differ from `/` and `%` in C-like languages: `(mod -8 3)` is `1`.
+For negative numbers, `div` rounds down, as Python's `//` does, so `(div -8 3)` is `-3` and `(mod -8 3)` is `1`.
+In C, Java and JavaScript, `/` and `%` give `-2` and `-2`.
 
 ## Definitions
 
@@ -101,7 +102,7 @@ These two definitions are equivalent:
 ## Names
 
 Scheme allows many more characters in names than most languages.
-Names can contain characters such as `-`, `?`, `!`, `*`, `<`, `>` and `=`, so `list->string` and `<=?` are ordinary names.
+Names can contain characters such as `-`, `?`, `!`, `*`, `<`, `>` and `=`, so `list->string` and `<=?` are valid names.
 By convention, names are lowercase words separated by hyphens, such as `total-working-time`.
 
 Other conventions you will meet:

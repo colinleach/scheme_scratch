@@ -19,7 +19,7 @@ In this syllabus, `; =>` in a code example shows the value that the expression r
 (* 2 (+ 3 4))  ; => 14
 ```
 
-Parentheses are not just for grouping: each pair either calls a procedure or forms part of a special form such as `define` (see below).
+Parentheses are not just for grouping: each pair either calls a procedure or forms part of a *special form*, such as `define`, which looks like a procedure call but has its own rules.
 So you cannot add extra ones as you might in other languages.
 `((+ 2 3))` is an error, because it tries to call the number `5` as a procedure.
 
@@ -67,7 +67,7 @@ The name and parameters go in a list, and the body follows:
 (square-plus-one 3)  ; => 10
 ```
 
-A procedure body can use any name defined at the top level, values as well as procedures: `square-plus-one` calls your own `muladd`.
+A procedure body can use any name defined at the top level, values as well as procedures: `square-plus-one` calls `muladd`, defined just above.
 
 A procedure returns the value of the last expression in its body.
 There is no `return` keyword.

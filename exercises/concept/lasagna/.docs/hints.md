@@ -4,7 +4,7 @@
 
 - Values and procedures are both created with [`define`][ref-r6rs-define].
 - Arithmetic uses prefix notation: the [procedure][ref-r6rs-arithmetic] comes first, then its arguments.
-- The tests stop at the first name that isn't defined yet, so until you have defined all four, expect an "Unbound variable" error naming a later task.
+- The tests stop at the first name that isn't defined yet, with an error such as `Unbound variable: remaining-time`.
 
 ## 1. Define the expected bake time
 

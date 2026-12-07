@@ -27,7 +27,7 @@ The columns:
 
 | #  | Concept                  | Exercise                     | Docs | Exercise | Solved | Beta | Reviewers | Notes |
 | -- | ------------------------ | ---------------------------- | ---- | -------- | ------ | ---- | --------- | ----- |
-| 1  | `basics`                 | `lasagna`                    | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
+| 1  | `basics`                 | `lasagna`                    | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 1–5 fixed; still needs a person to solve it |
 | 2  | `numbers`                | `currency-exchange`          | ⬜   | ⬜       | ⬜     | ⬜   |           | Order of the first concepts is open (S2) |
 | 3  | `booleans`               | `annalyns-infiltration`      | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
 | 4  | `conditionals`           | `cars-assemble`              | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
@@ -124,7 +124,11 @@ Record one finding per row, numbered in order.
 
 | #  | File and line | Kind | Finding | Reported by | Status | Notes |
 | -- | ------------- | ---- | ------- | ----------- | ------ | ----- |
-|    |               |      |         |             |        |       |
+| 1  | `concepts/basics/about.md:50` | correction | Said `div` and `mod` differ from `/` and `%` in "C-like languages", which isn't true of Python's `//` and `%`. | AI review | fixed | Now compares with Python, and with C, Java and JavaScript |
+| 2  | `concepts/basics/introduction.md:22`, `about.md:20` | gap | "Special form" used without explanation. | AI review | fixed | Explained where first used |
+| 3  | `concepts/basics/about.md:104` | taste | "`<=?` is an ordinary name" suggested that `<=?` exists. | AI review | fixed | Now "valid names" |
+| 4  | `concepts/basics/introduction.md:70` | taste | "Calls your own `muladd`", though the example defined it. | AI review | fixed | Now "defined just above" |
+| 5  | `exercises/concept/lasagna/.docs/hints.md:7` | correction | The error named "a later task", but names a procedure, in Guile's wording. | AI review | fixed | Quotes Guile's actual message |
 
 ### Known before review
 
