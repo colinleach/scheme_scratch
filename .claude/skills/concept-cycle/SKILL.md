@@ -57,13 +57,14 @@ Stop, report what has been done so far, and ask the user, if:
 
 ## Finish
 
-1. Update the progress note in memory: the concept and exercise are written, reviewed and findings applied, uncommitted; and the next concept in the roadmap.
-2. Write one report with these sections:
+1. Run the `flowchart` skill, to regenerate `docs/learning-path-development/flowchart.md` from the roadmap.
+2. Update the progress note in memory: the concept and exercise are written, reviewed and findings applied, uncommitted; and the next concept in the roadmap.
+3. Write one report with these sections:
    - **Concept**: what `about.md` and `introduction.md` cover, and any differences between Guile and Chez Scheme.
    - **Exercise**: the tasks, the source it was adapted from, and what changed from the source; leave this section out for a docs-only concept.
    - **Review findings applied**: for each review, the findings in one line each, with their severity.
    - **Decisions made for you**: every choice taken without asking, with how to reverse it.
    - **Checks**: each check that ran and its result, and any that could not run.
    - **Files changed**: all uncommitted, for the user to review.
-3. Stop.
+4. Stop.
    Never commit or push: the user reviews and commits in GitKraken, then starts the next cycle.

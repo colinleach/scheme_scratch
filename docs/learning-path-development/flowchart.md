@@ -1,13 +1,15 @@
 # Concept tree for the Scheme syllabus
 
-Each box is a concept exercise, and each arrow is labelled with the concept that exercise teaches.
-An arrow comes from each prerequisite concept's exercise.
+Each box is a concept exercise, and each arrow is labelled with the concept that the exercise it points to teaches.
+An arrow comes from a prerequisite concept's exercise.
+Arrows implied by a longer path are left out: if C needs A and B, and B already needs A, only the arrow from B is drawn.
 
-Green boxes have the concept and its exercise written and committed; white boxes are still planned.
+Green boxes have the concept and its exercise written; white boxes are still planned.
 
-The diagram is generated from `LEARNING_PATH_ROADMAP.md`, which is the source of truth.
+The diagram is generated from `LEARNING_PATH_ROADMAP.md`, which is the source of truth, by the `flowchart` skill.
+Don't edit it by hand.
 
-Docs-only concepts have no exercise, so they don't appear: `multiple-values`, `quasiquote`.
+Docs-only concepts have no exercise, so they don't appear, and arrows from them are left out: `multiple-values`, `quasiquote`.
 
 ```mermaid
 graph TD
@@ -63,7 +65,6 @@ style association-lists fill:#0f0
 association-lists --hash-tables--> hash-tables["high-scores"]
 style hash-tables fill:#0f0
 
-lists --vectors--> vectors["elyses-enchantments"]
 tail-recursion --vectors--> vectors["elyses-enchantments"]
 higher-order-functions --vectors--> vectors["elyses-enchantments"]
 style vectors fill:#0f0
@@ -74,23 +75,19 @@ vectors --equality--> equality["key-comparison"]
 style equality fill:#0f0
 
 symbols --records--> records["bandwagoner"]
-conditionals --records--> records["bandwagoner"]
 style records fill:#0f0
 
 records --errors--> errors["factory-sensors"]
 let --errors--> errors["factory-sensors"]
 style errors fill:#0f0
 
-numbers --rational-numbers--> rational-numbers["problematic-probabilities"]
 higher-order-functions --rational-numbers--> rational-numbers["problematic-probabilities"]
 style rational-numbers fill:#0f0
 
-higher-order-functions --sorting--> sorting["ordering-ordeal"]
 vectors --sorting--> sorting["ordering-ordeal"]
 association-lists --sorting--> sorting["ordering-ordeal"]
 style sorting fill:#0f0
 
-numbers --bitwise-operations--> bitwise-operations["secrets"]
 conditionals --bitwise-operations--> bitwise-operations["secrets"]
 style bitwise-operations fill:#0f0
 

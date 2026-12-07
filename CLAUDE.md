@@ -41,6 +41,10 @@ bin/configlet lint
 bin/configlet sync
 bin/configlet uuid
 bin/reorder-exercises           # sort config.json practice exercises by difficulty, then name
+
+# Regenerate the Mermaid concept tree, docs/learning-path-development/flowchart.md, from the roadmap
+# (the `flowchart` skill; never edit the flowchart by hand)
+python3 .claude/skills/flowchart/generate_flowchart.py [--check] [--verbose]
 ```
 
 `acronym` is excluded from Chez verification because it is Guile-only. `bin/verify-exercises-chez` currently fails at `practice/house` (its example uses an unquoted vector literal, which Chez rejects), which stops the run there; this predates the fork.

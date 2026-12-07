@@ -50,4 +50,5 @@ Read it first, and propose changes to it rather than starting again.
 2. Once the user agrees, write it into the roadmap: one ``### `<concept>` `` entry per concept, in syllabus order, each with **Prerequisites**, **Teaches**, **Concept Exercise** and, where needed, **Note** lines, following the `basics` entry.
    Don't change entries marked ✅ without asking, since their docs and exercise already exist.
    Record undecided choices under **Open questions**.
-3. On request, a draft of `concepts[]` and `exercises.concept[]` for `config.json`, with `status: "wip"` and placeholder UUIDs that `bin/configlet uuid` will replace.
+3. After changing the roadmap, run the `flowchart` skill to regenerate `docs/learning-path-development/flowchart.md`.
+4. On request, a draft of `concepts[]` and `exercises.concept[]` for `config.json`, with `status: "wip"` and placeholder UUIDs that `bin/configlet uuid` will replace.
