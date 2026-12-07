@@ -96,4 +96,5 @@ style bitwise-operations fill:#0f0
 
 strings --string-ports--> string-ports["reporting-for-duty"]
 higher-order-functions --string-ports--> string-ports["reporting-for-duty"]
+style string-ports fill:#0f0
 ```

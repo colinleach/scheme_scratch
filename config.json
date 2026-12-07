@@ -312,6 +312,19 @@
           "conditionals"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "reporting-for-duty",
+        "name": "Reporting for Duty",
+        "uuid": "12ed52ac-0537-4603-8c8a-e90f550deacf",
+        "concepts": [
+          "string-ports"
+        ],
+        "prerequisites": [
+          "strings",
+          "higher-order-functions"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
@@ -1201,6 +1214,11 @@
       "uuid": "89f5c105-33a0-4602-9484-afe6d24bbc5e",
       "slug": "multiple-values",
       "name": "Multiple Values"
+    },
+    {
+      "uuid": "6ede04b4-45c4-4c97-a848-80b388c25599",
+      "slug": "string-ports",
+      "name": "String Ports"
     }
   ],
   "key_features": [

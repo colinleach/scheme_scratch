@@ -190,12 +190,12 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Concept Exercise**: None: docs only.
 - **Note**: No track has a suitable exercise: Common Lisp's `gigasecond-anniversary` needs date functions that R6RS lacks, and Swift's and Ruby's exercises are about tuples and variadic arguments. `define-values` works in Guile and Chez but is not R6RS.
 
-### `string-ports`
+### `string-ports` ✅
 
 - **Prerequisites**: `strings`, `higher-order-functions`
 - **Teaches**: output to a port with `display`, `write` and `newline`; string output ports with `call-with-string-output-port` and `open-string-output-port`; string input ports with `open-string-input-port` and `read`; and the difference between `display` and `write`.
-- **Concept Exercise**: *Reporting for Duty* (`reporting-for-duty`, existing story, from `common-lisp/reporting-for-duty`): build report lines as strings, write them to a port passed as an argument, and write them in a form that `read` can read back.
-- **Note**: `format` works in both Guile and Chez but is not R6RS, so it stays in `about.md`. R6RS leaves the order in which arguments are evaluated unspecified, and Chez evaluates `(list (read port) (read port))` right to left, so reads from a port must be sequenced with `let*`. `open-string-output-port` returns two values, but `multiple-values` is docs only and can't be a prerequisite, so the exercise uses `call-with-string-output-port`.
+- **Concept Exercise**: *Reporting for Duty* (`reporting-for-duty`, existing story, from `common-lisp/reporting-for-duty`): build report lines as strings, write them to a port passed as an argument, and write them in a form that `read` can read back; a new task 4 reads such a report back with `read`.
+- **Note**: `format` works in both Guile and Chez but is not R6RS, so it stays in `about.md`. R6RS leaves the order in which arguments are evaluated unspecified, and Chez evaluates `(list (read port) (read port) (read port))` out of order, giving `(2 3 1)`, so reads from a port must be sequenced with `let*`. `open-string-output-port` returns two values, but `multiple-values` is docs only and can't be a prerequisite, so the exercise uses `call-with-string-output-port`.
 
 ### `quasiquote`
 
