@@ -21,7 +21,7 @@ The `add-concept` and `add-concept-exercise` skills read it.
   The cost is that the `numbers` exercise cannot use any branching.
   The user may revisit this once more exercises exist.
 - **Strings without search (decided, 2026-12-06)**: R6RS has no procedure to search inside a string (`string-contains` and `string-index` are Guile-only, and unbound in Chez).
-  The `strings` exercise is adapted so that text is found at positions worked out from `string-length`, rather than by searching.
+  The `strings` exercise is adapted so that text is found by comparing the start of a line with `string=?`, and at positions worked out from `string-length`, rather than by searching.
 
 ## Concepts
 
@@ -66,12 +66,12 @@ A ✅ marks a concept whose docs and exercise both exist.
 - **Teaches**: Recursive procedures over lists, base cases, and building a result with `cons` on the way back.
 - **Concept Exercise**: *Bird Count* (`bird-count`, existing story, from `elixir/bird-count`, plus a new task that builds a list): total and query daily bird counts held in a list.
 
-### `strings`
+### `strings` ✅
 
 - **Prerequisites**: `conditionals`
 - **Teaches**: String literals and escapes, `string-length`, `string-ref`, `substring`, `string-append`, `string=?` and `string<?`, `string-upcase` and `string-downcase`, and `number->string` and `string->number`.
-- **Concept Exercise**: *Log Levels* (`log-levels`, existing story, from `julia/log-levels`, adapted): extract the level and message from log lines.
-- **Note**: R6RS has no string search, so the tasks are adapted so that the level and message are found at positions worked out from `string-length` (see **Open questions**).
+- **Concept Exercise**: *Log Levels* (`log-levels`, existing story, from `julia/log-levels`, adapted): extract the level and message from log lines, and convert them to and from a short format with numeric levels.
+- **Note**: R6RS has no string search, so the level is found by comparing the start of the line with each level, and the message by its position, worked out from `string-length`. `string-ref`, `string<?` and escapes are in `about.md` only.
 
 ### `symbols`
 
