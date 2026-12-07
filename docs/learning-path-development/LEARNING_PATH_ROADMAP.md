@@ -86,12 +86,12 @@ A ✅ marks a concept whose docs and exercise both exist.
 - **Concept Exercise**: *Squeaky Clean* (`squeaky-clean`, existing story, from `julia/squeaky-clean`): clean up identifiers character by character.
 - **Note**: Code points (`char->integer` and `integer->char`) are in `about.md` only, since the exercise doesn't need them.
 
-### `let`
+### `let` ✅
 
 - **Prerequisites**: `numbers`
 - **Teaches**: Local bindings with `let` and `let*`, internal `define`, and scope.
-- **Concept Exercise**: *Mario's Marvellous Lasagna* (`marios-marvellous-lasagna`, existing story, from `elm/marios-marvellous-lasagna`).
-- **Note**: The Elm exercise has only one task, so it needs more tasks.
+- **Concept Exercise**: *Mario's Marvellous Lasagna* (`marios-marvellous-lasagna`, existing story, from `elm/marios-marvellous-lasagna`): the remaining cooking time with `let`, the sauce left over with `let*`, and the cost of the shopping with an internal helper.
+- **Note**: The Elm exercise has only one task, so tasks 2 and 3 are new, one for `let*` and one for internal `define`.
 
 ### `lambda`
 
