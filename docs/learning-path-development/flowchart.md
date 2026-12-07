@@ -7,7 +7,7 @@ Green boxes have the concept and its exercise written and committed; white boxes
 
 The diagram is generated from `LEARNING_PATH_ROADMAP.md`, which is the source of truth.
 
-Docs-only concepts have no exercise, so they don't appear: `multiple-values`, `quasiquote`, `macros`.
+Docs-only concepts have no exercise, so they don't appear: `multiple-values`, `quasiquote`.
 
 ```mermaid
 graph TD
@@ -97,4 +97,7 @@ style bitwise-operations fill:#0f0
 strings --string-ports--> string-ports["reporting-for-duty"]
 higher-order-functions --string-ports--> string-ports["reporting-for-duty"]
 style string-ports fill:#0f0
+
+lambda --macros--> macros["signal-stencils"]
+style macros fill:#0f0
 ```

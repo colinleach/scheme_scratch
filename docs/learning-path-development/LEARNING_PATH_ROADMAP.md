@@ -208,8 +208,8 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 
 - **Prerequisites**: `lambda`, `quasiquote`
 - **Teaches**: `define-syntax` with `syntax-rules`: patterns, templates, ellipses (`...`), literals, recursive macros, and hygiene; when to write a macro rather than a procedure.
-- **Concept Exercise**: None: docs only, for now.
-- **Note**: Factor's `signal-stencils` could be adapted later: its tasks (repeat a body twice, compose several procedures, unroll a loop over literal values) can be written with `syntax-rules`. `syntax-case` (hygienic, but able to break hygiene on purpose) and Guile's non-hygienic `define-macro` belong in `about.md` only.
+- **Concept Exercise**: *Signal Stencils* (`signal-stencils`, existing story, from `factor/signal-stencils`): `twice` evaluates an expression twice, `collect` evaluates a body for each of several values, `chain` threads a value through steps (recursive), and `signal-case` chooses a result by a numeric code (literals and hygiene).
+- **Note**: `quasiquote` is docs only, so the exercise lists only `lambda` as a prerequisite, and doesn't need quasiquote. Factor's `repeat-quot` needs a literal count, which `syntax-rules` can't count with, so it is dropped; `signal-case` is new. `syntax-case` (hygienic, but able to break hygiene on purpose) and Guile's non-hygienic `define-macro` belong in `about.md` only.
 
 ## Later ideas
 

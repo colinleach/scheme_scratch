@@ -325,6 +325,18 @@
           "higher-order-functions"
         ],
         "status": "wip"
+      },
+      {
+        "slug": "signal-stencils",
+        "name": "Signal Stencils",
+        "uuid": "f9e844b1-85cf-456a-b68a-62f8d5c4f0a8",
+        "concepts": [
+          "macros"
+        ],
+        "prerequisites": [
+          "lambda"
+        ],
+        "status": "wip"
       }
     ],
     "practice": [
