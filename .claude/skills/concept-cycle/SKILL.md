@@ -17,10 +17,10 @@ It doesn't replace them: each step loads its own skill and follows it, and each 
    If the user named one, use it.
    Otherwise take the first entry in `docs/learning-path-development/LEARNING_PATH_ROADMAP.md` that has no ✅, and check that every one of its prerequisites has a ✅.
 3. Read the entry, and stop to ask the user if any of these is true:
-   - it has no **Concept Exercise**, or offers a choice of source exercises ("X, or Y");
+   - it has no **Concept Exercise** line, or offers a choice of source exercises ("X, or Y");
    - its **Note** or **Open questions** leaves a decision to the user;
    - its **Teaches** list looks too big for one exercise (see `add-concept`).
-4. Tell the user in one line which concept and exercise the cycle will do, then start without waiting.
+4. Tell the user in one line which concept and exercise the cycle will do, or that the concept is docs only, then start without waiting.
 
 ## The steps
 
@@ -32,6 +32,8 @@ Run these in order, each with the Skill tool, and follow that skill's instructio
 4. `add-concept-exercise <concept> <exercise>`
 5. `review-concept-exercise <exercise>`
 6. Apply every finding from step 5.
+
+A *docs-only* concept, whose **Concept Exercise** line says "None: docs only", has no exercise: run only steps 1 to 3, then mark its roadmap entry ✅.
 
 The review skills are read-only and end by asking which findings to apply.
 In this cycle the user has already answered: apply all of them.
@@ -58,7 +60,7 @@ Stop, report what has been done so far, and ask the user, if:
 1. Update the progress note in memory: the concept and exercise are written, reviewed and findings applied, uncommitted; and the next concept in the roadmap.
 2. Write one report with these sections:
    - **Concept**: what `about.md` and `introduction.md` cover, and any differences between Guile and Chez Scheme.
-   - **Exercise**: the tasks, the source it was adapted from, and what changed from the source.
+   - **Exercise**: the tasks, the source it was adapted from, and what changed from the source; leave this section out for a docs-only concept.
    - **Review findings applied**: for each review, the findings in one line each, with their severity.
    - **Decisions made for you**: every choice taken without asking, with how to reverse it.
    - **Checks**: each check that ran and its result, and any that could not run.

@@ -14,6 +14,9 @@ The `add-concept` and `add-concept-exercise` skills read it.
 - **Portable R6RS**: the test runner uses only Guile, so every exercise must work under Guile.
   Exercises should also work under Chez Scheme where possible; any exception is noted on its concept below.
 - **Reuse existing Exercism stories** where they fit, and invent new stories only where none does.
+- **Docs-only concepts**: a concept with no suitable exercise in any track can be written without one, as reference docs to link to.
+  Its **Concept Exercise** line says "None: docs only".
+  No exercise can list it as a prerequisite, since no exercise teaches it, so its **Prerequisites** only suggest a reading order.
 
 ## Open questions
 
@@ -25,7 +28,7 @@ The `add-concept` and `add-concept-exercise` skills read it.
 
 ## Concepts
 
-A ✅ marks a concept whose docs and exercise both exist.
+A ✅ marks a concept whose docs and exercise both exist, or whose docs exist for a docs-only concept.
 
 ### `basics` ✅
 
@@ -180,15 +183,35 @@ A ✅ marks a concept whose docs and exercise both exist.
 - **Concept Exercise**: *Secrets* (`secrets`, existing story, from `julia/secrets`).
 - **Note**: every value is non-negative, since R6RS integers have no fixed size and no logical shift; a new task 5, `bit-on?`, practises `bitwise-bit-set?`.
 
+### `multiple-values`
+
+- **Prerequisites**: `let`, `lambda`
+- **Teaches**: `values`, `call-with-values`, `let-values` and `let*-values`, with procedures that return several values, such as `div-and-mod` and `exact-integer-sqrt`.
+- **Concept Exercise**: None: docs only.
+- **Note**: No track has a suitable exercise: Common Lisp's `gigasecond-anniversary` needs date functions that R6RS lacks, and Swift's and Ruby's exercises are about tuples and variadic arguments. `define-values` works in Guile and Chez but is not R6RS.
+
+### `string-ports`
+
+- **Prerequisites**: `strings`, `higher-order-functions`
+- **Teaches**: output to a port with `display`, `write` and `newline`; string output ports with `call-with-string-output-port` and `open-string-output-port`; string input ports with `open-string-input-port` and `read`; and the difference between `display` and `write`.
+- **Concept Exercise**: *Reporting for Duty* (`reporting-for-duty`, existing story, from `common-lisp/reporting-for-duty`): build report lines as strings, write them to a port passed as an argument, and write them in a form that `read` can read back.
+- **Note**: `format` works in both Guile and Chez but is not R6RS, so it stays in `about.md`. R6RS leaves the order in which arguments are evaluated unspecified, and Chez evaluates `(list (read port) (read port))` right to left, so reads from a port must be sequenced with `let*`. `open-string-output-port` returns two values, but `multiple-values` is docs only and can't be a prerequisite, so the exercise uses `call-with-string-output-port`.
+
+### `quasiquote`
+
+- **Prerequisites**: `symbols`, `lists`
+- **Teaches**: `quasiquote`, `unquote` and `unquote-splicing`, in their long forms and as `` ` ``, `,` and `,@`; building lists and nested data from a template; and quasiquoted vectors.
+- **Concept Exercise**: None: docs only.
+- **Note**: No track has an exercise on quasiquotation.
+
+### `macros`
+
+- **Prerequisites**: `lambda`, `quasiquote`
+- **Teaches**: `define-syntax` with `syntax-rules`: patterns, templates, ellipses (`...`), literals, recursive macros, and hygiene; when to write a macro rather than a procedure.
+- **Concept Exercise**: None: docs only, for now.
+- **Note**: Factor's `signal-stencils` could be adapted later: its tasks (repeat a body twice, compose several procedures, unroll a loop over literal values) can be written with `syntax-rules`. Non-hygienic macros (`syntax-case`, and Guile's `define-macro`) belong in `about.md` only.
+
 ## Later ideas
-
-These are not yet planned in detail, and each would need a new story.
-
-- `quasiquote`: `quasiquote`, `unquote` and `unquote-splicing`; prerequisite `symbols`.
-- `macros`: `define-syntax` with `syntax-rules`; prerequisites `quasiquote` and `lambda`.
-- `multiple-values`: `values`, `call-with-values` and `let-values`; prerequisite `let`.
-- `string-ports`: `display` and `write` to ports, and `call-with-string-output-port`; prerequisites `strings` and `higher-order-functions`.
-  `format` works in both Guile and Chez but is not R6RS.
 
 Not planned, because R6RS does not cover them: dates and times, regular expressions, and random numbers.
 Continuations (`call/cc`) are left out for now as too advanced.
