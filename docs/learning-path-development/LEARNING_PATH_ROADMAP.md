@@ -183,7 +183,7 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Concept Exercise**: *Secrets* (`secrets`, existing story, from `julia/secrets`).
 - **Note**: every value is non-negative, since R6RS integers have no fixed size and no logical shift; a new task 5, `bit-on?`, practises `bitwise-bit-set?`.
 
-### `multiple-values`
+### `multiple-values` ✅
 
 - **Prerequisites**: `let`, `lambda`
 - **Teaches**: `values`, `call-with-values`, `let-values` and `let*-values`, with procedures that return several values, such as `div-and-mod` and `exact-integer-sqrt`.
