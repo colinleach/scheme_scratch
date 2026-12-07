@@ -8,7 +8,7 @@ Scheme has them built in, and they are what you get by default when you divide i
 
 ## Exact fractions
 
-The Numbers concept showed that integers and fractions are [*exact*][ref-r6rs-exactness], and that dividing exact numbers gives an exact result:
+The [Numbers concept][concept-numbers] showed that integers and fractions are [*exact*][ref-r6rs-exactness], and that dividing exact numbers gives an exact result:
 
 ```scheme
 (/ 3 4)        ; => 3/4
@@ -171,3 +171,4 @@ Dividing an exact number by exact zero is an error in both Guile and Chez Scheme
 [web-tspl-numbers]: https://www.scheme.com/tspl4/objects.html#./objects:h4
 [wiki-rational]: https://en.wikipedia.org/wiki/Rational_number
 [wiki-floating-point]: https://en.wikipedia.org/wiki/Floating-point_arithmetic
+[concept-numbers]: https://exercism.org/tracks/scheme/concepts/numbers

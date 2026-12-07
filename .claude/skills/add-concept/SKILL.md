@@ -42,6 +42,10 @@ Then add an entry to `concepts[]` in the top-level `config.json`:
 }
 ```
 
+Where `about.md` or `introduction.md` mentions another concept of this syllabus, as in "the Lists concept", link it with a `concept-` label, following **Links between concepts** in `CLAUDE.md`.
+In `introduction.md`, link only concepts up the prerequisite chain.
+These links are the one exception to checking that every link loads: they stay broken until the track is published.
+
 Never guess a documentation URL.
 Check that every link in `about.md`, `introduction.md` and `links.json` loads (for example with `curl -sIL -o /dev/null -w '%{http_code}' <url>`), and that each anchor exists on its page.
 

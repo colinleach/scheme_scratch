@@ -96,7 +96,7 @@ These two definitions are equivalent:
 (define square (lambda (x) (* x x)))
 ```
 
-`lambda` gets its own concept later in the syllabus.
+`lambda` gets its own concept, [Lambda][concept-lambda], later in the syllabus.
 
 ## Names
 
@@ -148,3 +148,4 @@ The "Getting Started" chapter of [The Scheme Programming Language][web-tspl] is 
 [ref-r6rs-define]: https://www.r6rs.org/final/html/r6rs/r6rs-Z-H-14.html#node_sec_11.2
 [ref-r6rs-lambda]: https://www.r6rs.org/final/html/r6rs/r6rs-Z-H-14.html#node_sec_11.4.2
 [web-tspl]: https://www.scheme.com/tspl4/start.html
+[concept-lambda]: https://exercism.org/tracks/scheme/concepts/lambda

@@ -131,7 +131,7 @@ Predicates combine naturally with `and`, `or` and `not`:
 (boolean=? #t #f)    ; => #f
 ```
 
-Comparisons such as `=` and `<`, and choosing between values with `if` and `cond`, are in the Conditionals concept.
+Comparisons such as `=` and `<`, and choosing between values with `if` and `cond`, are in the [Conditionals concept][concept-conditionals].
 
 ## Further reading
 
@@ -145,3 +145,4 @@ Comparisons such as `=` and `<`, and choosing between values with `if` and `cond
 [ref-r6rs-and-or]: https://www.r6rs.org/final/html/r6rs/r6rs-Z-H-14.html#node_sec_11.4.5
 [ref-guile-booleans]: https://www.gnu.org/software/guile/manual/html_node/Booleans.html
 [web-tspl-conditionals]: https://www.scheme.com/tspl4/control.html#./control:h3
+[concept-conditionals]: https://exercism.org/tracks/scheme/concepts/conditionals

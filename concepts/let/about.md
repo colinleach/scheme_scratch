@@ -180,7 +180,7 @@ But code that relies on this won't run in Chez Scheme.
 ## More forms of `let`
 
 Scheme has more binding forms.
-*Named `let`*, in the Tail Recursion concept, makes a loop.
+*Named `let`*, in the [Tail Recursion concept][concept-tail-recursion], makes a loop.
 Others, such as `letrec` and `let-values`, are described in the R6RS section on binding constructs.
 
 ## Further reading
@@ -196,3 +196,4 @@ Others, such as `letrec` and `let-values`, are described in the R6RS section on 
 [web-tspl-let-intro]: https://www.scheme.com/tspl4/start.html#./start:h4
 [web-tspl-local-binding]: https://www.scheme.com/tspl4/binding.html#./binding:h4
 [wiki-scope]: https://en.wikipedia.org/wiki/Scope_(computer_science)
+[concept-tail-recursion]: https://exercism.org/tracks/scheme/concepts/tail-recursion

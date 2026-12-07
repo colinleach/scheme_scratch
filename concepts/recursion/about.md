@@ -110,7 +110,7 @@ Here, `even?` tests whether a number is even:
 ```
 
 Procedures like these, which transform or filter every element of a list, are very common.
-Scheme has general versions of them, which come in the Higher-Order Functions concept.
+Scheme has general versions of them, which come in the [Higher-Order Functions concept][concept-higher-order-functions].
 
 ## Recursion over numbers
 
@@ -160,7 +160,7 @@ In many languages, a few thousand nested calls cause a "stack overflow" error.
 
 Guile and Chez Scheme both grow the stack as needed, so recursing over a list of a million elements works.
 Even so, a procedure that recurses on every element uses memory in proportion to the length of the list.
-The Tail Recursion concept shows how to write loops that run in constant memory.
+The [Tail Recursion concept][concept-tail-recursion] shows how to write loops that run in constant memory.
 
 ## Further reading
 
@@ -172,3 +172,5 @@ The Tail Recursion concept shows how to write loops that run in constant memory.
 [wiki-call-stack]: https://en.wikipedia.org/wiki/Call_stack
 [web-tspl-recursion]: https://www.scheme.com/tspl4/start.html#./start:h8
 [web-sicp-recursion]: https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book-Z-H-11.html#%_sec_1.2.1
+[concept-higher-order-functions]: https://exercism.org/tracks/scheme/concepts/higher-order-functions
+[concept-tail-recursion]: https://exercism.org/tracks/scheme/concepts/tail-recursion

@@ -150,7 +150,7 @@ Test with `who-condition?`, `message-condition?` and `irritants-condition?` befo
 ```
 
 This is a simple way to make your own kinds of error.
-A record, from the Records concept, can carry as much information as you need:
+A record, from the [Records concept][concept-records], can carry as much information as you need:
 
 ```scheme
 (define-record-type machine-error
@@ -180,7 +180,7 @@ With `raise-continuable`, the handler's result becomes the value of the `raise-c
 ; => 11
 ```
 
-It takes two procedures, written with `lambda` from the Lambda concept.
+It takes two procedures, written with `lambda` from the [Lambda concept][concept-lambda].
 After a plain `raise`, the handler must not return; if it does, a second exception is raised.
 For most programs, `guard` is simpler.
 
@@ -206,3 +206,5 @@ This track uses the R6RS forms, which work in both.
 [ref-guile-exceptions]: https://www.gnu.org/software/guile/manual/html_node/Exceptions.html
 [web-tspl-exceptions]: https://www.scheme.com/tspl4/exceptions.html
 [wiki-exception]: https://en.wikipedia.org/wiki/Exception_handling_(programming)
+[concept-records]: https://exercism.org/tracks/scheme/concepts/records
+[concept-lambda]: https://exercism.org/tracks/scheme/concepts/lambda

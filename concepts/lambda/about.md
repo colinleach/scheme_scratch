@@ -86,7 +86,7 @@ A parameter can be a procedure, which the body calls:
 
 A procedure that takes or returns another procedure is called a *higher-order* procedure.
 `lambda` is handy for the argument, when the procedure is short and needed only once.
-Scheme has many built-in higher-order procedures, which come in the Higher-Order Functions concept.
+Scheme has many built-in higher-order procedures, which come in the [Higher-Order Functions concept][concept-higher-order-functions].
 
 ## Returning procedures
 
@@ -136,7 +136,7 @@ When `make-adder` returns, its call is over, but the new procedure still has `n`
 A procedure made by `lambda` keeps the bindings of the names it uses from where it was made.
 A procedure together with these bindings is called a [*closure*][wiki-closure].
 
-This follows from the scope rules in the Let concept: a name refers to the binding that encloses it in the code.
+This follows from the scope rules in the [Let concept][concept-let]: a name refers to the binding that encloses it in the code.
 That stays true wherever the procedure is later called.
 
 ```scheme
@@ -202,7 +202,7 @@ Instead of a list of parameters, give a single name, and the arguments arrive in
 ```
 
 With a dot before the last parameter, the earlier parameters are required, and the rest arrive as a list.
-The dot is the same one that a pair prints with, as in `(1 . 2)` in the Lists concept:
+The dot is the same one that a pair prints with, as in `(1 . 2)` in the [Lists concept][concept-lists]:
 
 ```scheme
 ((lambda (first . rest) rest) 1 2 3)  ; => (2 3)
@@ -227,3 +227,6 @@ This is how procedures such as `+` and `list` take any number of arguments.
 [wiki-lambda-calculus]: https://en.wikipedia.org/wiki/Lambda_calculus
 [wiki-composition]: https://en.wikipedia.org/wiki/Function_composition_(computer_science)
 [wiki-closure]: https://en.wikipedia.org/wiki/Closure_(computer_programming)
+[concept-higher-order-functions]: https://exercism.org/tracks/scheme/concepts/higher-order-functions
+[concept-let]: https://exercism.org/tracks/scheme/concepts/let
+[concept-lists]: https://exercism.org/tracks/scheme/concepts/lists

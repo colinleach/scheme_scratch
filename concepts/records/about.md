@@ -148,7 +148,7 @@ The long name in Chez Scheme's output is generated, and changes from run to run.
 
 - `(parent <type>)` makes a record type that extends another: a `dog` with parent `animal` has the fields of both, and `animal?` and `animal-name` work on a `dog`.
 - `(protocol ...)` replaces the default constructor with one of your own, for example to give fields default values or to check the arguments.
-  It takes a procedure, written with `lambda` from the Lambda concept.
+  It takes a procedure, written with `lambda` from the [Lambda concept][concept-lambda].
 - `(opaque #t)`, `(sealed #t)` and `(nongenerative ...)` control how the type can be inspected, extended, and redefined.
 
 ```scheme
@@ -194,3 +194,4 @@ R7RS, a later version of the Scheme standard, adopted the SRFI-9 form.
 [ref-guile-records]: https://www.gnu.org/software/guile/manual/html_node/Records.html
 [web-tspl-records]: https://www.scheme.com/tspl4/records.html
 [wiki-record]: https://en.wikipedia.org/wiki/Record_(computer_science)
+[concept-lambda]: https://exercism.org/tracks/scheme/concepts/lambda

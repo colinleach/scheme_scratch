@@ -56,7 +56,7 @@ There can be several bindings, and each can have any number of names:
 ; => (1 2 3)
 ```
 
-As in a `lambda`'s parameters, from the Lambda concept, a dot before the last name collects the remaining values into a list, and a single name without parentheses collects them all:
+As in a `lambda`'s parameters, from the [Lambda concept][concept-lambda], a dot before the last name collects the remaining values into a list, and a single name without parentheses collects them all:
 
 ```scheme
 (let-values (((first . rest) (values 1 2 3)))
@@ -105,7 +105,7 @@ Passing `list` as the consumer is a quick way to see every value a procedure ret
 ## Built-in procedures that return several values
 
 R6RS has a few.
-`partition` comes from the Higher-Order Functions concept, and `hashtable-entries` from the Hash Tables concept.
+`partition` comes from the [Higher-Order Functions concept][concept-higher-order-functions], and `hashtable-entries` from the [Hash Tables concept][concept-hash-tables].
 
 
 | Procedure            | Returns                                                  | Example                        |
@@ -116,7 +116,7 @@ R6RS has a few.
 | `partition`          | the elements that pass a test, and those that fail it    | `(partition even? '(1 2 3))` → `(2)`, `(1 3)` |
 | `hashtable-entries`  | the keys of a hash table, and the values in the same order | two vectors                  |
 
-`div-and-mod` returns the results of `div` and `mod`, from the Numbers concept, in one call.
+`div-and-mod` returns the results of `div` and `mod`, from the [Numbers concept][concept-numbers], in one call.
 Working out both at once is cheaper than calling `div` and `mod` separately.
 
 ```scheme
@@ -141,10 +141,10 @@ A list says that there may be any number, all of the same kind.
 Values also avoid building a list only to take it apart again.
 
 But values can't be stored, put in a list, or passed on as one argument.
-When the results need to be kept together, as in a table of results, return a list or a record, from the Records concept.
+When the results need to be kept together, as in a table of results, return a list or a record, from the [Records concept][concept-records].
 
 To turn values into a list, use `list` as the consumer of `call-with-values`.
-To turn a list into values, use `apply`, from the Higher-Order Functions concept, with `values`:
+To turn a list into values, use `apply`, from the [Higher-Order Functions concept][concept-higher-order-functions], with `values`:
 
 ```scheme
 (call-with-values (lambda () (apply values '(a b c))) list)  ; => (a b c)
@@ -208,3 +208,8 @@ Guile needs `(use-modules (srfi srfi-8))` before it, and Chez Scheme doesn't hav
 [ref-guile-values]: https://www.gnu.org/software/guile/manual/html_node/Multiple-Values.html
 [web-tspl-values]: https://www.scheme.com/tspl4/control.html#./control:h8
 [web-srfi-8]: https://srfi.schemers.org/srfi-8/srfi-8.html
+[concept-lambda]: https://exercism.org/tracks/scheme/concepts/lambda
+[concept-higher-order-functions]: https://exercism.org/tracks/scheme/concepts/higher-order-functions
+[concept-hash-tables]: https://exercism.org/tracks/scheme/concepts/hash-tables
+[concept-numbers]: https://exercism.org/tracks/scheme/concepts/numbers
+[concept-records]: https://exercism.org/tracks/scheme/concepts/records

@@ -68,7 +68,7 @@ For everything else, such as strings, pairs and vectors, it is the same as `eq?`
 (eqv? 1/2 0.5)  ; => #f
 ```
 
-`eqv?` is what `assv`, from the Association Lists concept, uses to compare keys.
+`eqv?` is what `assv`, from the [Association Lists concept][concept-association-lists], uses to compare keys.
 
 ## `equal?`: the same contents
 
@@ -93,7 +93,7 @@ Since it uses `eqv?` for the elements, `equal?` doesn't ignore the difference be
 `equal?` is the most useful of the three when you want to know whether two values look the same.
 It is also the slowest, since it may have to look at every element, and it is what `assoc`, `member` and the test suites of this track use.
 
-`equal?` doesn't compare procedures, or the hash tables of the Hash Tables concept, by their contents: they are `equal?` only if they are the same object.
+`equal?` doesn't compare procedures, or the hash tables of the [Hash Tables concept][concept-hash-tables], by their contents: they are `equal?` only if they are the same object.
 
 ## Choosing between them
 
@@ -124,7 +124,7 @@ This is usually what you want for numbers, and it is the only one of these predi
 
 `=` accepts only numbers: `(= 'a 'a)` is an error.
 
-Two inexact numbers can differ in surprising ways, as the Numbers concept showed with `(+ 0.1 0.2)`.
+Two inexact numbers can differ in surprising ways, as the [Numbers concept][concept-numbers] showed with `(+ 0.1 0.2)`.
 Floating-point numbers also have two zeros and a "not a number" value, `+nan.0`:
 
 ```scheme
@@ -173,7 +173,7 @@ Write one from the type-specific predicates:
 (same-numbers? '(13 23) '(13 23.0))  ; => #t
 ```
 
-`for-all` from the Higher-Order Functions concept takes several lists, so it can compare them element by element.
+`for-all` from the [Higher-Order Functions concept][concept-higher-order-functions] takes several lists, so it can compare them element by element.
 Check the lengths first, since `for-all` requires lists of the same length.
 
 ## Further reading
@@ -192,3 +192,7 @@ Check the lengths first, since `for-all` requires lists of the same length.
 [ref-guile-equality]: https://www.gnu.org/software/guile/manual/html_node/Equality.html
 [web-tspl-equivalence]: https://www.scheme.com/tspl4/objects.html#./objects:h2
 [wiki-relational]: https://en.wikipedia.org/wiki/Relational_operator
+[concept-association-lists]: https://exercism.org/tracks/scheme/concepts/association-lists
+[concept-hash-tables]: https://exercism.org/tracks/scheme/concepts/hash-tables
+[concept-numbers]: https://exercism.org/tracks/scheme/concepts/numbers
+[concept-higher-order-functions]: https://exercism.org/tracks/scheme/concepts/higher-order-functions

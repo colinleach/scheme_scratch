@@ -1,6 +1,6 @@
 # About
 
-The Symbols concept showed that a quote mark, `'`, writes a value literally: nothing inside it is evaluated.
+The [Symbols concept][concept-symbols] showed that a quote mark, `'`, writes a value literally: nothing inside it is evaluated.
 
 ```scheme
 (define x 42)
@@ -30,7 +30,7 @@ A template with no commas is the same as a quoted list:
 (equal? `(1 2 3) '(1 2 3))  ; => #t
 ```
 
-Without quasiquote, the first example needs `list`, from the Lists concept, and a quote for each symbol:
+Without quasiquote, the first example needs `list`, from the [Lists concept][concept-lists], and a quote for each symbol:
 
 ```scheme
 (list 'x 'is x)  ; => (x is 42)
@@ -65,14 +65,14 @@ Commas work at any depth inside the template:
 `(1 (2 ,x) ((3 ,(+ x 1))))  ; => (1 (2 42) ((3 43)))
 ```
 
-This makes quasiquote a natural way to build nested data, such as the association lists of the Association Lists concept, whose entries are pairs written with a dot:
+This makes quasiquote a natural way to build nested data, such as the association lists of the [Association Lists concept][concept-association-lists], whose entries are pairs written with a dot:
 
 ```scheme
 (define name "Ann")
 `((name . ,name) (age . ,x))  ; => ((name . "Ann") (age . 42))
 ```
 
-A template can also be a vector, from the Vectors concept:
+A template can also be a vector, from the [Vectors concept][concept-vectors]:
 
 ```scheme
 `#(a ,x ,@nums)  ; => #(a 42 1 2 3)
@@ -117,7 +117,7 @@ A list that starts with a symbol looks like Scheme code, so quasiquote can build
 ```
 
 The result is only a list: it isn't evaluated.
-Building code like this is the basis of *macros*, which the Macros concept covers.
+Building code like this is the basis of *macros*, which the [Macros concept][concept-macros] covers.
 Scheme's own macros, with `syntax-rules`, use patterns instead of quasiquote, but quasiquote is how macros are written in many other Lisps.
 
 This track's test files use quasiquote too.
@@ -154,3 +154,8 @@ Each list of tests is a template, so that the test cases are kept as data until 
 [ref-guile-expression-syntax]: https://www.gnu.org/software/guile/manual/html_node/Expression-Syntax.html
 [web-tspl-quotation]: https://www.scheme.com/tspl4/objects.html#./objects:h1
 [wiki-lisp-quoting]: https://en.wikipedia.org/wiki/Lisp_(programming_language)#Self-evaluating_forms_and_quoting
+[concept-symbols]: https://exercism.org/tracks/scheme/concepts/symbols
+[concept-lists]: https://exercism.org/tracks/scheme/concepts/lists
+[concept-association-lists]: https://exercism.org/tracks/scheme/concepts/association-lists
+[concept-macros]: https://exercism.org/tracks/scheme/concepts/macros
+[concept-vectors]: https://exercism.org/tracks/scheme/concepts/vectors

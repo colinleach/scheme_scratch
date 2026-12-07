@@ -95,6 +95,24 @@ The [Scheme][wiki-scheme] programming language...
 [wiki-scheme]: https://en.wikipedia.org/wiki/Scheme_(programming_language)
 ```
 
+### Links between concepts
+
+When a concept's docs mention another concept of this syllabus by name, link the mention with a `concept-` label and the concept's URL on the Exercism website:
+
+```markdown
+A record, from the [Records concept][concept-records], can carry as much information as you need.
+
+[concept-records]: https://exercism.org/tracks/scheme/concepts/records
+```
+
+These links stay broken until the track is published, which is fine.
+Link every mention, not only the first; define each label once per file.
+
+- In `introduction.md`, link only concepts the student has already met: those up the concept's prerequisite chain.
+  Introductions otherwise avoid links, but these are an exception.
+  `bin/configlet generate -u -y` copies the links, with their definitions, into each exercise's generated `.docs/introduction.md`.
+- In `about.md`, which is a lasting reference, forward links to later concepts and links to docs-only concepts are also fine.
+
 ## Finishing a task
 
 Before finishing, look at `git status` and `git diff`, and run the checks that fit the change (see Commands). Report which checks ran and their results, and which could not run; never claim that a check passed if it did not run.

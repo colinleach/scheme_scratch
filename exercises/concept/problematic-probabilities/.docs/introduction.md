@@ -2,7 +2,7 @@
 
 ## Rational Numbers
 
-The Numbers concept showed that dividing two integers gives an exact fraction, such as `3/4`, rather than a rounded decimal.
+The [Numbers concept][concept-numbers] showed that dividing two integers gives an exact fraction, such as `3/4`, rather than a rounded decimal.
 These fractions are *rational numbers*, and they are a full kind of number in Scheme.
 
 ### Exact arithmetic
@@ -61,3 +61,5 @@ A float is usually only an approximation, and `exact` gives the fraction it repr
 ```
 
 The result is exact only if both arguments are exact.
+
+[concept-numbers]: https://exercism.org/tracks/scheme/concepts/numbers

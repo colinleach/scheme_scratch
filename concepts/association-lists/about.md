@@ -16,7 +16,7 @@ Each element is a pair: the `car` is the key, and the `cdr` is its value.
 
 ## Pairs
 
-The Lists concept showed that a list is made of pairs.
+The [Lists concept][concept-lists] showed that a list is made of pairs.
 A pair holds two values, and `cons` makes one:
 
 ```scheme
@@ -93,7 +93,7 @@ The three procedures differ only in how they compare keys:
 | `assv`    | `eqv?`        | numbers or characters |
 | `assoc`   | `equal?`      | strings or lists      |
 
-[`eq?`][ref-r6rs-equivalence], from the Symbols concept, tests whether two values are the same object.
+[`eq?`][ref-r6rs-equivalence], from the [Symbols concept][concept-symbols], tests whether two values are the same object.
 That works for symbols, since every symbol with the same name is the same object.
 Two strings with the same characters may be different objects, so `assq` can't find a string key:
 
@@ -118,7 +118,7 @@ R6RS also has `assp`, which takes a predicate instead of a key:
 
 ## Changing an alist
 
-An alist is an ordinary list, so the procedures of the Higher-Order Functions concept can make a changed copy of it.
+An alist is an ordinary list, so the procedures of the [Higher-Order Functions concept][concept-higher-order-functions] can make a changed copy of it.
 The original alist stays as it was.
 
 To add an entry, `cons` it on the front:
@@ -188,7 +188,7 @@ They are not part of R6RS, and Chez Scheme doesn't have them.
 An alist is simple, prints readably, and keeps its entries in order.
 But every lookup searches the list from the front, so it gets slower as the list grows.
 For a few dozen entries, that doesn't matter.
-For thousands of entries that are looked up often, a hash table, from the Hash Tables concept, is much faster.
+For thousands of entries that are looked up often, a hash table, from the [Hash Tables concept][concept-hash-tables], is much faster.
 
 ## Further reading
 
@@ -203,3 +203,7 @@ For thousands of entries that are looked up often, a hash table, from the Hash T
 [web-tspl-lists]: https://www.scheme.com/tspl4/objects.html#./objects:h3
 [web-tspl-equivalence]: https://www.scheme.com/tspl4/objects.html#./objects:h2
 [wiki-alist]: https://en.wikipedia.org/wiki/Association_list
+[concept-lists]: https://exercism.org/tracks/scheme/concepts/lists
+[concept-symbols]: https://exercism.org/tracks/scheme/concepts/symbols
+[concept-higher-order-functions]: https://exercism.org/tracks/scheme/concepts/higher-order-functions
+[concept-hash-tables]: https://exercism.org/tracks/scheme/concepts/hash-tables

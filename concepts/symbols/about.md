@@ -32,7 +32,7 @@ undefined-name  ; error: unbound variable
 'apple         ; => apple
 ```
 
-The Lists concept used the same quote mark to write a list literally.
+The [Lists concept][concept-lists] used the same quote mark to write a list literally.
 A quoted list can hold symbols, because nothing inside it is evaluated:
 
 ```scheme
@@ -112,9 +112,9 @@ Strings are different: two strings with the same characters are usually *differe
 ```
 
 Use `string=?` for strings and `eq?` for symbols.
-The Equality concept explains `eq?` and its relatives in full.
+The [Equality concept][concept-equality] explains `eq?` and its relatives in full.
 
-`member` from the Lists concept also works with symbols:
+`member` from the [Lists concept][concept-lists] also works with symbols:
 
 ```scheme
 (member 'green '(red green blue))  ; => (green blue)
@@ -171,3 +171,5 @@ Symbols have no procedures for their characters, so to look inside a symbol, con
 [ref-r6rs-quote]: https://www.r6rs.org/final/html/r6rs/r6rs-Z-H-14.html#node_sec_11.4.1
 [ref-guile-symbols]: https://www.gnu.org/software/guile/manual/html_node/Symbols.html
 [web-tspl-symbols]: https://www.scheme.com/tspl4/objects.html#./objects:h11
+[concept-lists]: https://exercism.org/tracks/scheme/concepts/lists
+[concept-equality]: https://exercism.org/tracks/scheme/concepts/equality

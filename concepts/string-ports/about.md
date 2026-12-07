@@ -37,8 +37,8 @@ Without one, they write to the *current output port*, which is usually the termi
 | `'(1 "two" #\3 four)` | `(1 two 3 four)`    | `(1 "two" #\3 four)`    |
 | `3.14`                | `3.14`              | `3.14`                  |
 
-The two differ only for strings and characters, including those inside lists and the vectors of the Vectors concept.
-Symbols, from the Symbols concept, look the same either way.
+The two differ only for strings and characters, including those inside lists and the vectors of the [Vectors concept][concept-vectors].
+Symbols, from the [Symbols concept][concept-symbols], look the same either way.
 `write` adds the quotes, the backslashes in front of special characters, and the `#\` of a character.
 
 The `; =>` results in this track's documents show values as `write` writes them.
@@ -107,7 +107,7 @@ The same procedure prints to the terminal, or returns its output as a string, wh
 
 ### `open-string-output-port`
 
-`open-string-output-port` returns two values, which come in the Multiple Values concept: a port, and a procedure that returns what has been written to the port so far.
+`open-string-output-port` returns two values, which come in the [Multiple Values concept][concept-multiple-values]: a port, and a procedure that returns what has been written to the port so far.
 
 ```scheme
 (let-values (((port get-text) (open-string-output-port)))
@@ -234,3 +234,6 @@ R6RS also has ports for files, such as `open-file-input-port`, and *binary* port
 [web-tspl-string-ports]: https://www.scheme.com/tspl4/io.html#./io:h4
 [web-tspl-output]: https://www.scheme.com/tspl4/io.html#./io:h8
 [wiki-serialization]: https://en.wikipedia.org/wiki/Serialization
+[concept-vectors]: https://exercism.org/tracks/scheme/concepts/vectors
+[concept-symbols]: https://exercism.org/tracks/scheme/concepts/symbols
+[concept-multiple-values]: https://exercism.org/tracks/scheme/concepts/multiple-values

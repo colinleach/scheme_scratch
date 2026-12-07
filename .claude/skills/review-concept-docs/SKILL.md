@@ -58,7 +58,8 @@ Look for four kinds of problem:
 3. **Hard to read**:
    - long sentences with several clauses;
    - unclear pronouns, or jargon without context;
-   - breaks of the Markdown rules in `CLAUDE.md`, such as several sentences on one line.
+   - breaks of the Markdown rules in `CLAUDE.md`, such as several sentences on one line;
+   - a mention of another concept of this syllabus, such as "the Lists concept", without a `concept-` link, or with a link in `introduction.md` to a concept that is not up the prerequisite chain (see **Links between concepts** in `CLAUDE.md`).
 4. **Too much at once**:
    - too many procedures, forms or ideas for one concept and one exercise;
    - say whether part of it should be a separate concept, or move from `introduction.md` to `about.md`.

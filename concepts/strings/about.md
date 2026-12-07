@@ -77,7 +77,7 @@ So in a string `s`, the first character is at index 0, and the last is at index 
 ```
 
 The result is a *character*, not a string: Scheme writes a character as `#\` followed by the character.
-Characters have their own concept, Chars.
+Characters have their own concept, [Chars][concept-chars].
 
 An index beyond the end of the string is an error:
 
@@ -247,3 +247,4 @@ A later concept shows how to process a string one character at a time, and so wr
 [ref-r6rs-number-io]: https://www.r6rs.org/final/html/r6rs/r6rs-Z-H-14.html#node_sec_11.7.4.4
 [ref-guile-strings]: https://www.gnu.org/software/guile/manual/html_node/Strings.html
 [web-tspl-strings]: https://www.scheme.com/tspl4/objects.html#./objects:h8
+[concept-chars]: https://exercism.org/tracks/scheme/concepts/chars

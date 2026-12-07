@@ -118,7 +118,7 @@ This gives vectors all the list procedures, at the cost of a copy:
 
 ## Higher-order procedures
 
-`vector-map` and `vector-for-each` work like `map` and `for-each`, from the Higher-Order Functions concept:
+`vector-map` and `vector-for-each` work like `map` and `for-each`, from the [Higher-Order Functions concept][concept-higher-order-functions]:
 
 ```scheme
 (vector-map (lambda (x) (* x x)) '#(1 2 3))  ; => #(1 4 9)
@@ -142,7 +142,7 @@ R6RS also has `vector-sort` and `vector-sort!`, in its [sorting library][ref-r6r
 ## Looping over indexes
 
 There are no `filter` or `fold` procedures for vectors in R6RS.
-For anything `vector-map` and `vector-for-each` can't do, either convert to a list, or loop over the indexes with a named `let`, from the Tail Recursion concept:
+For anything `vector-map` and `vector-for-each` can't do, either convert to a list, or loop over the indexes with a named `let`, from the [Tail Recursion concept][concept-tail-recursion]:
 
 ```scheme
 (define (vector-sum v)
@@ -186,3 +186,5 @@ R6RS has bytevectors too, in a separate library.
 [ref-guile-vectors]: https://www.gnu.org/software/guile/manual/html_node/Vectors.html
 [web-tspl-vectors]: https://www.scheme.com/tspl4/objects.html#./objects:h9
 [wiki-array]: https://en.wikipedia.org/wiki/Array_(data_structure)
+[concept-higher-order-functions]: https://exercism.org/tracks/scheme/concepts/higher-order-functions
+[concept-tail-recursion]: https://exercism.org/tracks/scheme/concepts/tail-recursion

@@ -110,7 +110,7 @@ This is the natural way to count things:
 (hashtable-ref (count-words '(a b a c a)) 'a 0)  ; => 3
 ```
 
-`for-each`, from the Higher-Order Functions concept, is like `map`, but calls the procedure only for its effect, and doesn't build a list of results.
+`for-each`, from the [Higher-Order Functions concept][concept-higher-order-functions], is like `map`, but calls the procedure only for its effect, and doesn't build a list of results.
 That suits procedures that end in `!`.
 A body can hold several expressions, as here, where the last one returns the table.
 
@@ -130,7 +130,7 @@ Removing a key that isn't there does nothing, and is not an error:
 ## Getting all the keys
 
 `hashtable-keys` returns the keys, and `hashtable-entries` returns two values: the keys, and the values in the same order.
-Both return *vectors*, which come in the Vectors concept.
+Both return *vectors*, which come in the [Vectors concept][concept-vectors].
 `vector->list` turns a vector into a list:
 
 ```scheme
@@ -146,7 +146,7 @@ If the order matters, sort the keys.
 ```
 
 `hashtable-entries` returns two values.
-`let-values`, described in the Higher-Order Functions concept, receives them: it is like `let`, but each binding takes a list of names, one for each value:
+`let-values`, described in the [Higher-Order Functions concept][concept-higher-order-functions], receives them: it is like `let`, but each binding takes a list of names, one for each value:
 
 ```scheme
 (let-values (((keys vals) (hashtable-entries ages)))
@@ -215,3 +215,5 @@ This track uses the R6RS procedures, which work in both.
 [web-tspl-hashtables]: https://www.scheme.com/tspl4/objects.html#./objects:h13
 [wiki-hash-table]: https://en.wikipedia.org/wiki/Hash_table
 [wiki-hash-function]: https://en.wikipedia.org/wiki/Hash_function
+[concept-higher-order-functions]: https://exercism.org/tracks/scheme/concepts/higher-order-functions
+[concept-vectors]: https://exercism.org/tracks/scheme/concepts/vectors

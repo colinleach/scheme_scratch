@@ -37,7 +37,7 @@ If it is not a whole number, the answer is a fraction, or [rational number][wiki
 ```
 
 Fractions are always reduced to lowest terms, so `6/4` is read and printed as `3/2`.
-Rational numbers get a concept of their own later in the syllabus.
+Rational numbers get a concept of their own, [Rational Numbers][concept-rational-numbers], later in the syllabus.
 
 ## Decimals
 
@@ -272,3 +272,4 @@ Guile prints `(sqrt -4)` as `0.0+2.0i` and Chez Scheme as `0+2i`.
 [ref-r6rs-r5rs]: https://www.r6rs.org/final/html/r6rs-lib/r6rs-lib-Z-H-20.html
 [ref-guile-numbers]: https://www.gnu.org/software/guile/manual/html_node/Numbers.html
 [web-tspl-numbers]: https://www.scheme.com/tspl4/objects.html#./objects:h4
+[concept-rational-numbers]: https://exercism.org/tracks/scheme/concepts/rational-numbers

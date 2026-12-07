@@ -117,7 +117,7 @@ This macro gives a loop over a list a syntax of its own, with `in` as a literal:
 ; error: on is not in, so the pattern doesn't match
 ```
 
-`for-each`, from the Higher-Order Functions concept, calls a procedure on each element of a list, for its effect.
+`for-each`, from the [Higher-Order Functions concept][concept-higher-order-functions], calls a procedure on each element of a list, for its effect.
 `else` in `cond` is a literal of the same kind.
 
 ## Recursive macros
@@ -243,7 +243,7 @@ R6RS has more ways to define macros:
   It is hygienic too, but can deliberately break hygiene, to introduce a name that the user's code can see.
   Its templates are written with `#'`, short for `syntax`.
 
-Guile also has `define-macro`, an older, non-hygienic macro whose body builds the expansion as a list, usually with quasiquote, from the Quasiquote concept.
+Guile also has `define-macro`, an older, non-hygienic macro whose body builds the expansion as a list, usually with quasiquote, from the [Quasiquote concept][concept-quasiquote].
 It is not part of R6RS, and Chez Scheme doesn't have it.
 
 ## Further reading
@@ -263,3 +263,5 @@ It is not part of R6RS, and Chez Scheme doesn't have it.
 [web-tspl-syntax-rules]: https://www.scheme.com/tspl4/syntax.html#./syntax:h2
 [web-tspl-syntax-case]: https://www.scheme.com/tspl4/syntax.html#./syntax:h3
 [wiki-hygienic-macro]: https://en.wikipedia.org/wiki/Hygienic_macro
+[concept-higher-order-functions]: https://exercism.org/tracks/scheme/concepts/higher-order-functions
+[concept-quasiquote]: https://exercism.org/tracks/scheme/concepts/quasiquote

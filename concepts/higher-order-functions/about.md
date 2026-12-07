@@ -1,7 +1,7 @@
 # About
 
 A [*higher-order*][wiki-higher-order] procedure takes a procedure as an argument, or returns one.
-The Lambda concept showed how to write your own.
+The [Lambda concept][concept-lambda] showed how to write your own.
 Scheme also has many built in, which handle the common ways of working through a list.
 
 With these, most of the recursion you wrote for lists in earlier concepts becomes a single call.
@@ -265,3 +265,4 @@ Explicit recursion is still the right tool when none of these fit, for example w
 [wiki-map]: https://en.wikipedia.org/wiki/Map_(higher-order_function)
 [wiki-filter]: https://en.wikipedia.org/wiki/Filter_(higher-order_function)
 [wiki-fold]: https://en.wikipedia.org/wiki/Fold_(higher-order_function)
+[concept-lambda]: https://exercism.org/tracks/scheme/concepts/lambda

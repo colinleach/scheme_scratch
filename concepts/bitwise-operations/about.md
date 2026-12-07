@@ -18,7 +18,7 @@ They are just other ways of writing the same numbers:
 #xFF    ; => 255
 ```
 
-`number->string` and `string->number`, from the Strings concept, take an optional base, to show the bits of a number as text or read them back:
+`number->string` and `string->number`, from the [Strings concept][concept-strings], take an optional base, to show the bits of a number as text or read them back:
 
 ```scheme
 (number->string 9 2)        ; => "1001"
@@ -174,3 +174,4 @@ The largest fixnum differs between implementations: `(greatest-fixnum)` is 23058
 [wiki-bitwise]: https://en.wikipedia.org/wiki/Bitwise_operation
 [wiki-arithmetic-shift]: https://en.wikipedia.org/wiki/Bitwise_operation#Arithmetic_shift
 [wiki-twos-complement]: https://en.wikipedia.org/wiki/Two%27s_complement
+[concept-strings]: https://exercism.org/tracks/scheme/concepts/strings

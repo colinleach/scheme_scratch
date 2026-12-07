@@ -101,7 +101,7 @@ A character with no case, such as a digit, comes back unchanged.
 ```
 
 A character always changes into a single character, so `(char-upcase #\ß)` is `#\ß`.
-Compare `string-upcase` in the Strings concept, which can turn `ß` into `SS`.
+Compare `string-upcase` in the [Strings concept][concept-strings], which can turn `ß` into `SS`.
 
 ## Characters as numbers
 
@@ -181,3 +181,4 @@ Two more procedures make strings from characters: `string` takes any number of c
 [ref-r6rs-unicode-chars]: https://www.r6rs.org/final/html/r6rs-lib/r6rs-lib-Z-H-2.html#node_sec_1.1
 [ref-guile-chars]: https://www.gnu.org/software/guile/manual/html_node/Characters.html
 [web-tspl-chars]: https://www.scheme.com/tspl4/objects.html#./objects:h7
+[concept-strings]: https://exercism.org/tracks/scheme/concepts/strings

@@ -54,7 +54,7 @@ Nothing inside it is evaluated:
 ```
 
 Without the quote, `(1 2 3)` would try to call the number `1` as a procedure, which is an error.
-The quote mark is short for the special form [`quote`][ref-r6rs-quote], which comes back in the Symbols concept.
+The quote mark is short for the special form [`quote`][ref-r6rs-quote], which comes back in the [Symbols concept][concept-symbols].
 
 None of the procedures in this concept change a list: they all return a new one, or part of an existing one.
 (A quoted list is a constant, and must never be changed by the procedures that do, which come later.)
@@ -182,7 +182,7 @@ If you need `#t` exactly, convert it with `(if (member x lst) #t #f)`.
 
 `member` compares values with `equal?`, which works for numbers, strings and lists.
 For numbers, `equal?` also compares exactness: `(member 2 '(1.0 2.0 3.0))` is `#f`, even though `(= 2 2.0)` is `#t`.
-The Equality concept explains `equal?`, and its faster relatives `memv` and `memq`.
+The [Equality concept][concept-equality] explains `equal?`, and its faster relatives `memv` and `memq`.
 
 ## Speed
 
@@ -209,3 +209,5 @@ So it is usual to build a list by adding to the front, and to reverse it at the 
 [wiki-linked-list]: https://en.wikipedia.org/wiki/Linked_list
 [wiki-cons]: https://en.wikipedia.org/wiki/Cons
 [web-tspl-lists]: https://www.scheme.com/tspl4/objects.html#./objects:h3
+[concept-symbols]: https://exercism.org/tracks/scheme/concepts/symbols
+[concept-equality]: https://exercism.org/tracks/scheme/concepts/equality
