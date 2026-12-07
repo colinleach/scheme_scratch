@@ -3,7 +3,7 @@
 The Scheme track had practice exercises but no concept syllabus.
 This fork now has one: 26 concepts and 24 concept exercises, all written but none yet reviewed by anyone other than the maintainer.
 This guide says what exists, where to find it, how to check it, and what to look out for.
-`DECISIONS.md` explains why things are the way they are.
+`DECISIONS.md` explains why things are the way they are, and `REVIEW_TRACKER.md` records the review's progress.
 
 ## What exists
 
@@ -48,6 +48,7 @@ The prerequisites of docs-only concepts are only a suggested reading order, in b
 | `docs/learning-path-development/LEARNING_PATH_ROADMAP.md` | The plan: each concept's prerequisites, what it teaches, and its exercise |
 | `docs/learning-path-development/flowchart.md`           | The prerequisite graph as a Mermaid diagram, generated from the roadmap     |
 | `docs/learning-path-development/DECISIONS.md`           | Why things are as they are, and who decided                                 |
+| `docs/learning-path-development/REVIEW_TRACKER.md`      | What has been reviewed, decisions to confirm, and findings                  |
 | `concepts/<concept>/about.md`                           | The full reference, read after the exercise                                 |
 | `concepts/<concept>/introduction.md`                    | The short version, read before and during the exercise                      |
 | `concepts/<concept>/links.json`                         | Further reading                                                             |
@@ -195,4 +196,4 @@ Exercises also pass under Chez Scheme, but a student's own solution may not: for
 3. The rest, in syllabus order.
 4. The docs-only concepts, and `signal-stencils`, which has only Factor's very different exercise to compare with.
 
-Record findings against the file and line, and say whether each is a correction (wrong), a gap (missing or untaught), or a matter of taste.
+Record progress and findings in `REVIEW_TRACKER.md`: each finding against its file and line, saying whether it is a correction (wrong), a gap (missing or untaught), or a matter of taste.

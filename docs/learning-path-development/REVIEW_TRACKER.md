@@ -1,0 +1,138 @@
+# Review tracker
+
+This file tracks the review of the concept syllabus.
+`REVIEW_GUIDE.md` says how to review a concept or an exercise, and `DECISIONS.md` explains the choices behind them.
+
+Update this file in the same commit as the fixes it records, so that its history shows who reviewed what, and when.
+
+## Status marks
+
+| Mark | Meaning                                              |
+| ---- | ---------------------------------------------------- |
+| ⬜   | not started                                          |
+| 🔍   | in review                                            |
+| ⚠️   | reviewed, with findings still open (see Findings)    |
+| ✅   | reviewed, and every finding resolved                 |
+| n/a  | doesn't apply: the concept is docs only              |
+
+## Concepts and exercises
+
+The columns:
+
+- **Docs**: the concept's `introduction.md`, `about.md` and `links.json`.
+- **Exercise**: the exercise's instructions, hints, stub, tests and exemplar, and its `.meta/design.md`.
+- **Solved**: someone has solved the exercise from the stub, as a student would, using only the introduction, instructions and hints.
+- **Beta**: ready to move from `wip` to `beta` in `config.json`: Docs, Exercise and Solved are all ✅, and every decision about the exercise under **Decisions to confirm** is confirmed.
+- **Reviewers**: GitHub usernames, with the date of the last review.
+
+| #  | Concept                  | Exercise                     | Docs | Exercise | Solved | Beta | Reviewers | Notes |
+| -- | ------------------------ | ---------------------------- | ---- | -------- | ------ | ---- | --------- | ----- |
+| 1  | `basics`                 | `lasagna`                    | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
+| 2  | `numbers`                | `currency-exchange`          | ⬜   | ⬜       | ⬜     | ⬜   |           | Order of the first concepts is open (S2) |
+| 3  | `booleans`               | `annalyns-infiltration`      | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
+| 4  | `conditionals`           | `cars-assemble`              | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
+| 5  | `lists`                  | `tracks-on-tracks-on-tracks` | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
+| 6  | `recursion`              | `bird-count`                 | ⬜   | ⬜       | ⬜     | ⬜   |           | Tests can't check that a solution recurses |
+| 7  | `strings`                | `log-levels`                 | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
+| 8  | `symbols`                | `port-palermo`               | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
+| 9  | `chars`                  | `squeaky-clean`              | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
+| 10 | `let`                    | `marios-marvellous-lasagna`  | ⬜   | ⬜       | ⬜     | ⬜   |           | Tests can't check which form is used |
+| 11 | `lambda`                 | `coordinate-transformation`  | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
+| 12 | `higher-order-functions` | `cheese-club`                | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
+| 13 | `tail-recursion`         | `pipers-pie`                 | ⬜   | ⬜       | ⬜     | ⬜   |           | Tests can't check tail recursion |
+| 14 | `association-lists`      | `inventory-management`       | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
+| 15 | `hash-tables`            | `high-scores`                | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
+| 16 | `vectors`                | `elyses-enchantments`        | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
+| 17 | `equality`               | `key-comparison`             | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
+| 18 | `records`                | `bandwagoner`                | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
+| 19 | `errors`                 | `factory-sensors`            | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
+| 20 | `rational-numbers`       | `problematic-probabilities`  | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
+| 21 | `sorting`                | `ordering-ordeal`            | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
+| 22 | `bitwise-operations`     | `secrets`                    | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
+| 23 | `multiple-values`        | none                         | ⬜   | n/a      | n/a    | n/a  |           | Docs only |
+| 24 | `string-ports`           | `reporting-for-duty`         | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
+| 25 | `quasiquote`             | none                         | ⬜   | n/a      | n/a    | n/a  |           | Docs only |
+| 26 | `macros`                 | `signal-stencils`            | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
+
+## Track-wide items
+
+| Item                                                               | Status | Reviewers | Notes |
+| ------------------------------------------------------------------ | ------ | --------- | ----- |
+| Syllabus order and prerequisites (`LEARNING_PATH_ROADMAP.md`, `flowchart.md`) | ⬜ | |       |
+| Links between concepts (`concept-` labels, `DECISIONS.md` C3)      | ⬜     |           | Unchecked until the track is published |
+| `test-util.ss`, identical in every exercise                        | ⬜     |           | Reports no per-task `task_id` |
+| `REVIEW_GUIDE.md` and `DECISIONS.md`                               | ⬜     |           |       |
+| Skills in `.claude/skills/`                                        | ⬜     |           |       |
+
+## Decisions to confirm
+
+These decisions in `DECISIONS.md` are marked **Proposed**: they were accepted when committed, but never discussed on their own.
+Tick each one once a reviewer agrees with it, or record a finding to change it.
+
+### Syllabus
+
+- [ ] **S2**: the order `numbers` and `booleans`, then `conditionals` (marked Maintainer, but provisional).
+
+### Tests and stubs
+
+- [ ] **T1**: comment-only stubs for record types (`bandwagoner`, `factory-sensors`), and the `(_ . anything)` placeholder for macros (`signal-stencils`).
+- [ ] **T3**: the test-writing rules.
+- [ ] **T4**: `run-macro` in `signal-stencils/test.scm`.
+
+### Tasks added (E1)
+
+- [ ] `bird-count` task 6, `fix-counts`.
+- [ ] `log-levels` tasks 4 and 5.
+- [ ] `port-palermo` task 3, `ship-cargo`, and task 5, `valid-identifier?`.
+- [ ] `marios-marvellous-lasagna` tasks 2 and 3.
+- [ ] `cheese-club` task 5, `cheese-scores`.
+- [ ] `high-scores` tasks 6 and 7.
+- [ ] `problematic-probabilities` task 5, `simplest-ratio`.
+- [ ] `secrets` task 5, `bit-on?`.
+- [ ] `reporting-for-duty` task 4, `read-two-quarters`.
+- [ ] `signal-stencils` task 4, `signal-case`.
+
+### Tasks replaced or dropped (E2)
+
+- [ ] `coordinate-transformation`: `bounded-transform` replaces Clojure's `memoize-transform`.
+- [ ] `signal-stencils`: `repeat-quot` dropped; `compose-many` becomes `chain`, and `each-literal` becomes `collect`.
+- [ ] `tracks-on-tracks-on-tracks`: Elm's "exciting list" task left out.
+
+### Data adapted (E3)
+
+- [ ] `inventory-management`: items are symbols.
+- [ ] `high-scores`: names are strings, so the table needs `equal-hash` and `equal?`.
+- [ ] `coordinate-transformation`: coordinates are lists.
+- [ ] `factory-sensors`: `#f` for a broken sensor, an assertion violation and an error for Julia's two exceptions, and checks that return `#t`.
+- [ ] `secrets`: only non-negative values, and `2150633639` for Julia's negative 32-bit value.
+- [ ] `reporting-for-duty`: `display`, `write` and `newline` for Common Lisp's `format`; no symbols in the tests.
+
+### Prerequisites (E4)
+
+- [ ] `factory-sensors` needs `let`.
+
+### `bandwagoner` (E5)
+
+- [ ] "The same team" means the same name and coach's name, ignoring stats.
+- [ ] The two tests that mutators for the name and stats are unbound, which pass against the stub.
+
+## Findings
+
+Record one finding per row, numbered in order.
+**Kind** is one of: *correction* (something is wrong), *gap* (something is missing, or not yet taught), or *taste* (a matter of style or preference).
+**Status** is *open*, *fixed* (with the commit), or *won't fix* (with the reason in Notes).
+
+| #  | File and line | Kind | Finding | Reported by | Status | Notes |
+| -- | ------------- | ---- | ------- | ----------- | ------ | ----- |
+|    |               |      |         |             |        |       |
+
+### Known before review
+
+These were noticed while writing, and are not yet resolved:
+
+| #  | File and line                    | Kind | Finding                                                                                         | Status |
+| -- | -------------------------------- | ---- | ----------------------------------------------------------------------------------------------- | ------ |
+| K1 | `concepts/strings/about.md`      | gap  | "A later concept shows how to process a string one character at a time" doesn't say which.     | open   |
+| K2 | `concepts/let/about.md`          | gap  | Points to R6RS for `let-values`, which now has its own concept, `multiple-values`.             | open   |
+| K3 | `concepts/hash-tables/about.md`  | gap  | Says `let-values` is described in the Higher-Order Functions concept; `multiple-values` covers it fully. | open |
+| K4 | `bin/verify-exercises-chez`      | gap  | A full run stops at the practice exercise `house`, whose example has an unquoted vector literal; this predates the fork. | open |
