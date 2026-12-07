@@ -103,8 +103,8 @@ A ✅ marks a concept whose docs and exercise both exist.
 
 - **Prerequisites**: `lambda`
 - **Teaches**: `map`, `for-each`, `filter`, `partition`, `fold-left` and `fold-right`, `find`, and `apply`.
-- **Concept Exercise**: *Lucy's Magnificent Mapper* (`lucys-magnificent-mapper`, existing story, from `common-lisp`), or *Cheese Club* (`cheese-club`, from `julia`).
-- **Note**: The Common Lisp exercise has only two tasks; compare it with Julia's before choosing.
+- **Concept Exercise**: *Cheese Club* (`cheese-club`, existing story, from `julia/cheese-club`, chosen by the user on 2026-12-07 over `common-lisp/lucys-magnificent-mapper`): wrangle the ratings of a cheese club's most emphatic customers.
+- **Note**: Julia's tasks use dictionaries and a matrix, but `association-lists` and `vectors` come later, so the Scheme exercise holds customers and ratings in plain lists.
 
 ### `tail-recursion`
 
