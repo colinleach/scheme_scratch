@@ -60,11 +60,11 @@ A ✅ marks a concept whose docs and exercise both exist.
 - **Concept Exercise**: *Tracks on Tracks on Tracks* (`tracks-on-tracks-on-tracks`, existing story, from `elm` and `clojure`): build and query a list of programming languages.
 - **Note**: Quoting is introduced here only for list literals; `symbols` covers it properly.
 
-### `recursion`
+### `recursion` ✅
 
 - **Prerequisites**: `lists`
 - **Teaches**: Recursive procedures over lists, base cases, and building a result with `cons` on the way back.
-- **Concept Exercise**: *Bird Count* (`bird-count`, existing story, from `elixir`, `elm` or `gleam`): total and query daily bird counts held in a list.
+- **Concept Exercise**: *Bird Count* (`bird-count`, existing story, from `elixir/bird-count`, plus a new task that builds a list): total and query daily bird counts held in a list.
 
 ### `strings`
 
