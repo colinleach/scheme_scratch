@@ -100,12 +100,13 @@ A ✅ marks a concept whose docs and exercise both exist.
 - **Concept Exercise**: *Coordinate Transformation* (`coordinate-transformation`, existing story, from `clojure/coordinate-transformation`): build, compose and bound transformation procedures.
 - **Note**: Clojure's task 4 memoizes a transformation, which needs mutation, so it is replaced by `bounded-transform`, which keeps points on a canvas.
 
-### `higher-order-functions`
+### `higher-order-functions` ✅
 
 - **Prerequisites**: `lambda`
-- **Teaches**: `map`, `for-each`, `filter`, `partition`, `fold-left` and `fold-right`, `find`, and `apply`.
+- **Teaches**: `map`, `for-each`, `filter`, `partition`, `find`, `for-all` and `exists`, `fold-left` and `fold-right`, and `apply`.
 - **Concept Exercise**: *Cheese Club* (`cheese-club`, existing story, from `julia/cheese-club`, chosen by the user on 2026-12-07 over `common-lisp/lucys-magnificent-mapper`): wrangle the ratings of a cheese club's most emphatic customers.
 - **Note**: Julia's tasks use dictionaries and a matrix, but `association-lists` and `vectors` come later, so the Scheme exercise holds customers and ratings in plain lists.
+  A fifth task, `cheese-scores` (column sums with `apply` or `fold-left`), is added, since Julia's four tasks don't use a fold.
 
 ### `tail-recursion`
 
