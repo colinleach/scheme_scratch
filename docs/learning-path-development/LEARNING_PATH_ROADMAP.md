@@ -41,7 +41,7 @@ A ✅ marks a concept whose docs and exercise both exist.
 - **Concept Exercise**: *Currency Exchange* (`currency-exchange`, existing story, from `julia/currency-exchange`): work out exchanged values, numbers of bills and leftovers.
 - **Note**: The exercise must not need `if` or `cond`, since `conditionals` comes later.
 
-### `booleans`
+### `booleans` ✅
 
 - **Prerequisites**: `basics`
 - **Teaches**: `#t` and `#f`, `and`, `or` and `not`, and the rule that only `#f` counts as false.
