@@ -84,6 +84,9 @@ higher-order-functions --rational-numbers--> rational-numbers["problematic-proba
 style rational-numbers fill:#0f0
 
 higher-order-functions --sorting--> sorting["ordering-ordeal"]
+vectors --sorting--> sorting["ordering-ordeal"]
+association-lists --sorting--> sorting["ordering-ordeal"]
+style sorting fill:#0f0
 
 numbers --bitwise-operations--> bitwise-operations["secrets"]
 conditionals --bitwise-operations--> bitwise-operations["secrets"]

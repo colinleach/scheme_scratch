@@ -166,11 +166,12 @@ A ✅ marks a concept whose docs and exercise both exist.
 - **Concept Exercise**: *Problematic Probabilities* (`problematic-probabilities`, existing story, from `julia/problematic-probabilities`).
 - **Note**: Julia's `rationalize` task is renamed `success-ratios`, since `rationalize` is an R6RS procedure; a new task 5, `simplest-ratio`, practises `rationalize`.
 
-### `sorting`
+### `sorting` ✅
 
-- **Prerequisites**: `higher-order-functions`
+- **Prerequisites**: `higher-order-functions`, `vectors`, `association-lists`
 - **Teaches**: `list-sort` and `vector-sort` from R6RS, with custom comparison procedures.
 - **Concept Exercise**: *Ordering Ordeal* (`ordering-ordeal`, existing story, from `julia/ordering-ordeal`).
+- **Decision**: the user chose to adapt the story to Scheme rather than follow Julia's sort permutations (`sortperm`), which R6RS lacks: the tasks sort quantities with `list-sort`, a vector in place with `vector-sort!`, and `(customer . quantity)` orders with a custom comparison. `vectors` and `association-lists` (for pairs) were added as prerequisites.
 
 ### `bitwise-operations`
 
