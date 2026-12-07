@@ -122,11 +122,12 @@ A ✅ marks a concept whose docs and exercise both exist.
 - **Concept Exercise**: *Inventory Management* (`inventory-management`, existing story, from `julia/inventory-management`): count, update and remove items in an inventory held as an alist.
 - **Note**: Items are symbols, so `assq` is the natural lookup. Julia's task 5 sorts the items, but sorting isn't taught yet, so the tests accept entries in any order.
 
-### `hash-tables`
+### `hash-tables` ✅
 
 - **Prerequisites**: `association-lists`
 - **Teaches**: R6RS hash tables: `make-eqv-hashtable`, `make-hashtable` with `equal-hash` and `equal?`, `hashtable-set!`, `hashtable-ref`, `hashtable-update!`, `hashtable-delete!`, `hashtable-contains?` and `hashtable-keys`.
-- **Concept Exercise**: *High Scores* (`high-scores`, existing story, from `common-lisp/high-scores`).
+- **Concept Exercise**: *High Scores* (`high-scores`, existing story, from `common-lisp/high-scores`): a table of players' scores, keyed by name.
+- **Exercise note**: Names are strings, so the table needs `equal-hash`. Two tasks are added to Common Lisp's five: `add-points` (`hashtable-update!`) and `players` (`hashtable-keys` with `vector->list`). `hashtable-contains?` is in the docs only.
 - **Note**: R6RS has no `make-equal-hashtable` (it is a Chez extension, unbound in Guile); use `(make-hashtable equal-hash equal?)`.
 
 ### `vectors`
