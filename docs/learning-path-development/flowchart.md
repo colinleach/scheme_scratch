@@ -90,4 +90,5 @@ style sorting fill:#0f0
 
 numbers --bitwise-operations--> bitwise-operations["secrets"]
 conditionals --bitwise-operations--> bitwise-operations["secrets"]
+style bitwise-operations fill:#0f0
 ```

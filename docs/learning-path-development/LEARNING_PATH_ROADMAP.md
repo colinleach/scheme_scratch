@@ -173,11 +173,12 @@ A ✅ marks a concept whose docs and exercise both exist.
 - **Concept Exercise**: *Ordering Ordeal* (`ordering-ordeal`, existing story, from `julia/ordering-ordeal`).
 - **Decision**: the user chose to adapt the story to Scheme rather than follow Julia's sort permutations (`sortperm`), which R6RS lacks: the tasks sort quantities with `list-sort`, a vector in place with `vector-sort!`, and `(customer . quantity)` orders with a custom comparison. `vectors` and `association-lists` (for pairs) were added as prerequisites.
 
-### `bitwise-operations`
+### `bitwise-operations` ✅
 
 - **Prerequisites**: `numbers`, `conditionals`
 - **Teaches**: `bitwise-and`, `bitwise-ior`, `bitwise-xor`, `bitwise-not`, `bitwise-arithmetic-shift-left` and `-right`, and `bitwise-bit-set?`.
 - **Concept Exercise**: *Secrets* (`secrets`, existing story, from `julia/secrets`).
+- **Note**: every value is non-negative, since R6RS integers have no fixed size and no logical shift; a new task 5, `bit-on?`, practises `bitwise-bit-set?`.
 
 ## Later ideas
 
