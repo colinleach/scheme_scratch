@@ -159,11 +159,12 @@ A ✅ marks a concept whose docs and exercise both exist.
 - **Concept Exercise**: *Factory Sensors* (`factory-sensors`, existing story, from `julia/factory-sensors`).
 - **Note**: Julia's log messages are dropped: checks return `#t`, and the `machine-error` record carries the problems as symbols. `let` was added as a prerequisite so that `machine-monitor` can name both problems before deciding whether to raise.
 
-### `rational-numbers`
+### `rational-numbers` ✅
 
 - **Prerequisites**: `numbers`, `higher-order-functions`
 - **Teaches**: Exact fractions as Scheme's default, `numerator` and `denominator`, `exact` and `inexact` on fractions, and `rationalize`.
 - **Concept Exercise**: *Problematic Probabilities* (`problematic-probabilities`, existing story, from `julia/problematic-probabilities`).
+- **Note**: Julia's `rationalize` task is renamed `success-ratios`, since `rationalize` is an R6RS procedure; a new task 5, `simplest-ratio`, practises `rationalize`.
 
 ### `sorting`
 
