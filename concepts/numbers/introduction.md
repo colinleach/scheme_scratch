@@ -17,7 +17,7 @@ Dividing one integer by another gives an exact fraction rather than a rounded de
 (+ 1/2 1/3)  ; => 5/6
 ```
 
-If any argument to an arithmetic procedure is inexact, the result is usually inexact too, even when it is a whole number (multiplying by exact `0` is one exception).
+If any argument to an arithmetic procedure is inexact, the result is usually inexact too, even when it is a whole number.
 
 ```scheme
 (+ 1 2.0)    ; => 3.0
@@ -55,7 +55,7 @@ To get an exact integer such as `2`, pass the rounded result to `exact`.
 
 ## Integer division
 
-`div` divides one number by another and rounds the answer down to a whole number.
+`div` divides one number by another and, for a positive divisor, rounds the answer down to a whole number.
 `mod` gives the remainder that is left over.
 
 ```scheme
@@ -67,4 +67,4 @@ To get an exact integer such as `2`, pass the rounded result to `exact`.
 
 As the last two examples show, they work with decimals too.
 
-`mod` is never negative, unlike `%` in C-like languages: `(mod -7 2)` is `1`, not `-1`.
+`mod` is never negative, unlike `%` in C, Java and JavaScript: `(mod -7 2)` is `1`, not `-1`.

@@ -72,7 +72,7 @@ Inexactness is contagious: if any argument to an arithmetic procedure is inexact
 (/ 8.0 2)  ; => 4.0
 ```
 
-The one common exception is multiplying by exact `0`: `(* 0 1.5)` gives `0.0` in Guile but exact `0` in Chez Scheme.
+In Chez Scheme only, multiplying by exact `0` gives exact `0`: `(* 0 1.5)` is `0` there, and `0.0` in Guile.
 
 The predicates `exact?` and `inexact?` tell the two apart.
 They return `#t` (true) or `#f` (false).

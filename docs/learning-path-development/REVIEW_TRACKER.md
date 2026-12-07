@@ -28,7 +28,7 @@ The columns:
 | #  | Concept                  | Exercise                     | Docs | Exercise | Solved | Beta | Reviewers | Notes |
 | -- | ------------------------ | ---------------------------- | ---- | -------- | ------ | ---- | --------- | ----- |
 | 1  | `basics`                 | `lasagna`                    | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 1–5 fixed; still needs a person to solve it |
-| 2  | `numbers`                | `currency-exchange`          | ⬜   | ⬜       | ⬜     | ⬜   |           | Order of the first concepts is open (S2) |
+| 2  | `numbers`                | `currency-exchange`          | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 6–9 fixed; order of the first concepts is open (S2) |
 | 3  | `booleans`               | `annalyns-infiltration`      | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
 | 4  | `conditionals`           | `cars-assemble`              | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
 | 5  | `lists`                  | `tracks-on-tracks-on-tracks` | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
@@ -129,6 +129,10 @@ Record one finding per row, numbered in order.
 | 3  | `concepts/basics/about.md:104` | taste | "`<=?` is an ordinary name" suggested that `<=?` exists. | AI review | fixed | Now "valid names" |
 | 4  | `concepts/basics/introduction.md:70` | taste | "Calls your own `muladd`", though the example defined it. | AI review | fixed | Now "defined just above" |
 | 5  | `exercises/concept/lasagna/.docs/hints.md:7` | correction | The error named "a later task", but names a procedure, in Guile's wording. | AI review | fixed | Quotes Guile's actual message |
+| 6  | `concepts/numbers/introduction.md:20` | correction | Said multiplying by exact `0` is an exception to inexact contagion; in Guile, `(* 0 1.5)` is `0.0`. | AI review | fixed | Removed; `about.md` has the details |
+| 7  | `concepts/numbers/introduction.md:70` | correction | Contrasted `mod` with `%` in "C-like languages", but Python's `-7 % 2` is `1` too. | AI review | fixed | Now "C, Java and JavaScript" |
+| 8  | `concepts/numbers/introduction.md:58` | taste | Said `div` rounds down, which holds only for a positive divisor. | AI review | fixed | Qualified |
+| 9  | `concepts/numbers/about.md:75` | taste | Called multiplying by exact `0` "the one common exception", then said Guile doesn't follow it. | AI review | fixed | Now says it happens in Chez Scheme only |
 
 ### Known before review
 
