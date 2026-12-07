@@ -132,7 +132,7 @@ These were noticed while writing, and are not yet resolved:
 
 | #  | File and line                    | Kind | Finding                                                                                         | Status |
 | -- | -------------------------------- | ---- | ----------------------------------------------------------------------------------------------- | ------ |
-| K1 | `concepts/strings/about.md`      | gap  | "A later concept shows how to process a string one character at a time" doesn't say which.     | open   |
+| K1 | `concepts/strings/about.md`      | gap  | "A later concept shows how to process a string one character at a time" doesn't say which.     | fixed  |
 | K2 | `concepts/let/about.md`          | gap  | Points to R6RS for `let-values`, which now has its own concept, `multiple-values`.             | fixed  |
 | K3 | `concepts/hash-tables/about.md`  | gap  | Says `let-values` is described in the Higher-Order Functions concept; `multiple-values` covers it fully. | fixed |
 | K4 | `bin/verify-exercises-chez`      | gap  | A full run stops at the practice exercise `house`, whose example has an unquoted vector literal; this predates the fork. | open |

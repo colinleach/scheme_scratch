@@ -228,7 +228,7 @@ Both procedures take an optional *radix*, the base of the number: 2, 8, 10 (the 
 R6RS has no procedures to search a string, split it or trim spaces from its ends.
 Guile has them, such as `string-contains`, `string-index` and `string-trim-both`, but Chez Scheme does not.
 So this track avoids them in exercises that should run on both.
-A later concept shows how to process a string one character at a time, and so write procedures like these for yourself.
+The [Chars concept][concept-chars] shows how to process a string one character at a time, and so write procedures like these for yourself.
 
 ## Further reading
 
