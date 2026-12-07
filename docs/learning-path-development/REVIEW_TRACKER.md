@@ -35,7 +35,7 @@ The columns:
 | 6  | `recursion`              | `bird-count`                 | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 17–19 fixed; tests can't check that a solution recurses |
 | 7  | `strings`                | `log-levels`                 | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 20–22 fixed |
 | 8  | `symbols`                | `port-palermo`               | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 23–25 fixed; tests can't check that task 4 compares symbols |
-| 9  | `chars`                  | `squeaky-clean`              | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
+| 9  | `chars`                  | `squeaky-clean`              | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Finding 26 fixed; exercise had no findings |
 | 10 | `let`                    | `marios-marvellous-lasagna`  | ⬜   | ⬜       | ⬜     | ⬜   |           | Tests can't check which form is used |
 | 11 | `lambda`                 | `coordinate-transformation`  | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
 | 12 | `higher-order-functions` | `cheese-club`                | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
@@ -149,6 +149,7 @@ Record one finding per row, numbered in order.
 | 23 | `concepts/symbols/about.md:104` | taste | Said `eq?` gives reliable answers only for symbols, booleans and the empty list, which suggests it is unreliable at testing identity. | AI review | fixed | Now says when "the same object" means "equal" |
 | 24 | `exercises/concept/port-palermo/.docs/hints.md:6` | taste | Mentioned the Strings concept without a link. | AI review | fixed | Linked |
 | 25 | `exercises/concept/port-palermo/.meta/design.md:33` | gap | Task 4 can be solved by comparing strings, and the tests can't tell. | AI review | fixed | Noted in `design.md` and `REVIEW_GUIDE.md`, for mentors |
+| 26 | `concepts/chars/about.md:52` | correction | Said every uppercase letter comes before every lowercase one; `(char<? #\À #\a)` is `#f`. | AI review | fixed | Now `A` to `Z` before `a` to `z`, as in `strings` (finding 20) |
 
 ### Known before review
 

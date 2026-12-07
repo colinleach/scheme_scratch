@@ -49,7 +49,7 @@ Like `=`, they take any number of arguments.
 (char=? #\a #\A)       ; => #f
 (char<? #\a #\b)       ; => #t
 (char<? #\a #\b #\c)   ; => #t
-(char<? #\Z #\a)       ; => #t, as every uppercase letter comes before every lowercase one
+(char<? #\Z #\a)       ; => #t, as A to Z come before a to z
 ```
 
 For the unaccented letters `a` to `z`, and `A` to `Z`, that is alphabetical order, but an accented letter such as `é` comes after `z`.
