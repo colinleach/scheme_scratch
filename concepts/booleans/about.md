@@ -17,7 +17,7 @@ Booleans are not numbers, so `#t` is not `1`, and `(+ #t 1)` is an error.
 ## Only `#f` is false
 
 Wherever Scheme tests whether a value is true, in `not`, `and` and `or` here and in `if` and `cond` later, [only `#f` counts as false][ref-r6rs-booleans].
-Every other value counts as true, including `0`, the empty string `""` and the empty list.
+Every other value counts as true, including `0`, the empty string `""` from the [Strings concept][concept-strings], and the empty list from the [Lists concept][concept-lists].
 
 This is stricter than in many languages.
 In Python and JavaScript, `0` and `""` are "falsy", and in C, `0` is false.
@@ -97,7 +97,7 @@ So an argument that would cause an error is never reached if the answer is alrea
 So `and` returns either `#f` or its last argument.
 `or` returns the first argument that is not `#f`, or `#f` if there is none.
 
-This is useful once you meet procedures that return either a useful value or `#f`, as many Scheme procedures do.
+This is useful once you meet procedures that return either a useful value or `#f`, as many Scheme procedures do, such as `assq` in the [Association Lists concept][concept-association-lists], which returns a matching entry or `#f`.
 When you need a true boolean, make sure every argument is a boolean.
 
 ## Predicates
@@ -146,3 +146,6 @@ Comparisons such as `=` and `<`, and choosing between values with `if` and `cond
 [ref-guile-booleans]: https://www.gnu.org/software/guile/manual/html_node/Booleans.html
 [web-tspl-conditionals]: https://www.scheme.com/tspl4/control.html#./control:h3
 [concept-conditionals]: https://exercism.org/tracks/scheme/concepts/conditionals
+[concept-strings]: https://exercism.org/tracks/scheme/concepts/strings
+[concept-lists]: https://exercism.org/tracks/scheme/concepts/lists
+[concept-association-lists]: https://exercism.org/tracks/scheme/concepts/association-lists

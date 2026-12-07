@@ -29,7 +29,7 @@ The columns:
 | -- | ------------------------ | ---------------------------- | ---- | -------- | ------ | ---- | --------- | ----- |
 | 1  | `basics`                 | `lasagna`                    | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 1–5 fixed; still needs a person to solve it |
 | 2  | `numbers`                | `currency-exchange`          | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 6–9 fixed; order of the first concepts is open (S2) |
-| 3  | `booleans`               | `annalyns-infiltration`      | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
+| 3  | `booleans`               | `annalyns-infiltration`      | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 10–11 fixed; exercise had no findings |
 | 4  | `conditionals`           | `cars-assemble`              | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
 | 5  | `lists`                  | `tracks-on-tracks-on-tracks` | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
 | 6  | `recursion`              | `bird-count`                 | ⬜   | ⬜       | ⬜     | ⬜   |           | Tests can't check that a solution recurses |
@@ -133,6 +133,8 @@ Record one finding per row, numbered in order.
 | 7  | `concepts/numbers/introduction.md:70` | correction | Contrasted `mod` with `%` in "C-like languages", but Python's `-7 % 2` is `1` too. | AI review | fixed | Now "C, Java and JavaScript" |
 | 8  | `concepts/numbers/introduction.md:58` | taste | Said `div` rounds down, which holds only for a positive divisor. | AI review | fixed | Qualified |
 | 9  | `concepts/numbers/about.md:75` | taste | Called multiplying by exact `0` "the one common exception", then said Guile doesn't follow it. | AI review | fixed | Now says it happens in Chez Scheme only |
+| 10 | `concepts/booleans/about.md:20` | gap | Mentioned the empty string and empty list without saying which concepts teach them. | AI review | fixed | Links to the Strings and Lists concepts |
+| 11 | `concepts/booleans/about.md:100` | gap | "Procedures that return a useful value or `#f`" gave no example or pointer. | AI review | fixed | Names `assq`, with a link to the Association Lists concept |
 
 ### Known before review
 
