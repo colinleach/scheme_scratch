@@ -31,7 +31,7 @@ The columns:
 | 2  | `numbers`                | `currency-exchange`          | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 6–9 fixed |
 | 3  | `booleans`               | `annalyns-infiltration`      | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 10–11 fixed; exercise had no findings |
 | 4  | `conditionals`           | `cars-assemble`              | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 12–14 fixed |
-| 5  | `lists`                  | `tracks-on-tracks-on-tracks` | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
+| 5  | `lists`                  | `tracks-on-tracks-on-tracks` | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 15–16 fixed; exercise had no findings |
 | 6  | `recursion`              | `bird-count`                 | ⬜   | ⬜       | ⬜     | ⬜   |           | Tests can't check that a solution recurses |
 | 7  | `strings`                | `log-levels`                 | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
 | 8  | `symbols`                | `port-palermo`               | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
@@ -138,6 +138,8 @@ Record one finding per row, numbered in order.
 | 12 | `concepts/conditionals/introduction.md:34`, `about.md:61` | gap | Used strings, which the learner hasn't met: `strings` comes after `conditionals`. | AI review | fixed | Introduction uses numbers; `about.md` says where strings are taught |
 | 13 | `concepts/conditionals/about.md:46` | gap | "Other comparisons come later" didn't say where. | AI review | fixed | Links to the Strings, Chars and Equality concepts |
 | 14 | `exercises/concept/cars-assemble/.docs/hints.md:21` | taste | Mentioned the Numbers concept without a link. | AI review | fixed | Linked |
+| 15 | `concepts/lists/introduction.md:11` | gap | Used strings, which no introduction up the chain mentions, and the exercise is built on them. | AI review | fixed | One sentence says what a string is, and that strings come later |
+| 16 | `concepts/lists/about.md:60` | taste | "The procedures that do, which come later" was hard to parse, and didn't say where. | AI review | fixed | Names `set-car!`, with a link to the Association Lists concept |
 
 ### Known before review
 

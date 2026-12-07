@@ -13,6 +13,9 @@ A list holds any number of values, in order.
 (list 1 (+ 1 1) "three")  ; => (1 2 "three")
 ```
 
+Text in double quotes, such as `"three"`, is a *string*.
+Strings get a concept of their own later; here they are just values to put in a list.
+
 A quote mark `'` before a list writes it out literally, as data, without evaluating anything inside it:
 
 ```scheme

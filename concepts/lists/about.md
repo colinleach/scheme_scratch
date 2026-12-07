@@ -57,7 +57,7 @@ Without the quote, `(1 2 3)` would try to call the number `1` as a procedure, wh
 The quote mark is short for the special form [`quote`][ref-r6rs-quote], which comes back in the [Symbols concept][concept-symbols].
 
 None of the procedures in this concept change a list: they all return a new one, or part of an existing one.
-(A quoted list is a constant, and must never be changed by the procedures that do, which come later.)
+(A quoted list is a constant, and must never be changed in place, by procedures such as `set-car!` from the [Association Lists concept][concept-association-lists].)
 
 A list can hold any mixture of values, including other lists:
 
@@ -211,3 +211,4 @@ So it is usual to build a list by adding to the front, and to reverse it at the 
 [web-tspl-lists]: https://www.scheme.com/tspl4/objects.html#./objects:h3
 [concept-symbols]: https://exercism.org/tracks/scheme/concepts/symbols
 [concept-equality]: https://exercism.org/tracks/scheme/concepts/equality
+[concept-association-lists]: https://exercism.org/tracks/scheme/concepts/association-lists
