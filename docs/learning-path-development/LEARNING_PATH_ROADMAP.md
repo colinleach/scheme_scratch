@@ -73,11 +73,11 @@ A ✅ marks a concept whose docs and exercise both exist.
 - **Concept Exercise**: *Log Levels* (`log-levels`, existing story, from `julia/log-levels`, adapted): extract the level and message from log lines, and convert them to and from a short format with numeric levels.
 - **Note**: R6RS has no string search, so the level is found by comparing the start of the line with each level, and the message by its position, worked out from `string-length`. `string-ref`, `string<?` and escapes are in `about.md` only.
 
-### `symbols`
+### `symbols` ✅
 
 - **Prerequisites**: `lists`, `strings`
 - **Teaches**: Symbols, `quote` and `'`, `symbol?`, `symbol->string` and `string->symbol`, and comparing symbols with `eq?`.
-- **Concept Exercise**: *Port of Palermo* (`port-palermo`, existing story, from `ruby/port-palermo`): turn port names into symbol identifiers and pick a terminal for each ship.
+- **Concept Exercise**: *Port of Palermo* (`port-palermo`, existing story, from `ruby/port-palermo`, plus two new tasks): turn port names into symbol identifiers, find each ship's cargo and terminal, and check identifiers with `symbol?`.
 
 ### `chars`
 
