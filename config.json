@@ -1224,6 +1224,11 @@
       "uuid": "2ead33ab-8943-4277-ba30-c5681f8849c4",
       "slug": "quasiquote",
       "name": "Quasiquote"
+    },
+    {
+      "uuid": "a0d6ea74-0673-48ad-b73a-d7365d2c1614",
+      "slug": "macros",
+      "name": "Macros"
     }
   ],
   "key_features": [
