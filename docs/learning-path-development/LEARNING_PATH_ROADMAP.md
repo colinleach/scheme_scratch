@@ -53,11 +53,11 @@ A ✅ marks a concept whose docs and exercise both exist.
 - **Teaches**: Numeric comparisons (`=`, `<`, `>`, `<=`, `>=`), `if`, `cond` with `else`, and `when` and `unless`.
 - **Concept Exercise**: *Cars, Assemble!* (`cars-assemble`, existing story, from `julia/cars-assemble`): compute success rates and production by speed band.
 
-### `lists`
+### `lists` ✅
 
 - **Prerequisites**: `conditionals`
 - **Teaches**: Pairs and proper lists, `cons`, `car` and `cdr` (and `cadr`), `list`, quoted list literals such as `'(1 2 3)`, the empty list `'()`, `null?` and `pair?`, `length`, `append`, `reverse`, `list-ref` and `member`.
-- **Concept Exercise**: *Tracks on Tracks on Tracks* (`tracks-on-tracks-on-tracks`, existing story, from `elm` or `fsharp`): build and query a list of programming languages.
+- **Concept Exercise**: *Tracks on Tracks on Tracks* (`tracks-on-tracks-on-tracks`, existing story, from `elm` and `clojure`): build and query a list of programming languages.
 - **Note**: Quoting is introduced here only for list literals; `symbols` covers it properly.
 
 ### `recursion`
