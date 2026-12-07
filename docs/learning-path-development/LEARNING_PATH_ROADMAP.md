@@ -47,7 +47,7 @@ A ✅ marks a concept whose docs and exercise both exist.
 - **Teaches**: `#t` and `#f`, `and`, `or` and `not`, and the rule that only `#f` counts as false.
 - **Concept Exercise**: *Annalyn's Infiltration* (`annalyns-infiltration`, existing story, from `julia/annalyns-infiltration`): decide which rescue actions are possible from boolean flags.
 
-### `conditionals`
+### `conditionals` ✅
 
 - **Prerequisites**: `numbers`, `booleans`
 - **Teaches**: Numeric comparisons (`=`, `<`, `>`, `<=`, `>=`), `if`, `cond` with `else`, and `when` and `unless`.
