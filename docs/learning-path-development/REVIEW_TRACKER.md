@@ -33,7 +33,7 @@ The columns:
 | 4  | `conditionals`           | `cars-assemble`              | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 12–14 fixed |
 | 5  | `lists`                  | `tracks-on-tracks-on-tracks` | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 15–16 fixed; exercise had no findings |
 | 6  | `recursion`              | `bird-count`                 | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 17–19 fixed; tests can't check that a solution recurses |
-| 7  | `strings`                | `log-levels`                 | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
+| 7  | `strings`                | `log-levels`                 | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 20–22 fixed |
 | 8  | `symbols`                | `port-palermo`               | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
 | 9  | `chars`                  | `squeaky-clean`              | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
 | 10 | `let`                    | `marios-marvellous-lasagna`  | ⬜   | ⬜       | ⬜     | ⬜   |           | Tests can't check which form is used |
@@ -143,6 +143,9 @@ Record one finding per row, numbered in order.
 | 17 | `concepts/recursion/about.md:6` | gap | Said `do` "comes later in the syllabus" without saying where. | AI review | fixed | Links to the Tail Recursion concept |
 | 18 | `exercises/concept/bird-count/.docs/hints.md:6` | taste | Mentioned the Lists concept without a link. | AI review | fixed | Linked |
 | 19 | `exercises/concept/bird-count/test.scm:23` | taste | "The first day without birds" read the wrong way round, since the list starts with today. | AI review | fixed | Now "only the oldest day without birds" |
+| 20 | `concepts/strings/introduction.md:66`, `about.md:157` | correction | Said every uppercase letter comes before every lowercase one; `(string<? "Ä" "a")` is `#f`. | AI review | fixed | Now `A` to `Z` before `a` to `z` |
+| 21 | `concepts/strings/about.md:134` | correction | Said the procedures that change a string "come later", but no concept teaches `string-set!`. | AI review | fixed | Names `string-set!`, and says the syllabus doesn't cover it |
+| 22 | `exercises/concept/log-levels/.meta/exemplar.scm:10` | taste | The offset 4 in `message` was unexplained. | AI review | fixed | Comment added |
 
 ### Known before review
 

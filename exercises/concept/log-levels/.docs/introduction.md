@@ -65,7 +65,7 @@ None of these procedures changes a string: each returns a new one.
 (string<? "apple" "banana")  ; => #t
 ```
 
-Every uppercase letter comes before every lowercase one, so `(string<? "Zebra" "apple")` is `#t`.
+The uppercase letters `A` to `Z` all come before the lowercase `a` to `z`, so `(string<? "Zebra" "apple")` is `#t`.
 
 The numeric comparisons such as `=` work only on numbers, not strings.
 

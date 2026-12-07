@@ -7,7 +7,7 @@
 
 (define (message line)
   (substring line
-             (+ (string-length (log-level line)) 4)
+             (+ (string-length (log-level line)) 4)  ; skip "[", the level, "]", ":" and " "
              (string-length line)))
 
 (define (reformat line)

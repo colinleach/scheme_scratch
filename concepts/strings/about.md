@@ -131,7 +131,7 @@ Every argument must be a string: `(string-append "x" 7)` is an error.
 To include a number, convert it first (see below).
 
 None of these procedures changes a string: each returns a new one.
-A string literal is a constant, and must never be changed by the procedures that do, which come later.
+A string literal is a constant, and must never be changed in place, by R6RS procedures such as `string-set!`, which this syllabus doesn't cover.
 
 ## Comparing strings
 
@@ -154,7 +154,7 @@ That is like a dictionary: character by character, from the left.
 ```
 
 Unicode gives every character a number, and characters are compared by these numbers.
-That puts every uppercase letter before every lowercase one, and compares digits as characters, not as numbers:
+That puts `A` to `Z` before `a` to `z`, and compares digits as characters, not as numbers:
 
 ```scheme
 (string<? "Zebra" "apple")  ; => #t
