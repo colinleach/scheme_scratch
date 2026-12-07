@@ -146,7 +146,7 @@ If the order matters, sort the keys.
 ```
 
 `hashtable-entries` returns two values.
-`let-values`, described in the [Higher-Order Functions concept][concept-higher-order-functions], receives them: it is like `let`, but each binding takes a list of names, one for each value:
+`let-values`, from the [Multiple Values concept][concept-multiple-values], receives them: it is like `let`, but each binding takes a list of names, one for each value:
 
 ```scheme
 (let-values (((keys vals) (hashtable-entries ages)))
@@ -217,3 +217,4 @@ This track uses the R6RS procedures, which work in both.
 [wiki-hash-function]: https://en.wikipedia.org/wiki/Hash_function
 [concept-higher-order-functions]: https://exercism.org/tracks/scheme/concepts/higher-order-functions
 [concept-vectors]: https://exercism.org/tracks/scheme/concepts/vectors
+[concept-multiple-values]: https://exercism.org/tracks/scheme/concepts/multiple-values
