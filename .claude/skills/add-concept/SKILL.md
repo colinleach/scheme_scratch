@@ -75,3 +75,19 @@ Adapted text will contain claims that are not true of Scheme.
   Where Chez and Guile differ, say so explicitly rather than describing one of them as "Scheme".
   Guile is the one the track guarantees; Chez is supported only where possible.
 - Drop sections about features Scheme does not have, rather than forcing an analogy.
+
+## Common slips
+
+Reviews of the first concepts found these again and again, so avoid them while writing:
+
+1. **A kind of value used before it is taught.**
+   Strings are the usual case: they look familiar, but `strings` is not up every concept's prerequisite chain.
+   Check every example, and the exercise's data, against the chain; where a value can't be avoided, say in one sentence what it is.
+2. **Comparisons with other languages.**
+   Name the languages, such as "C, Java and JavaScript", rather than "C-like languages", and check each claim for each language named.
+   Check Python separately: it often differs from them, as its `//` rounds down, like Scheme's `div` with a positive divisor, so `-7 // 2` is `-4`, not `-3`.
+3. **"Later", "comes later" or "a later concept".**
+   Name the concept and link it, and check that its docs really cover the thing promised.
+   If no concept covers it, say so (for example, "which this syllabus doesn't cover").
+4. **A mention of another concept without a link**, such as "as in the Lists concept", in concept docs or in an exercise's `hints.md`.
+

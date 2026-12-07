@@ -22,7 +22,7 @@ Keep the Exercism learner's path in mind:
 
 Read as this learner:
 
-- They are comfortable programming in a C-like language such as Python, JavaScript or Java, but new to Scheme and to Lisps in general.
+- They are comfortable programming in a mainstream language such as Python, JavaScript or Java, but new to Scheme and to Lisps in general.
 - Prefix notation, parentheses that cannot be added freely, `define`, quoting, symbols, and recursion in place of loops are all new to them until a concept teaches them.
 - They know only the Scheme taught in the prerequisite concepts.
   They don't know concepts that come later or sit on other branches of the syllabus.
@@ -63,6 +63,21 @@ Look for four kinds of problem:
 4. **Too much at once**:
    - too many procedures, forms or ideas for one concept and one exercise;
    - say whether part of it should be a separate concept, or move from `introduction.md` to `about.md`.
+
+#### Common slips
+
+Earlier reviews found these again and again; look for each one on purpose:
+
+1. **A kind of value used before it is taught.**
+   Strings are the usual case: they look familiar, but `strings` is not up every concept's prerequisite chain.
+   Check every example, and the exercise's data, against the chain; where a value can't be avoided, say in one sentence what it is.
+2. **Comparisons with other languages.**
+   Name the languages, such as "C, Java and JavaScript", rather than "C-like languages", and check each claim for each language named.
+   Check Python separately: it often differs from them, as its `//` rounds down, like Scheme's `div` with a positive divisor, so `-7 // 2` is `-4`, not `-3`.
+3. **"Later", "comes later" or "a later concept".**
+   Name the concept and link it, and check that its docs really cover the thing promised.
+   If no concept covers it, say so (for example, "which this syllabus doesn't cover").
+4. **A mention of another concept without a link**, such as "as in the Lists concept", in concept docs or in an exercise's `hints.md`.
 
 Also check that the content is true of Scheme as the track runs it.
 Run any snippet you doubt under `guile` (which the test runner uses) and under `scheme` (Chez), and report where they differ.

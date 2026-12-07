@@ -72,6 +72,7 @@ In `exercises/concept/<slug>/`:
   Each section names the procedure, says what it takes and returns, and shows an example as a Scheme code block with `; =>` before the result.
 - `.docs/hints.md`: a `## General` section, then a section per task with the same `## N. Title` headings as the instructions.
   Hints point towards the right idea or procedure and link to documentation.
+  Where a hint mentions another concept, as in "as in the Numbers concept", link it with a `concept-` label (see **Links between concepts** in `CLAUDE.md`).
   They never give a line, or part of a line, that can be copied into the solution.
 - `.meta/design.md`: the sections Goal, Learning objectives, Out of scope, Concepts, Prerequisites.
   Each learning objective must be taught (in the introduction, instructions or hints) and, where practical, practised (in a task and its tests).

@@ -112,6 +112,8 @@ Link every mention, not only the first; define each label once per file.
   Introductions otherwise avoid links, but these are an exception.
   `bin/configlet generate -u -y` copies the links, with their definitions, into each exercise's generated `.docs/introduction.md`.
 - In `about.md`, which is a lasting reference, forward links to later concepts and links to docs-only concepts are also fine.
+- In an exercise's `.docs/hints.md`, link mentions of concepts too, as in "as in the [Numbers concept][concept-numbers]".
+  Like the introduction, hints link only concepts up the exercise's prerequisite chain.
 
 ## Finishing a task
 
