@@ -28,9 +28,9 @@ The columns:
 | #  | Concept                  | Exercise                     | Docs | Exercise | Solved | Beta | Reviewers | Notes |
 | -- | ------------------------ | ---------------------------- | ---- | -------- | ------ | ---- | --------- | ----- |
 | 1  | `basics`                 | `lasagna`                    | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 1–5 fixed; still needs a person to solve it |
-| 2  | `numbers`                | `currency-exchange`          | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 6–9 fixed; order of the first concepts is open (S2) |
+| 2  | `numbers`                | `currency-exchange`          | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 6–9 fixed |
 | 3  | `booleans`               | `annalyns-infiltration`      | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 10–11 fixed; exercise had no findings |
-| 4  | `conditionals`           | `cars-assemble`              | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
+| 4  | `conditionals`           | `cars-assemble`              | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 12–14 fixed |
 | 5  | `lists`                  | `tracks-on-tracks-on-tracks` | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
 | 6  | `recursion`              | `bird-count`                 | ⬜   | ⬜       | ⬜     | ⬜   |           | Tests can't check that a solution recurses |
 | 7  | `strings`                | `log-levels`                 | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
@@ -71,7 +71,7 @@ Tick each one once a reviewer agrees with it, or record a finding to change it.
 
 ### Syllabus
 
-- [ ] **S2**: the order `numbers` and `booleans`, then `conditionals` (marked Maintainer, but provisional).
+- [x] **S2**: the order `numbers` and `booleans`, then `conditionals` (marked Maintainer, but provisional). Confirmed by the maintainer, 2026-12-07, after the AI review of the first four exercises.
 
 ### Tests and stubs
 
@@ -135,6 +135,9 @@ Record one finding per row, numbered in order.
 | 9  | `concepts/numbers/about.md:75` | taste | Called multiplying by exact `0` "the one common exception", then said Guile doesn't follow it. | AI review | fixed | Now says it happens in Chez Scheme only |
 | 10 | `concepts/booleans/about.md:20` | gap | Mentioned the empty string and empty list without saying which concepts teach them. | AI review | fixed | Links to the Strings and Lists concepts |
 | 11 | `concepts/booleans/about.md:100` | gap | "Procedures that return a useful value or `#f`" gave no example or pointer. | AI review | fixed | Names `assq`, with a link to the Association Lists concept |
+| 12 | `concepts/conditionals/introduction.md:34`, `about.md:61` | gap | Used strings, which the learner hasn't met: `strings` comes after `conditionals`. | AI review | fixed | Introduction uses numbers; `about.md` says where strings are taught |
+| 13 | `concepts/conditionals/about.md:46` | gap | "Other comparisons come later" didn't say where. | AI review | fixed | Links to the Strings, Chars and Equality concepts |
+| 14 | `exercises/concept/cars-assemble/.docs/hints.md:21` | taste | Mentioned the Numbers concept without a link. | AI review | fixed | Linked |
 
 ### Known before review
 

@@ -31,7 +31,7 @@ If `test` is true, `if` returns the value of `consequent`; otherwise it returns 
 As with `and` and `or`, only `#f` counts as false.
 
 ```scheme
-(if (> 3 2) "bigger" "smaller")  ; => "bigger"
+(if (> 3 2) 10 20)  ; => 10
 ```
 
 Unlike `if` statements in many languages, a Scheme `if` is an expression with a value, like `test ? a : b` in C or JavaScript, or `a if test else b` in Python.

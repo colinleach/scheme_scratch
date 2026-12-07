@@ -43,7 +43,7 @@ Compare the difference with a small tolerance instead:
 (`abs` gives the absolute value.)
 
 These procedures work only on numbers: `(= 1 "1")` is an error.
-Other kinds of value have their own comparisons, which come later in the syllabus.
+Other kinds of value have their own comparisons, which come later, in the [Strings][concept-strings], [Chars][concept-chars] and [Equality][concept-equality] concepts.
 
 ## `if`
 
@@ -61,6 +61,8 @@ Only one of the two is ever evaluated.
 (if (> 3 2) "bigger" "smaller")  ; => "bigger"
 (if #f 1 2)                      ; => 2
 ```
+
+(Text in double quotes is a string, from the [Strings concept][concept-strings].)
 
 As with `not`, `and` and `or`, only `#f` counts as false, so `(if 0 "yes" "no")` returns `"yes"`.
 
@@ -165,3 +167,6 @@ If you want a value in both cases, use `if` or `cond`.
 [ref-r6rs-when-unless]: https://www.r6rs.org/final/html/r6rs-lib/r6rs-lib-Z-H-6.html#node_chap_5
 [ref-guile-conditionals]: https://www.gnu.org/software/guile/manual/html_node/Conditionals.html
 [web-tspl-conditionals]: https://www.scheme.com/tspl4/control.html#./control:h3
+[concept-strings]: https://exercism.org/tracks/scheme/concepts/strings
+[concept-chars]: https://exercism.org/tracks/scheme/concepts/chars
+[concept-equality]: https://exercism.org/tracks/scheme/concepts/equality
