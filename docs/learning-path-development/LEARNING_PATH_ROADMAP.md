@@ -130,11 +130,12 @@ A ✅ marks a concept whose docs and exercise both exist.
 - **Exercise note**: Names are strings, so the table needs `equal-hash`. Two tasks are added to Common Lisp's five: `add-points` (`hashtable-update!`) and `players` (`hashtable-keys` with `vector->list`). `hashtable-contains?` is in the docs only.
 - **Note**: R6RS has no `make-equal-hashtable` (it is a Chez extension, unbound in Guile); use `(make-hashtable equal-hash equal?)`.
 
-### `vectors`
+### `vectors` ✅
 
-- **Prerequisites**: `lists`, `tail-recursion`
+- **Prerequisites**: `lists`, `tail-recursion`, `higher-order-functions`
 - **Teaches**: Vector literals, `make-vector`, `vector-ref`, `vector-set!`, `vector-length`, `vector->list` and `list->vector`, `vector-map` and `vector-for-each`.
-- **Concept Exercise**: *Elyse's Enchantments* (`elyses-enchantments`, existing story, from `julia` or `r`): manage a stack of cards.
+- **Concept Exercise**: *Elyse's Enchantments* (`elyses-enchantments`, existing story, from `julia/elyses-enchantments`; the R version has the same tasks): manage a stack of cards, with seven tasks: `get-card`, `set-card!`, `make-stack`, `enchant`, `swap-top-and-bottom!`, `find-card` and `stack-total`.
+- **Note**: Julia's tasks mostly insert and remove cards, but R6RS vectors have a fixed length, so the user chose on 2026-12-07 to keep the story and tasks 1 and 2, and replace the rest with tasks that suit vectors (`vector-length`, `make-vector`, `vector-map`, swapping with `vector-set!`, converting to a list). `higher-order-functions` is a prerequisite because `vector-map` and `vector-for-each` take procedures.
 
 ### `equality`
 
