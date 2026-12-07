@@ -79,11 +79,12 @@ A ✅ marks a concept whose docs and exercise both exist.
 - **Teaches**: Symbols, `quote` and `'`, `symbol?`, `symbol->string` and `string->symbol`, and comparing symbols with `eq?`.
 - **Concept Exercise**: *Port of Palermo* (`port-palermo`, existing story, from `ruby/port-palermo`, plus two new tasks): turn port names into symbol identifiers, find each ship's cargo and terminal, and check identifiers with `symbol?`.
 
-### `chars`
+### `chars` ✅
 
 - **Prerequisites**: `strings`, `recursion`
-- **Teaches**: Character literals such as `#\a` and `#\space`, `char-alphabetic?`, `char-numeric?` and `char-whitespace?`, `char-upcase` and `char-downcase`, `char->integer` and `integer->char`, and `string->list` and `list->string`.
+- **Teaches**: Character literals such as `#\a` and `#\space`, `char=?` and `char<?`, `char-alphabetic?`, `char-numeric?` and `char-whitespace?`, `char-upcase` and `char-downcase`, `char->integer` and `integer->char`, and `string->list` and `list->string`.
 - **Concept Exercise**: *Squeaky Clean* (`squeaky-clean`, existing story, from `julia/squeaky-clean`): clean up identifiers character by character.
+- **Note**: Code points (`char->integer` and `integer->char`) are in `about.md` only, since the exercise doesn't need them.
 
 ### `let`
 
