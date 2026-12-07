@@ -144,12 +144,13 @@ A ✅ marks a concept whose docs and exercise both exist.
 - **Concept Exercise**: *Key Comparison* (`key-comparison`, existing story, from `common-lisp/key-comparison`): a key (predicate) for each room of a maze.
 - **Note**: Scheme has no `equalp`, so the keys that ignore case or exactness inside pairs and vectors combine `char-ci=?`, `=` and `for-all`. Pairs are explained in the introduction, since `association-lists` is not a prerequisite.
 
-### `records`
+### `records` ✅
 
 - **Prerequisites**: `symbols`, `conditionals`
 - **Teaches**: R6RS `define-record-type` with `fields`, `mutable` fields, constructors, predicates, accessors and mutators.
-- **Concept Exercise**: *Bandwagoner* (`bandwagoner`, existing story, from `fsharp` or `elm`): model sports teams and their coaches.
-- **Note**: Guile's own `define-record-type` is SRFI-9, with a different syntax; the R6RS form works because solutions start with `(import (rnrs))`.
+- **Concept Exercise**: *Bandwagoner* (`bandwagoner`, existing story, from `fsharp/bandwagoner`): model sports teams and their coaches.
+- **Decision**: the user chose the F# version over Elm's, and a team's coach is replaced in place with a mutator (`replace-coach!`), so that mutable fields are practised.
+- **Note**: Guile also has SRFI-9 `define-record-type` (with `(use-modules (srfi srfi-9))`), with a different syntax; the R6RS form works because solutions start with `(import (rnrs))`. Guile's `equal?` compares record fields, but Chez Scheme's (following R6RS) doesn't.
 
 ### `errors`
 
