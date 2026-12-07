@@ -20,7 +20,7 @@
   `((test-success "3. a day without birds" eq? has-day-without-birds? '((2 0 4)) #t)
     (test-success "3. no day without birds" eq? has-day-without-birds? '((3 8 1 5)) #f)
     (test-success "3. today without birds" eq? has-day-without-birds? '((0 8 1 5)) #t)
-    (test-success "3. the first day without birds" eq? has-day-without-birds? '((3 8 1 0)) #t)
+    (test-success "3. only the oldest day without birds" eq? has-day-without-birds? '((3 8 1 0)) #t)
     (test-success "3. an empty list" eq? has-day-without-birds? '(()) #f)))
 
 (define task-4

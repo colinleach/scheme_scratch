@@ -3,7 +3,7 @@
 A [recursive][wiki-recursion] procedure is one that calls itself.
 
 Scheme has no `for` or `while` loop.
-It does have a `do` loop, which comes later in the syllabus.
+It does have a `do` loop, which comes in the [Tail Recursion concept][concept-tail-recursion].
 But repetition is usually done with recursion, and a list is the natural thing to recurse over.
 
 ## Base cases and recursive cases

@@ -32,7 +32,7 @@ The columns:
 | 3  | `booleans`               | `annalyns-infiltration`      | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 10–11 fixed; exercise had no findings |
 | 4  | `conditionals`           | `cars-assemble`              | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 12–14 fixed |
 | 5  | `lists`                  | `tracks-on-tracks-on-tracks` | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 15–16 fixed; exercise had no findings |
-| 6  | `recursion`              | `bird-count`                 | ⬜   | ⬜       | ⬜     | ⬜   |           | Tests can't check that a solution recurses |
+| 6  | `recursion`              | `bird-count`                 | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 17–19 fixed; tests can't check that a solution recurses |
 | 7  | `strings`                | `log-levels`                 | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
 | 8  | `symbols`                | `port-palermo`               | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
 | 9  | `chars`                  | `squeaky-clean`              | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
@@ -140,6 +140,9 @@ Record one finding per row, numbered in order.
 | 14 | `exercises/concept/cars-assemble/.docs/hints.md:21` | taste | Mentioned the Numbers concept without a link. | AI review | fixed | Linked |
 | 15 | `concepts/lists/introduction.md:11` | gap | Used strings, which no introduction up the chain mentions, and the exercise is built on them. | AI review | fixed | One sentence says what a string is, and that strings come later |
 | 16 | `concepts/lists/about.md:60` | taste | "The procedures that do, which come later" was hard to parse, and didn't say where. | AI review | fixed | Names `set-car!`, with a link to the Association Lists concept |
+| 17 | `concepts/recursion/about.md:6` | gap | Said `do` "comes later in the syllabus" without saying where. | AI review | fixed | Links to the Tail Recursion concept |
+| 18 | `exercises/concept/bird-count/.docs/hints.md:6` | taste | Mentioned the Lists concept without a link. | AI review | fixed | Linked |
+| 19 | `exercises/concept/bird-count/test.scm:23` | taste | "The first day without birds" read the wrong way round, since the list starts with today. | AI review | fixed | Now "only the oldest day without birds" |
 
 ### Known before review
 

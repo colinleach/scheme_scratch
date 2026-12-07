@@ -3,7 +3,7 @@
 ## General
 
 - A recursive procedure needs a base case, usually the empty list, and a recursive case that calls the procedure again on the rest of the list.
-- `null?` tests for the empty list, `car` returns the first element and `cdr` returns the rest, as in the Lists concept.
+- `null?` tests for the empty list, `car` returns the first element and `cdr` returns the rest, as in the [Lists concept][concept-lists].
   They are described in the [R6RS section on pairs and lists][ref-r6rs-pairs-lists].
 - If a procedure fails with an error about the empty list, check that it tests for the empty list first.
   If it never stops, check that each recursive call is on the rest of the list.
@@ -39,3 +39,4 @@
 
 [ref-r6rs-pairs-lists]: https://www.r6rs.org/final/html/r6rs/r6rs-Z-H-14.html#node_sec_11.9
 [web-tspl-recursion]: https://www.scheme.com/tspl4/start.html#./start:h8
+[concept-lists]: https://exercism.org/tracks/scheme/concepts/lists
