@@ -108,11 +108,12 @@ A ✅ marks a concept whose docs and exercise both exist.
 - **Note**: Julia's tasks use dictionaries and a matrix, but `association-lists` and `vectors` come later, so the Scheme exercise holds customers and ratings in plain lists.
   A fifth task, `cheese-scores` (column sums with `apply` or `fold-left`), is added, since Julia's four tasks don't use a fold.
 
-### `tail-recursion`
+### `tail-recursion` ✅
 
 - **Prerequisites**: `recursion`, `let`
 - **Teaches**: Tail calls, accumulator arguments, named `let`, and `do`.
 - **Concept Exercise**: *Piper's Pie* (`pipers-pie`, existing story, from `elm/pipers-pie`): factorials and series computed with tail-recursive loops.
+- **Note**: The exercise practises accumulators and named `let`; `do` is in `about.md` only. The tests can't tell a tail-recursive solution from a plain recursive one.
 
 ### `association-lists`
 
