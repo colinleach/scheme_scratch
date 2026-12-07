@@ -115,11 +115,12 @@ A ✅ marks a concept whose docs and exercise both exist.
 - **Concept Exercise**: *Piper's Pie* (`pipers-pie`, existing story, from `elm/pipers-pie`): factorials and series computed with tail-recursive loops.
 - **Note**: The exercise practises accumulators and named `let`; `do` is in `about.md` only. The tests can't tell a tail-recursive solution from a plain recursive one.
 
-### `association-lists`
+### `association-lists` ✅
 
 - **Prerequisites**: `symbols`, `higher-order-functions`
 - **Teaches**: Dotted pairs, association lists, `assq`, `assv` and `assoc`, and updating by building a new list.
-- **Concept Exercise**: *Inventory Management* (`inventory-management`, existing story, from `julia/inventory-management`).
+- **Concept Exercise**: *Inventory Management* (`inventory-management`, existing story, from `julia/inventory-management`): count, update and remove items in an inventory held as an alist.
+- **Note**: Items are symbols, so `assq` is the natural lookup. Julia's task 5 sorts the items, but sorting isn't taught yet, so the tests accept entries in any order.
 
 ### `hash-tables`
 
