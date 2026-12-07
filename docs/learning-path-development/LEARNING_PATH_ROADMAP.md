@@ -197,7 +197,7 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Concept Exercise**: *Reporting for Duty* (`reporting-for-duty`, existing story, from `common-lisp/reporting-for-duty`): build report lines as strings, write them to a port passed as an argument, and write them in a form that `read` can read back; a new task 4 reads such a report back with `read`.
 - **Note**: `format` works in both Guile and Chez but is not R6RS, so it stays in `about.md`. R6RS leaves the order in which arguments are evaluated unspecified, and Chez evaluates `(list (read port) (read port) (read port))` out of order, giving `(2 3 1)`, so reads from a port must be sequenced with `let*`. `open-string-output-port` returns two values, but `multiple-values` is docs only and can't be a prerequisite, so the exercise uses `call-with-string-output-port`.
 
-### `quasiquote`
+### `quasiquote` ✅
 
 - **Prerequisites**: `symbols`, `lists`
 - **Teaches**: `quasiquote`, `unquote` and `unquote-splicing`, in their long forms and as `` ` ``, `,` and `,@`; building lists and nested data from a template; and quasiquoted vectors.
