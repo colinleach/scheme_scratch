@@ -33,5 +33,5 @@ Teach the `sorting` concept: R6RS `list-sort`, `vector-sort` and `vector-sort!`,
 
 - Adapted from Julia's `ordering-ordeal`, keeping its story.
   Julia's tasks rely on sort permutations (`sortperm`, and indexing by a permutation and its inverse), which R6RS doesn't have, so the user chose to replace them with tasks on sorting lists, a vector in place, and pairs with a custom comparison.
-- Task 2's "already sorted" test passes against the stub when every test is run, as on the website, since the stub leaves the vector as it was.
+- Task 2's "already sorted" and "no quantities" tests pass against the stub when every test is run, as on the website, since the stub leaves the vector as it was.
 - Task 3's three-way tie is in neither alphabetical nor reverse order, so a solution that ignores the names fails it, whether it keeps the original order of ties (with `>`) or reverses it (with `>=`).

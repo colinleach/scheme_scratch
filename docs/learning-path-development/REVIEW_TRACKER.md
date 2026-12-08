@@ -47,7 +47,7 @@ The columns:
 | 18 | `records`                | `bandwagoner`                | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | No findings |
 | 19 | `errors`                 | `factory-sensors`            | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Finding 59 fixed |
 | 20 | `rational-numbers`       | `problematic-probabilities`  | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Finding 60 fixed |
-| 21 | `sorting`                | `ordering-ordeal`            | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
+| 21 | `sorting`                | `ordering-ordeal`            | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 61–62 fixed |
 | 22 | `bitwise-operations`     | `secrets`                    | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
 | 23 | `multiple-values`        | none                         | ⬜   | n/a      | n/a    | n/a  |           | Docs only |
 | 24 | `string-ports`           | `reporting-for-duty`         | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
@@ -184,6 +184,8 @@ Record one finding per row, numbered in order.
 | 58 | `concepts/equality/about.md:179` | taste | Said `for-all` requires lists of the same length, without saying that Guile returns `#f` where Chez Scheme reports an error. | AI review | fixed | Now says both |
 | 59 | `exercises/concept/factory-sensors/.docs/hints.md:20` | taste | Mentioned the Records concept without a link. | AI review | fixed | Linked |
 | 60 | `concepts/rational-numbers/about.md:5` | correction | Said integer division "rounds down" in C and Java; they truncate toward zero, so `-7 / 2` is `-3`. | AI review | fixed | Now "drops the fractional part", as in finding 7 |
+| 61 | `concepts/sorting/about.md:34` | correction | Said every uppercase letter comes before every lowercase one; `(string<? "Ärger" "apple")` is `#f`. | AI review | fixed | Now `A` to `Z` before `a` to `z`, as in findings 20 and 26 |
+| 62 | `exercises/concept/ordering-ordeal/.meta/design.md:36` | gap | Said one task 2 test passes against the stub; `--docker` shows two, "already sorted" and "no quantities". | AI review | fixed | Both named in `design.md`, and the count corrected in `REVIEW_GUIDE.md` |
 
 ### Known before review
 

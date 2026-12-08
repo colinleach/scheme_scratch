@@ -167,7 +167,7 @@ In particular:
 - That a solution recurses (`bird-count`), is tail-recursive (`pipers-pie`), uses the form a task asks for (`marios-marvellous-lasagna`), or compares symbols rather than strings (`port-palermo` task 4).
   Mentors and any future analyzer must check these.
 - `inventory-management`'s task 1 passes on its own only if `create-inventory` doesn't call task 2's `add-items`; the hints suggest doing task 2 first.
-- Two tests in `bandwagoner`, three in `high-scores` and two in `elyses-enchantments` (each checks that something is left unchanged), and one in `ordering-ordeal`, pass against the stub, so the website shows them as passing before the student starts.
+- Two tests in `bandwagoner`, three in `high-scores` and two in `elyses-enchantments` (each checks that something is left unchanged), and two in `ordering-ordeal`, pass against the stub, so the website shows them as passing before the student starts.
 
 ### Guile and Chez Scheme
 

@@ -31,7 +31,7 @@ Any procedure that compares two values of the right type will do:
 (list-sort string-ci<? '("pear" "Apple" "fig"))  ; => ("Apple" "fig" "pear")
 ```
 
-`string<?` compares characters by their numeric codes, in which every uppercase letter comes before every lowercase one: `"Zebra"` sorts before `"apple"`.
+`string<?` compares characters by their numeric codes, in which `A` to `Z` come before `a` to `z`: `"Zebra"` sorts before `"apple"`.
 `string-ci<?` ignores case.
 
 Mixing exact and inexact numbers is fine, but mixing types that the comparison doesn't accept is an error:
