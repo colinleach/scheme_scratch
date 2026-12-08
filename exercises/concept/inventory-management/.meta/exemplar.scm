@@ -24,8 +24,8 @@
   (fold-left decrement-item inventory items))
 
 (define (remove-item inventory item)
-  (remp (lambda (entry) (eq? (car entry) item))
-        inventory))
+  (filter (lambda (entry) (not (eq? (car entry) item)))
+          inventory))
 
 (define (list-inventory inventory)
   (filter (lambda (entry) (> (cdr entry) 0))

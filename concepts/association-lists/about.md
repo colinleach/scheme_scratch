@@ -95,10 +95,12 @@ The three procedures differ only in how they compare keys:
 
 [`eq?`][ref-r6rs-equivalence], from the [Symbols concept][concept-symbols], tests whether two values are the same object.
 That works for symbols, since every symbol with the same name is the same object.
-Two strings with the same characters may be different objects, so `assq` can't find a string key:
+Two strings with the same characters may or may not be the same object, so `assq` may or may not find a string key.
+The first line below gives `#f` in Chez Scheme, but `("b" . 2)` in a file that Guile has compiled, since Guile merges equal string constants.
+`assoc` finds the key in both:
 
 ```scheme
-(assq "b" '(("a" . 1) ("b" . 2)))   ; => #f
+(assq "b" '(("a" . 1) ("b" . 2)))   ; => #f, or ("b" . 2): don't rely on either
 (assoc "b" '(("a" . 1) ("b" . 2)))  ; => ("b" . 2)
 ```
 
@@ -174,7 +176,8 @@ If each key should appear once, replace the entry with `map` instead.
 ## Mutation
 
 R6RS has procedures that change a pair in place, `set-car!` and `set-cdr!`.
-They are in a separate library, `(rnrs mutable-pairs)`, though Guile and Chez Scheme also provide them after `(import (rnrs))`.
+They are in a separate library, `(rnrs mutable-pairs)`.
+Guile always provides them, and so does Chez Scheme at its REPL and in scripts, but an R6RS program for Chez Scheme must also import `(rnrs mutable-pairs)`.
 
 R6RS says that a quoted literal, such as `'((apple . 3))`, is a constant that must not be changed.
 Neither Guile nor Chez Scheme reports an error if you do, but the result is unpredictable, since the same constant can be shared by different parts of a program.

@@ -37,7 +37,7 @@ In an alist, each element is a pair: the `car` is the key, and the `cdr` is its 
 `assq` compares keys with `eq?`, which suits symbols.
 Two other procedures differ only in how they compare keys:
 
-- `assv` compares with `eqv?`, which is like `eq?` but also compares numbers and characters by value;
+- `assv` compares with `eqv?`, which is like `eq?` but also compares numbers by value;
 - `assoc` compares with `equal?`, which also compares strings and lists by their contents.
 
 A missing key gives `#f`, and `(cdr #f)` is an error, so check the result before taking its `cdr`.

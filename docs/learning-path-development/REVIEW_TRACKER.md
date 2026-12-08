@@ -40,7 +40,7 @@ The columns:
 | 11 | `lambda`                 | `coordinate-transformation`  | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 30–33 fixed |
 | 12 | `higher-order-functions` | `cheese-club`                | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 34–39 fixed |
 | 13 | `tail-recursion`         | `pipers-pie`                 | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 40–42 fixed; tests can't check tail recursion |
-| 14 | `association-lists`      | `inventory-management`       | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
+| 14 | `association-lists`      | `inventory-management`       | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 43–46 fixed |
 | 15 | `hash-tables`            | `high-scores`                | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
 | 16 | `vectors`                | `elyses-enchantments`        | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
 | 17 | `equality`               | `key-comparison`             | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
@@ -166,6 +166,10 @@ Record one finding per row, numbered in order.
 | 40 | `exercises/concept/pipers-pie/.docs/hints.md:27` | taste | Mentioned the Numbers concept without a link. | AI review | fixed | Linked |
 | 41 | `exercises/concept/pipers-pie/.meta/design.md:38` | correction | Said `(double-factorial 30)` needs an integer larger than 64 bits; 42849873690624000 fits. | AI review | fixed | Now names only `(factorial 25)` |
 | 42 | `exercises/concept/pipers-pie/.docs/hints.md:14` | gap | A `factorial` loop that stops at 1 never ends for 0, so the tests hang instead of failing; the hints warned only for task 2. | AI review | fixed | Task 1's hints now say to stop for 0 too |
+| 43 | `concepts/association-lists/about.md:98` | correction | Said `assq` can't find a string key; in a file Guile has compiled, equal string constants are merged, so `(assq "b" '(("a" . 1) ("b" . 2)))` gives `("b" . 2)`. | AI review | fixed | Now "may or may not", with both results shown |
+| 44 | `concepts/association-lists/about.md:180` | correction | Said Chez Scheme provides `set-car!` after `(import (rnrs))`; in an R6RS program it is unbound without `(rnrs mutable-pairs)`. | AI review | fixed | Now distinguishes the REPL and scripts from R6RS programs |
+| 45 | `exercises/concept/inventory-management/.meta/exemplar.scm:27` | taste | `remove-item` used `remp`, which only the Higher-Order Functions concept's `about.md` teaches, while the introduction and hints point to `filter`. | AI review | fixed | Now `filter` with `not` |
+| 46 | `concepts/association-lists/introduction.md:38` | gap | Mentioned characters, which aren't up the prerequisite chain. | AI review | fixed | Now "compares numbers by value" |
 
 ### Known before review
 
