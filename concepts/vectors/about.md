@@ -85,7 +85,7 @@ v  ; => #(0 0 0)
 ```
 
 A vector made by a quoted literal is a constant, and R6RS says it must not be changed.
-Neither Guile nor Chez Scheme reports an error if you do, but the result is unpredictable.
+Chez Scheme doesn't report an error if you change one anyway, but Guile does in a file it has compiled, as it compiles your solution for the tests: `vector-set!` fails with "expecting mutable vector".
 Make a vector you intend to change with `vector` or `make-vector`, or copy it with `vector->list` and `list->vector`.
 
 Since a vector is changed in place, two names for the same vector see the same changes:
@@ -131,7 +131,7 @@ This gives vectors all the list procedures, at the cost of a copy:
 `vector-for-each` calls the procedure on each element in order, for its effect.
 In the last line, `display` prints a value, and `newline` ends the line, so it prints 1, 2 and 3, each on its own line.
 
-R6RS also has `vector-sort` and `vector-sort!`, in its [sorting library][ref-r6rs-sorting]:
+R6RS also has `vector-sort` and `vector-sort!`, in its [sorting library][ref-r6rs-sorting] and the [Sorting concept][concept-sorting]:
 
 ```scheme
 (vector-sort < '#(3 1 2))  ; => #(1 2 3)
@@ -188,3 +188,4 @@ R6RS has bytevectors too, in a separate library.
 [wiki-array]: https://en.wikipedia.org/wiki/Array_(data_structure)
 [concept-higher-order-functions]: https://exercism.org/tracks/scheme/concepts/higher-order-functions
 [concept-tail-recursion]: https://exercism.org/tracks/scheme/concepts/tail-recursion
+[concept-sorting]: https://exercism.org/tracks/scheme/concepts/sorting

@@ -33,12 +33,12 @@
                       (set-card! stack 3 8)
                       stack))
                   '() '#(5 9 7 8))
-    (test-success "2. exchange a card for the same card" equal?
+    (test-success "2. exchange the only card" equal?
                   (lambda ()
-                    (let ((stack (vector 2 2)))
-                      (set-card! stack 1 2)
+                    (let ((stack (vector 2)))
+                      (set-card! stack 0 9)
                       stack))
-                  '() '#(2 2))))
+                  '() '#(9))))
 
 (define task-3
   `((test-success "3. a stack of three cards" equal? make-stack '(7 3) '#(7 7 7))

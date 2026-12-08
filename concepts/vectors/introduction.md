@@ -19,7 +19,7 @@ A vector literal is written like a list with `#` in front, and must be quoted:
 
 ```scheme
 (vector 1 (+ 1 1) 3)  ; => #(1 2 3)
-(make-vector 3 'x)    ; => #(x x x)
+(make-vector 3 0)     ; => #(0 0 0)
 ```
 
 ## Reading a vector
@@ -28,11 +28,11 @@ A vector literal is written like a list with `#` in front, and must be quoted:
 `vector-ref` returns the element at an index, counting from 0:
 
 ```scheme
-(define colors '#(red green blue))
+(define colors '#("red" "green" "blue"))
 
 (vector-length colors)  ; => 3
-(vector-ref colors 0)   ; => red
-(vector-ref colors 2)   ; => blue
+(vector-ref colors 0)   ; => "red"
+(vector-ref colors 2)   ; => "blue"
 ```
 
 An index past the end is an error.
@@ -47,11 +47,12 @@ It returns an unspecified value, so call it only for its effect:
 
 ```scheme
 (define v (vector 1 2 3))
-(vector-set! v 0 'x)
-v  ; => #(x 2 3)
+(vector-set! v 0 10)
+v  ; => #(10 2 3)
 ```
 
-A quoted vector literal is a constant, which must not be changed, so make a vector you will change with `vector` or `make-vector`.
+A quoted vector literal is a constant, which must not be changed, and Guile reports an error if you try.
+So make a vector you will change with `vector` or `make-vector`.
 
 The body of a procedure or a `let` can hold several expressions.
 They are evaluated in order, and the value of the last one is returned.

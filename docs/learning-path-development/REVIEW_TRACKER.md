@@ -42,7 +42,7 @@ The columns:
 | 13 | `tail-recursion`         | `pipers-pie`                 | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 40–42 fixed; tests can't check tail recursion |
 | 14 | `association-lists`      | `inventory-management`       | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 43–46 fixed |
 | 15 | `hash-tables`            | `high-scores`                | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 47–50 fixed |
-| 16 | `vectors`                | `elyses-enchantments`        | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
+| 16 | `vectors`                | `elyses-enchantments`        | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 51–55 fixed |
 | 17 | `equality`               | `key-comparison`             | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
 | 18 | `records`                | `bandwagoner`                | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
 | 19 | `errors`                 | `factory-sensors`            | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
@@ -174,6 +174,11 @@ Record one finding per row, numbered in order.
 | 48 | `concepts/hash-tables/introduction.md:22` | gap | Mentioned characters, which aren't up the prerequisite chain. | AI review | fixed | Now "for numbers" |
 | 49 | `concepts/hash-tables/about.md:39` | correction | Said an `eq?` table can't find a string key; it may, for literals in a file Guile has compiled. | AI review | fixed | Now "may not find … and doesn't here" |
 | 50 | `concepts/hash-tables/about.md:142` | taste | Used `list-sort` without linking the Sorting concept. | AI review | fixed | Linked |
+| 51 | `concepts/vectors/about.md:88` | correction | Said neither Guile nor Chez Scheme reports an error for changing a quoted vector literal; in a file Guile has compiled, `vector-set!` fails with "expecting mutable vector". | AI review | fixed | Corrected; `introduction.md:54` now says Guile reports an error |
+| 52 | `concepts/vectors/introduction.md:22` | gap | Used symbols (`'x`, `'#(red green blue)`), which aren't up the prerequisite chain. | AI review | fixed | Now numbers and strings |
+| 53 | `exercises/concept/elyses-enchantments/.docs/hints.md:39` | taste | Mentioned the Higher-Order Functions concept without a link. | AI review | fixed | Linked |
+| 54 | `exercises/concept/elyses-enchantments/test.scm:36` | gap | "2. exchange a card for the same card" passed against the stub, and tested nothing new. | AI review | fixed | Now "2. exchange the only card"; the two unavoidable stub-passing tests are listed in `REVIEW_GUIDE.md` |
+| 55 | `concepts/vectors/about.md:134` | taste | Introduced `vector-sort` without linking the Sorting concept. | AI review | fixed | Linked |
 
 ### Known before review
 
