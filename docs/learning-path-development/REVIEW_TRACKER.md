@@ -36,7 +36,7 @@ The columns:
 | 7  | `strings`                | `log-levels`                 | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 20–22 fixed |
 | 8  | `symbols`                | `port-palermo`               | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 23–25 fixed; tests can't check that task 4 compares symbols |
 | 9  | `chars`                  | `squeaky-clean`              | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Finding 26 fixed; exercise had no findings |
-| 10 | `let`                    | `marios-marvellous-lasagna`  | ⬜   | ⬜       | ⬜     | ⬜   |           | Tests can't check which form is used |
+| 10 | `let`                    | `marios-marvellous-lasagna`  | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 27–29 fixed; tests can't check which form is used |
 | 11 | `lambda`                 | `coordinate-transformation`  | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
 | 12 | `higher-order-functions` | `cheese-club`                | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
 | 13 | `tail-recursion`         | `pipers-pie`                 | ⬜   | ⬜       | ⬜     | ⬜   |           | Tests can't check tail recursion |
@@ -150,6 +150,9 @@ Record one finding per row, numbered in order.
 | 24 | `exercises/concept/port-palermo/.docs/hints.md:6` | taste | Mentioned the Strings concept without a link. | AI review | fixed | Linked |
 | 25 | `exercises/concept/port-palermo/.meta/design.md:33` | gap | Task 4 can be solved by comparing strings, and the tests can't tell. | AI review | fixed | Noted in `design.md` and `REVIEW_GUIDE.md`, for mentors |
 | 26 | `concepts/chars/about.md:52` | correction | Said every uppercase letter comes before every lowercase one; `(char<? #\À #\a)` is `#f`. | AI review | fixed | Now `A` to `Z` before `a` to `z`, as in `strings` (finding 20) |
+| 27 | `concepts/let/about.md:48` | gap | Mentioned printing, which no concept up the chain teaches, without saying where it is taught. | AI review | fixed | Now names `display` and links the String Ports concept |
+| 28 | `concepts/let/about.md:185` | taste | Referred to the R6RS section on binding constructs without a link. | AI review | fixed | Linked |
+| 29 | `exercises/concept/marios-marvellous-lasagna/.docs/hints.md:18` | taste | Mentioned the Numbers concept without a link. | AI review | fixed | Linked |
 
 ### Known before review
 

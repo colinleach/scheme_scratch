@@ -15,7 +15,7 @@
 
 - The number of jars depends on the grams of sauce, so the second binding needs the first.
 - Dividing the grams by the size of a jar gives a fraction of a jar.
-  The Numbers concept has a procedure that rounds a number up.
+  The [Numbers concept][concept-numbers] has a procedure that rounds a number up.
 - The body uses both names: the sauce in the jars you buy, minus the sauce you need.
 
 ## 3. Work out the cost of the shopping
@@ -25,3 +25,4 @@
 - You can combine an internal `define` with a `let` or `let*` to name the numbers of packs.
 
 [ref-r6rs-let]: https://www.r6rs.org/final/html/r6rs/r6rs-Z-H-14.html#node_sec_11.4.6
+[concept-numbers]: https://exercism.org/tracks/scheme/concepts/numbers
