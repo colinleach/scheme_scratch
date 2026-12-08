@@ -107,7 +107,6 @@ Passing `list` as the consumer is a quick way to see every value a procedure ret
 R6RS has a few.
 `partition` comes from the [Higher-Order Functions concept][concept-higher-order-functions], and `hashtable-entries` from the [Hash Tables concept][concept-hash-tables].
 
-
 | Procedure            | Returns                                                  | Example                        |
 | -------------------- | -------------------------------------------------------- | ------------------------------ |
 | `div-and-mod`        | the results of `div` and `mod`                           | `(div-and-mod 17 5)` → 3, 2    |
@@ -147,7 +146,7 @@ To turn values into a list, use `list` as the consumer of `call-with-values`.
 To turn a list into values, use `apply`, from the [Higher-Order Functions concept][concept-higher-order-functions], with `values`:
 
 ```scheme
-(call-with-values (lambda () (apply values '(a b c))) list)  ; => (a b c)
+(call-with-values (lambda () (apply values '(1 2 3))) list)  ; => (1 2 3)
 ```
 
 ## Where Guile and Chez Scheme differ

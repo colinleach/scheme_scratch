@@ -49,7 +49,7 @@ The columns:
 | 20 | `rational-numbers`       | `problematic-probabilities`  | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Finding 60 fixed |
 | 21 | `sorting`                | `ordering-ordeal`            | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 61–62 fixed |
 | 22 | `bitwise-operations`     | `secrets`                    | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Finding 63 fixed |
-| 23 | `multiple-values`        | none                         | ⬜   | n/a      | n/a    | n/a  |           | Docs only |
+| 23 | `multiple-values`        | none                         | ✅   | n/a      | n/a    | n/a  | AI review, 2026-12-08 | Findings 67–68 fixed; docs only |
 | 24 | `string-ports`           | `reporting-for-duty`         | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Finding 64 fixed |
 | 25 | `quasiquote`             | none                         | ⬜   | n/a      | n/a    | n/a  |           | Docs only |
 | 26 | `macros`                 | `signal-stencils`            | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 65–66 fixed |
@@ -190,6 +190,8 @@ Record one finding per row, numbered in order.
 | 64 | `concepts/string-ports/about.md:215` | correction | Called `open-output-string` and `get-output-string` Guile's; Chez has them too, and its `get-output-string` empties the port while Guile's doesn't. | AI review | fixed | Now names both, and the difference |
 | 65 | `exercises/concept/signal-stencils/test.scm` | gap | A `signal-case` without `otherwise` as a literal passed every test, so the learning objective on literals went unpractised. | AI review | fixed | New test-error "the last clause must be otherwise", and a sentence in task 4 of the instructions |
 | 66 | `concepts/macros/introduction.md:18` | gap | The introduction and task 4 use symbols, but `symbols` was up the chain only through docs-only `quasiquote`. | AI review | fixed | `symbols` added to the prerequisites in `config.json`, the roadmap and `design.md` |
+| 67 | `concepts/multiple-values/about.md:109` | taste | Two blank lines before the table. | AI review | fixed | One |
+| 68 | `concepts/multiple-values/about.md:150` | gap | The `apply values` example used symbols, which aren't up this concept's chain. | AI review | fixed | Now uses numbers |
 
 ### Known before review
 
