@@ -144,7 +144,7 @@ R6RS has several more procedures for working with single bits and groups of bits
 ```scheme
 (bitwise-bit-count #b1011)          ; => 3, the number of 1 bits
 (bitwise-length #b1011)             ; => 4, the bits needed to write it
-(bitwise-first-bit-set #b1000)      ; => 3, the lowest 1 bit, or -1 for 0
+(bitwise-first-bit-set #b1000)      ; => 3, the position of the lowest 1 bit, or -1 for 0
 (bitwise-copy-bit #b1000 0 1)       ; => 9, bit 0 set to 1
 (bitwise-bit-field #b110110 1 4)    ; => 3, bits 1 to 3, #b011
 (bitwise-if #b1100 #b1010 #b0101)   ; => 9, see below
