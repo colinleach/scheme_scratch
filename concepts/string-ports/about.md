@@ -212,7 +212,7 @@ Guile's built-in `format` handles only the simplest directives, and the full ver
 ### Other procedures
 
 Guile and Chez Scheme both have `with-output-to-string`, which takes a procedure of no arguments, and returns as a string everything that procedure printed to the current output port.
-Guile's `open-output-string` and `get-output-string` work much like `open-string-output-port`.
+Both also have `open-output-string` and `get-output-string`, much like `open-string-output-port`, but Chez Scheme's `get-output-string` empties the port, as the R6RS procedure does, while Guile's returns everything written so far.
 None of these are part of R6RS.
 
 R6RS also has ports for files, such as `open-file-input-port`, and *binary* ports, which read and write bytes rather than characters.
