@@ -44,7 +44,7 @@ The columns:
 | 15 | `hash-tables`            | `high-scores`                | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 47–50 fixed |
 | 16 | `vectors`                | `elyses-enchantments`        | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 51–55 fixed |
 | 17 | `equality`               | `key-comparison`             | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 56–58 fixed |
-| 18 | `records`                | `bandwagoner`                | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
+| 18 | `records`                | `bandwagoner`                | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | No findings |
 | 19 | `errors`                 | `factory-sensors`            | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
 | 20 | `rational-numbers`       | `problematic-probabilities`  | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
 | 21 | `sorting`                | `ordering-ordeal`            | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
