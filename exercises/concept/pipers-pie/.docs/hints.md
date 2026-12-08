@@ -11,6 +11,7 @@
 
 - The loop needs two variables: the number still to multiply by, and the product so far.
 - The product of no numbers at all is 1, which makes a good starting value.
+- Make sure the loop also stops when `n` is 0.
 
 ## 2. Double factorial
 
@@ -23,6 +24,7 @@
 - The loop needs a counter, `k`, which goes up from 0 to `limit`, and the total so far.
 - Your procedures from tasks 1 and 2 can work out each term.
 - Dividing exact integers gives an exact fraction.
-  The Numbers concept showed how to turn an exact number into an inexact one.
+  The [Numbers concept][concept-numbers] showed how to turn an exact number into an inexact one.
 
 [ref-r6rs-iteration]: https://www.r6rs.org/final/html/r6rs/r6rs-Z-H-14.html#node_sec_11.16
+[concept-numbers]: https://exercism.org/tracks/scheme/concepts/numbers

@@ -35,4 +35,4 @@ Teach the `tail-recursion` concept: writing loops as tail-recursive procedures, 
 - The tests can't check that a solution is tail-recursive: Guile and Chez Scheme grow the stack, so a plain recursion gives the same results.
   The instructions ask for tail recursion, and the hints describe it, but representers and mentors have to check it.
 - Task 3 is tested with `close-to?`, which requires an inexact number within `1e-10` of the expected value, so an exact fraction such as `8/3` fails.
-- Task 1 includes `(factorial 25)` and task 2 `(double-factorial 30)`, whose results need exact integers larger than 64 bits; both implementations handle them.
+- Task 1 includes `(factorial 25)`, whose result needs an exact integer larger than 64 bits; both implementations handle it.

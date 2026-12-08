@@ -39,7 +39,7 @@ The columns:
 | 10 | `let`                    | `marios-marvellous-lasagna`  | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 27–29 fixed; tests can't check which form is used |
 | 11 | `lambda`                 | `coordinate-transformation`  | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 30–33 fixed |
 | 12 | `higher-order-functions` | `cheese-club`                | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 34–39 fixed |
-| 13 | `tail-recursion`         | `pipers-pie`                 | ⬜   | ⬜       | ⬜     | ⬜   |           | Tests can't check tail recursion |
+| 13 | `tail-recursion`         | `pipers-pie`                 | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 40–42 fixed; tests can't check tail recursion |
 | 14 | `association-lists`      | `inventory-management`       | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
 | 15 | `hash-tables`            | `high-scores`                | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
 | 16 | `vectors`                | `elyses-enchantments`        | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
@@ -163,6 +163,9 @@ Record one finding per row, numbered in order.
 | 37 | `concepts/higher-order-functions/about.md:114` | taste | Explained `let-values` without linking the Multiple Values concept. | AI review | fixed | Linked |
 | 38 | `concepts/higher-order-functions/about.md:201` | taste | "Many other tracks call these `reduce`, `foldl` and `foldr`" didn't name the languages. | AI review | fixed | Now names Python, JavaScript, Haskell and Elm |
 | 39 | `exercises/concept/cheese-club/.meta/design.md:27` | taste | Said the Lists concept teaches `cadr`, which only its `about.md` does (as in finding 31). | AI review | fixed | Now "`car` and `cdr`, or `cadr` from its `about.md`" |
+| 40 | `exercises/concept/pipers-pie/.docs/hints.md:27` | taste | Mentioned the Numbers concept without a link. | AI review | fixed | Linked |
+| 41 | `exercises/concept/pipers-pie/.meta/design.md:38` | correction | Said `(double-factorial 30)` needs an integer larger than 64 bits; 42849873690624000 fits. | AI review | fixed | Now names only `(factorial 25)` |
+| 42 | `exercises/concept/pipers-pie/.docs/hints.md:14` | gap | A `factorial` loop that stops at 1 never ends for 0, so the tests hang instead of failing; the hints warned only for task 2. | AI review | fixed | Task 1's hints now say to stop for 0 too |
 
 ### Known before review
 
