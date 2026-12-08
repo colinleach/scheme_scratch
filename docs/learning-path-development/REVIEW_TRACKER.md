@@ -45,7 +45,7 @@ The columns:
 | 16 | `vectors`                | `elyses-enchantments`        | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 51–55 fixed |
 | 17 | `equality`               | `key-comparison`             | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 56–58 fixed |
 | 18 | `records`                | `bandwagoner`                | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | No findings |
-| 19 | `errors`                 | `factory-sensors`            | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
+| 19 | `errors`                 | `factory-sensors`            | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Finding 59 fixed |
 | 20 | `rational-numbers`       | `problematic-probabilities`  | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
 | 21 | `sorting`                | `ordering-ordeal`            | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
 | 22 | `bitwise-operations`     | `secrets`                    | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
@@ -182,6 +182,7 @@ Record one finding per row, numbered in order.
 | 56 | `concepts/equality/about.md:37` | correction | Said `eq?` gives `#f` for large integers and inexact numbers, and `(eq? "" "")` is `#f` in Guile; in a file Guile has compiled, all three are `#t`, since Guile merges equal constants. | AI review | fixed | Now says the answer varies, even within Guile, and shows `#f or #t` |
 | 57 | `concepts/equality/about.md:162` | correction | Said every type-specific predicate reports an error for the wrong type; in Guile, `symbol=?` and `boolean=?` return `#f`. | AI review | fixed | Now distinguishes `=`, `char=?` and `string=?` from `symbol=?` and `boolean=?` |
 | 58 | `concepts/equality/about.md:179` | taste | Said `for-all` requires lists of the same length, without saying that Guile returns `#f` where Chez Scheme reports an error. | AI review | fixed | Now says both |
+| 59 | `exercises/concept/factory-sensors/.docs/hints.md:20` | taste | Mentioned the Records concept without a link. | AI review | fixed | Linked |
 
 ### Known before review
 

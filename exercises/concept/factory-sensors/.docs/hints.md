@@ -17,7 +17,7 @@
 
 ## 3. Define a machine error
 
-- This is a record type, as in the Records concept.
+- This is a record type, as in the [Records concept][concept-records].
 
 ## 4. Monitor the machine
 
@@ -28,3 +28,4 @@
 
 [ref-r6rs-errors]: https://www.r6rs.org/final/html/r6rs/r6rs-Z-H-14.html#node_sec_11.14
 [web-tspl-exceptions]: https://www.scheme.com/tspl4/exceptions.html
+[concept-records]: https://exercism.org/tracks/scheme/concepts/records
