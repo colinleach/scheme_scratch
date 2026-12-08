@@ -43,7 +43,7 @@ The columns:
 | 14 | `association-lists`      | `inventory-management`       | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 43–46 fixed |
 | 15 | `hash-tables`            | `high-scores`                | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 47–50 fixed |
 | 16 | `vectors`                | `elyses-enchantments`        | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 51–55 fixed |
-| 17 | `equality`               | `key-comparison`             | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
+| 17 | `equality`               | `key-comparison`             | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 56–58 fixed |
 | 18 | `records`                | `bandwagoner`                | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
 | 19 | `errors`                 | `factory-sensors`            | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
 | 20 | `rational-numbers`       | `problematic-probabilities`  | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
@@ -179,6 +179,9 @@ Record one finding per row, numbered in order.
 | 53 | `exercises/concept/elyses-enchantments/.docs/hints.md:39` | taste | Mentioned the Higher-Order Functions concept without a link. | AI review | fixed | Linked |
 | 54 | `exercises/concept/elyses-enchantments/test.scm:36` | gap | "2. exchange a card for the same card" passed against the stub, and tested nothing new. | AI review | fixed | Now "2. exchange the only card"; the two unavoidable stub-passing tests are listed in `REVIEW_GUIDE.md` |
 | 55 | `concepts/vectors/about.md:134` | taste | Introduced `vector-sort` without linking the Sorting concept. | AI review | fixed | Linked |
+| 56 | `concepts/equality/about.md:37` | correction | Said `eq?` gives `#f` for large integers and inexact numbers, and `(eq? "" "")` is `#f` in Guile; in a file Guile has compiled, all three are `#t`, since Guile merges equal constants. | AI review | fixed | Now says the answer varies, even within Guile, and shows `#f or #t` |
+| 57 | `concepts/equality/about.md:162` | correction | Said every type-specific predicate reports an error for the wrong type; in Guile, `symbol=?` and `boolean=?` return `#f`. | AI review | fixed | Now distinguishes `=`, `char=?` and `string=?` from `symbol=?` and `boolean=?` |
+| 58 | `concepts/equality/about.md:179` | taste | Said `for-all` requires lists of the same length, without saying that Guile returns `#f` where Chez Scheme reports an error. | AI review | fixed | Now says both |
 
 ### Known before review
 

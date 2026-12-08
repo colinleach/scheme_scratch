@@ -34,15 +34,16 @@ Two values that are made separately, such as strings, pairs, vectors and procedu
 ```
 
 R6RS leaves `eq?` unspecified for numbers, characters and empty strings, so don't use it for them.
-Guile and Chez Scheme both return `#t` for small integers and characters, but `#f` for large integers and inexact numbers:
+Guile and Chez Scheme both return `#t` for small integers and characters.
+For large integers, inexact numbers and empty strings, the answer varies even within one implementation.
+Guile merges equal constants in a file it has compiled, so there `(eq? 2.5 2.5)` is `#t`, though it is `#f` at Guile's REPL and in Chez Scheme:
 
 ```scheme
 (eq? 2 2)                                          ; => #t in both, but not guaranteed
-(eq? 100000000000000000000 100000000000000000000)  ; => #f
-(eq? 2.5 2.5)                                      ; => #f
+(eq? 100000000000000000000 100000000000000000000)  ; => #f or #t
+(eq? 2.5 2.5)                                      ; => #f or #t
+(eq? "" "")                                        ; => #f or #t
 ```
-
-They even disagree about empty strings: `(eq? "" "")` is `#f` in Guile and `#t` in Chez Scheme.
 
 ## `eqv?`: the same value, for simple values
 
@@ -157,7 +158,8 @@ Here Guile and Chez Scheme disagree: `(string-ci=? "Straße" "STRASSE")` is `#t`
 ### Others
 
 `symbol=?` compares symbols, and `boolean=?` compares booleans.
-Like `=`, all of these type-specific predicates take two or more arguments, and report an error if given a value of the wrong type.
+Like `=`, all of these take two or more arguments.
+`=`, `char=?` and `string=?` report an error if given a value of the wrong type; `symbol=?` and `boolean=?` do so in Chez Scheme, but return `#f` in Guile.
 That error can be useful: `(string=? 'apple "apple")` fails loudly, where `(equal? 'apple "apple")` would quietly return `#f`.
 
 ## Comparing in your own way
@@ -174,7 +176,7 @@ Write one from the type-specific predicates:
 ```
 
 `for-all` from the [Higher-Order Functions concept][concept-higher-order-functions] takes several lists, so it can compare them element by element.
-Check the lengths first, since `for-all` requires lists of the same length.
+Check the lengths first: R6RS requires lists of the same length, and Chez Scheme reports an error for different lengths, while Guile returns `#f`.
 
 ## Further reading
 
