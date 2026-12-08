@@ -62,6 +62,7 @@ The value always goes in as the *first* argument, before any arguments the step 
 Define the `signal-case` macro, which takes an expression for a signal code, then one or more clauses.
 Each clause but the last is a number and a result, in parentheses.
 The last clause is the word `otherwise` and a default result, in parentheses.
+If the last clause isn't an `otherwise` clause, the use is a syntax error.
 
 `signal-case` returns the result of the first clause whose number equals the code, or the default if none does.
 

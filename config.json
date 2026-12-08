@@ -334,7 +334,8 @@
           "macros"
         ],
         "prerequisites": [
-          "lambda"
+          "lambda",
+          "symbols"
         ],
         "status": "wip"
       }

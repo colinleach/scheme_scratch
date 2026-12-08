@@ -52,7 +52,7 @@ The columns:
 | 23 | `multiple-values`        | none                         | ⬜   | n/a      | n/a    | n/a  |           | Docs only |
 | 24 | `string-ports`           | `reporting-for-duty`         | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Finding 64 fixed |
 | 25 | `quasiquote`             | none                         | ⬜   | n/a      | n/a    | n/a  |           | Docs only |
-| 26 | `macros`                 | `signal-stencils`            | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
+| 26 | `macros`                 | `signal-stencils`            | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 65–66 fixed |
 
 ## Track-wide items
 
@@ -188,6 +188,8 @@ Record one finding per row, numbered in order.
 | 62 | `exercises/concept/ordering-ordeal/.meta/design.md:36` | gap | Said one task 2 test passes against the stub; `--docker` shows two, "already sorted" and "no quantities". | AI review | fixed | Both named in `design.md`, and the count corrected in `REVIEW_GUIDE.md` |
 | 63 | `concepts/bitwise-operations/about.md:147` | taste | The comment "3, the lowest 1 bit" could be read as the bit's value; `bitwise-first-bit-set` returns its position. | AI review | fixed | Now "the position of the lowest 1 bit" |
 | 64 | `concepts/string-ports/about.md:215` | correction | Called `open-output-string` and `get-output-string` Guile's; Chez has them too, and its `get-output-string` empties the port while Guile's doesn't. | AI review | fixed | Now names both, and the difference |
+| 65 | `exercises/concept/signal-stencils/test.scm` | gap | A `signal-case` without `otherwise` as a literal passed every test, so the learning objective on literals went unpractised. | AI review | fixed | New test-error "the last clause must be otherwise", and a sentence in task 4 of the instructions |
+| 66 | `concepts/macros/introduction.md:18` | gap | The introduction and task 4 use symbols, but `symbols` was up the chain only through docs-only `quasiquote`. | AI review | fixed | `symbols` added to the prerequisites in `config.json`, the roadmap and `design.md` |
 
 ### Known before review
 

@@ -206,10 +206,10 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 
 ### `macros` ✅
 
-- **Prerequisites**: `lambda`, `quasiquote`
+- **Prerequisites**: `lambda`, `quasiquote`, `symbols`
 - **Teaches**: `define-syntax` with `syntax-rules`: patterns, templates, ellipses (`...`), literals, recursive macros, and hygiene; when to write a macro rather than a procedure.
 - **Concept Exercise**: *Signal Stencils* (`signal-stencils`, existing story, from `factor/signal-stencils`): `twice` evaluates an expression twice, `collect` evaluates a body for each of several values, `chain` threads a value through steps (recursive), and `signal-case` chooses a result by a numeric code (literals and hygiene).
-- **Note**: `quasiquote` is docs only, so the exercise lists only `lambda` as a prerequisite, and doesn't need quasiquote. Factor's `repeat-quot` needs a literal count, which `syntax-rules` can't count with, so it is dropped; `signal-case` is new. `syntax-case` (hygienic, but able to break hygiene on purpose) and Guile's non-hygienic `define-macro` belong in `about.md` only.
+- **Note**: `quasiquote` is docs only, so the exercise lists only `lambda` and `symbols` as prerequisites, and doesn't need quasiquote; `symbols`, which `quasiquote` itself needs, is listed directly, since the introduction and task 4 use symbols. Factor's `repeat-quot` needs a literal count, which `syntax-rules` can't count with, so it is dropped; `signal-case` is new. `syntax-case` (hygienic, but able to break hygiene on purpose) and Guile's non-hygienic `define-macro` belong in `about.md` only.
 
 ## Later ideas
 

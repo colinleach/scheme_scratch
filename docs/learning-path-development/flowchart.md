@@ -96,5 +96,6 @@ higher-order-functions --string-ports--> string-ports["reporting-for-duty"]
 style string-ports fill:#0f0
 
 lambda --macros--> macros["signal-stencils"]
+symbols --macros--> macros["signal-stencils"]
 style macros fill:#0f0
 ```

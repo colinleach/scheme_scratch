@@ -83,6 +83,9 @@
                                (lambda (port)
                                  (signal-case (begin (display "read " port) 3)
                                    (1 'red) (2 'amber) (3 'green) (otherwise 'off)))))
-                  '() "read ")))
+                  '() "read ")
+    (test-error "4. the last clause must be otherwise"
+                (run-macro '(signal-case 2 (1 'red) (2 'amber)))
+                '())))
 
 (run-with-cli "signal-stencils.scm" (list task-1 task-2 task-3 task-4))
