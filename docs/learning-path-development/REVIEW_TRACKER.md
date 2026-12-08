@@ -46,7 +46,7 @@ The columns:
 | 17 | `equality`               | `key-comparison`             | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 56–58 fixed |
 | 18 | `records`                | `bandwagoner`                | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | No findings |
 | 19 | `errors`                 | `factory-sensors`            | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Finding 59 fixed |
-| 20 | `rational-numbers`       | `problematic-probabilities`  | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
+| 20 | `rational-numbers`       | `problematic-probabilities`  | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Finding 60 fixed |
 | 21 | `sorting`                | `ordering-ordeal`            | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
 | 22 | `bitwise-operations`     | `secrets`                    | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
 | 23 | `multiple-values`        | none                         | ⬜   | n/a      | n/a    | n/a  |           | Docs only |
@@ -183,6 +183,7 @@ Record one finding per row, numbered in order.
 | 57 | `concepts/equality/about.md:162` | correction | Said every type-specific predicate reports an error for the wrong type; in Guile, `symbol=?` and `boolean=?` return `#f`. | AI review | fixed | Now distinguishes `=`, `char=?` and `string=?` from `symbol=?` and `boolean=?` |
 | 58 | `concepts/equality/about.md:179` | taste | Said `for-all` requires lists of the same length, without saying that Guile returns `#f` where Chez Scheme reports an error. | AI review | fixed | Now says both |
 | 59 | `exercises/concept/factory-sensors/.docs/hints.md:20` | taste | Mentioned the Records concept without a link. | AI review | fixed | Linked |
+| 60 | `concepts/rational-numbers/about.md:5` | correction | Said integer division "rounds down" in C and Java; they truncate toward zero, so `-7 / 2` is `-3`. | AI review | fixed | Now "drops the fractional part", as in finding 7 |
 
 ### Known before review
 

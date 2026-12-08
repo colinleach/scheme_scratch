@@ -2,7 +2,7 @@
 
 A [*rational number*][wiki-rational] is one that can be written as a fraction, a whole number divided by another, such as `3/4` or `-7/2`.
 
-Most languages have no fractions built in: dividing two integers either rounds down, as in C and Java, or gives a floating-point number, as in Python and JavaScript.
+Most languages have no fractions built in: dividing two integers either drops the fractional part, as in C and Java, or gives a floating-point number, as in Python and JavaScript.
 Python offers fractions in a library, as `fractions.Fraction`.
 Scheme has them built in, and they are what you get by default when you divide integers.
 
