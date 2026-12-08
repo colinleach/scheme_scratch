@@ -4,7 +4,7 @@ A [*higher-order*][wiki-higher-order] procedure takes a procedure as an argument
 The [Lambda concept][concept-lambda] showed how to write your own.
 Scheme also has many built in, which handle the common ways of working through a list.
 
-With these, most of the recursion you wrote for lists in earlier concepts becomes a single call.
+With these, most recursion over lists, from the [Recursion concept][concept-recursion], becomes a single call.
 For example, this recursive procedure squares every number in a list:
 
 ```scheme
@@ -34,7 +34,7 @@ So `(import (rnrs))` makes them available in both Guile and Chez Scheme.
 ```scheme
 (map (lambda (x) (* x 2)) '(1 2 3))  ; => (2 4 6)
 (map string-length '("a" "bb" "ccc"))  ; => (1 2 3)
-(map car '((a 1) (b 2) (c 3)))  ; => (a b c)
+(map car '((1 2) (3 4) (5 6)))  ; => (1 3 5)
 (map (lambda (x) (* x 2)) '())  ; => ()
 ```
 
@@ -111,6 +111,7 @@ It returns two lists, the elements that pass and the elements that don't:
 
 A procedure that returns two values can't be used like one that returns a single value.
 `let-values` is like `let`, but each binding takes a list of names, one for each value.
+It is described fully in the [Multiple Values concept][concept-multiple-values].
 
 ## Searching and testing
 
@@ -197,7 +198,7 @@ The direction matters when the procedure isn't symmetrical:
 `fold-right` with `cons` rebuilds the list, so it is the natural fold for building a list in order.
 `fold-left` is the natural fold for totals and counts.
 
-Many other tracks call these `reduce`, `foldl` and `foldr`.
+Other languages call them `reduce` (Python's `functools.reduce`, and JavaScript's `reduce` and `reduceRight`) or `foldl` and `foldr` (Haskell and Elm).
 Guile also has `fold` and `reduce` from [SRFI-1][ref-guile-srfi-1-fold], after `(use-modules (srfi srfi-1))`.
 They take their arguments in a different order, and they are not part of R6RS, so Chez Scheme doesn't have them.
 
@@ -245,7 +246,7 @@ This adds up the columns of a list of rows:
 - To combine all the elements into one value: `fold-left` or `fold-right`, or `apply` when the procedure takes any number of arguments, as `+` and `max` do.
 
 These combine well, so a calculation often reads as a pipeline: filter the list, map over the result, then fold or apply.
-Explicit recursion is still the right tool when none of these fit, for example when you need to stop early with a result built so far.
+Explicit recursion, from the [Recursion concept][concept-recursion], is still the right tool when none of these fit, for example when you need to stop early with a result built so far.
 
 ## Further reading
 
@@ -266,3 +267,5 @@ Explicit recursion is still the right tool when none of these fit, for example w
 [wiki-filter]: https://en.wikipedia.org/wiki/Filter_(higher-order_function)
 [wiki-fold]: https://en.wikipedia.org/wiki/Fold_(higher-order_function)
 [concept-lambda]: https://exercism.org/tracks/scheme/concepts/lambda
+[concept-multiple-values]: https://exercism.org/tracks/scheme/concepts/multiple-values
+[concept-recursion]: https://exercism.org/tracks/scheme/concepts/recursion

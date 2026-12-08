@@ -24,7 +24,7 @@ Teach the `higher-order-functions` concept: the built-in procedures that take a 
 
 ## Prerequisites
 
-- `lambda`: `lambda`, and passing procedures as arguments, and through it `lists` (`car`, `cadr`) and `conditionals` (`if`).
+- `lambda`: `lambda`, and passing procedures as arguments, and through it `lists` (`car` and `cdr`, or `cadr` from its `about.md`) and `conditionals` (`if`).
 
 ## Notes for maintainers
 

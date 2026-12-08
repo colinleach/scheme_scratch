@@ -38,7 +38,7 @@ The columns:
 | 9  | `chars`                  | `squeaky-clean`              | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Finding 26 fixed; exercise had no findings |
 | 10 | `let`                    | `marios-marvellous-lasagna`  | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 27–29 fixed; tests can't check which form is used |
 | 11 | `lambda`                 | `coordinate-transformation`  | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 30–33 fixed |
-| 12 | `higher-order-functions` | `cheese-club`                | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
+| 12 | `higher-order-functions` | `cheese-club`                | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 34–39 fixed |
 | 13 | `tail-recursion`         | `pipers-pie`                 | ⬜   | ⬜       | ⬜     | ⬜   |           | Tests can't check tail recursion |
 | 14 | `association-lists`      | `inventory-management`       | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
 | 15 | `hash-tables`            | `high-scores`                | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
@@ -157,6 +157,12 @@ Record one finding per row, numbered in order.
 | 31 | `exercises/concept/coordinate-transformation/.docs/hints.md:7` | gap | Suggested `cadr`, which the Lists concept's `introduction.md` doesn't teach (only its `about.md`). | AI review | fixed | Now `car` of the `cdr`, with `cadr` as a shortcut from the linked Lists concept; `design.md:27` adjusted |
 | 32 | `exercises/concept/coordinate-transformation/test.scm:56` | gap | No test of the lower edge, 0, so `(< 0 new-x)` passed. | AI review | fixed | Added a move to the left edge |
 | 33 | `exercises/concept/coordinate-transformation/test.scm:62` | taste | Called y below 0 "the bottom" and y past the height "the top", the wrong way round for a web page. | AI review | fixed | Now "below 0 along y" and "past the height along y" |
+| 34 | `concepts/higher-order-functions/introduction.md:5` | gap | Referred to "the recursion you have written for lists", but `recursion` isn't up this concept's prerequisite chain. | AI review | fixed | Now "many jobs on a list become a single call" |
+| 35 | `concepts/higher-order-functions/introduction.md:13` | gap | Used symbols, `(a b c)`, which aren't up the prerequisite chain. | AI review | fixed | Now numbers, `(map car '((1 2) (3 4) (5 6)))`; same in `about.md:37` |
+| 36 | `concepts/higher-order-functions/about.md:7` | gap | Assumed recursion was learned in "earlier concepts", and didn't link the Recursion concept (also at `:249`). | AI review | fixed | Both now link the Recursion concept |
+| 37 | `concepts/higher-order-functions/about.md:114` | taste | Explained `let-values` without linking the Multiple Values concept. | AI review | fixed | Linked |
+| 38 | `concepts/higher-order-functions/about.md:201` | taste | "Many other tracks call these `reduce`, `foldl` and `foldr`" didn't name the languages. | AI review | fixed | Now names Python, JavaScript, Haskell and Elm |
+| 39 | `exercises/concept/cheese-club/.meta/design.md:27` | taste | Said the Lists concept teaches `cadr`, which only its `about.md` does (as in finding 31). | AI review | fixed | Now "`car` and `cdr`, or `cadr` from its `about.md`" |
 
 ### Known before review
 

@@ -4,7 +4,7 @@
 
 A *higher-order* procedure takes a procedure as an argument, or returns one.
 Scheme has several built in, which do the common jobs of working through a list.
-With them, much of the recursion you have written for lists becomes a single call.
+With them, many jobs on a list become a single call.
 
 ### `map`
 
@@ -12,7 +12,7 @@ With them, much of the recursion you have written for lists becomes a single cal
 
 ```scheme
 (map (lambda (x) (* x 2)) '(1 2 3))  ; => (2 4 6)
-(map car '((a 1) (b 2) (c 3)))       ; => (a b c)
+(map car '((1 2) (3 4) (5 6)))       ; => (1 3 5)
 ```
 
 `map` can take several lists of the same length.
