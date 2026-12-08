@@ -51,7 +51,7 @@ The columns:
 | 22 | `bitwise-operations`     | `secrets`                    | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Finding 63 fixed |
 | 23 | `multiple-values`        | none                         | ✅   | n/a      | n/a    | n/a  | AI review, 2026-12-08 | Findings 67–68 fixed; docs only |
 | 24 | `string-ports`           | `reporting-for-duty`         | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Finding 64 fixed |
-| 25 | `quasiquote`             | none                         | ⬜   | n/a      | n/a    | n/a  |           | Docs only |
+| 25 | `quasiquote`             | none                         | ✅   | n/a      | n/a    | n/a  | AI review, 2026-12-08 | No findings; docs only |
 | 26 | `macros`                 | `signal-stencils`            | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 65–66 fixed |
 
 ## Track-wide items
