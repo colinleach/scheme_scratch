@@ -4,7 +4,8 @@
 
 - Each procedure returns a procedure, so its body is a `lambda`.
 - The `lambda` can use the parameters of the procedure around it: that is what makes it a closure.
-- A transformation returns its new coordinates as a list, so use `car` and `cadr` to take them out again.
+- A transformation returns its new coordinates as a list, so take them out again with `car` for the first, and the `car` of the `cdr` for the second.
+  The [Lists concept][concept-lists]'s `about.md` shows `cadr`, a shortcut for this.
 - The [R6RS section on procedures][ref-r6rs-lambda] describes `lambda`.
 
 ## 1. Translate the coordinates
@@ -28,3 +29,4 @@
 - Both coordinates must be on the canvas, so combine the two checks with `and`.
 
 [ref-r6rs-lambda]: https://www.r6rs.org/final/html/r6rs/r6rs-Z-H-14.html#node_sec_11.4.2
+[concept-lists]: https://exercism.org/tracks/scheme/concepts/lists

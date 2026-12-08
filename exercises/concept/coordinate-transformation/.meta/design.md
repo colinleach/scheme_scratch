@@ -24,7 +24,7 @@ Teach the `lambda` concept: making procedures with `lambda`, returning them from
 ## Prerequisites
 
 - `let`: `let` and `let*`, to name intermediate results.
-- `lists`: `list`, `car` and `cadr`, for the coordinates, and through it `conditionals` for task 4.
+- `lists`: `list`, `car` and `cdr` (or `cadr`, from its `about.md`), for the coordinates, and through it `conditionals` for task 4.
 
 ## Notes for maintainers
 

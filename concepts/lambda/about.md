@@ -182,7 +182,7 @@ This explains why the bindings of a `let` can't refer to each other: the argumen
 
 ## Calling with the wrong number of arguments
 
-A procedure made by `lambda` must be called with exactly as many arguments as it has parameters, and anything else is an error:
+A procedure with a fixed list of parameters must be called with exactly as many arguments as it has parameters, and anything else is an error:
 
 ```scheme
 (square 1 2)       ; error: wrong number of arguments

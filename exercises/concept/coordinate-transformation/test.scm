@@ -53,13 +53,15 @@
                   (lambda (x y) (call-if-procedure (bounded-transform move-right-2 10 10) x y)) '(3 4) '(5 4))
     (test-success "4. a move to the edge of the canvas" equal?
                   (lambda (x y) (call-if-procedure (bounded-transform move-right-2 10 10) x y)) '(8 4) '(10 4))
+    (test-success "4. a move to the left edge of the canvas" equal?
+                  (lambda (x y) (call-if-procedure (bounded-transform move-left-5 10 10) x y)) '(5 2) '(0 2))
     (test-success "4. a move off the right of the canvas" equal?
                   (lambda (x y) (call-if-procedure (bounded-transform move-right-2 10 10) x y)) '(9 4) '(9 4))
     (test-success "4. a move off the left of the canvas" equal?
                   (lambda (x y) (call-if-procedure (bounded-transform move-left-5 10 10) x y)) '(2 2) '(2 2))
-    (test-success "4. a move off the bottom of the canvas" equal?
+    (test-success "4. a move below 0 along y" equal?
                   (lambda (x y) (call-if-procedure (bounded-transform move-down-5 10 10) x y)) '(2 2) '(2 2))
-    (test-success "4. a scale off the top of the canvas" equal?
+    (test-success "4. a scale past the height along y" equal?
                   (lambda (x y) (call-if-procedure (bounded-transform double 20 10) x y)) '(3 6) '(3 6))))
 
 (run-with-cli "coordinate-transformation.scm" (list task-1 task-2 task-3 task-4))

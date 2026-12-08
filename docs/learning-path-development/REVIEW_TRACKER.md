@@ -37,7 +37,7 @@ The columns:
 | 8  | `symbols`                | `port-palermo`               | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 23–25 fixed; tests can't check that task 4 compares symbols |
 | 9  | `chars`                  | `squeaky-clean`              | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Finding 26 fixed; exercise had no findings |
 | 10 | `let`                    | `marios-marvellous-lasagna`  | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 27–29 fixed; tests can't check which form is used |
-| 11 | `lambda`                 | `coordinate-transformation`  | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
+| 11 | `lambda`                 | `coordinate-transformation`  | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 30–33 fixed |
 | 12 | `higher-order-functions` | `cheese-club`                | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
 | 13 | `tail-recursion`         | `pipers-pie`                 | ⬜   | ⬜       | ⬜     | ⬜   |           | Tests can't check tail recursion |
 | 14 | `association-lists`      | `inventory-management`       | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
@@ -153,6 +153,10 @@ Record one finding per row, numbered in order.
 | 27 | `concepts/let/about.md:48` | gap | Mentioned printing, which no concept up the chain teaches, without saying where it is taught. | AI review | fixed | Now names `display` and links the String Ports concept |
 | 28 | `concepts/let/about.md:185` | taste | Referred to the R6RS section on binding constructs without a link. | AI review | fixed | Linked |
 | 29 | `exercises/concept/marios-marvellous-lasagna/.docs/hints.md:18` | taste | Mentioned the Numbers concept without a link. | AI review | fixed | Linked |
+| 30 | `concepts/lambda/about.md:185` | correction | Said a procedure made by `lambda` must get exactly as many arguments as it has parameters, which the section on any number of arguments contradicts. | AI review | fixed | Now "a procedure with a fixed list of parameters" |
+| 31 | `exercises/concept/coordinate-transformation/.docs/hints.md:7` | gap | Suggested `cadr`, which the Lists concept's `introduction.md` doesn't teach (only its `about.md`). | AI review | fixed | Now `car` of the `cdr`, with `cadr` as a shortcut from the linked Lists concept; `design.md:27` adjusted |
+| 32 | `exercises/concept/coordinate-transformation/test.scm:56` | gap | No test of the lower edge, 0, so `(< 0 new-x)` passed. | AI review | fixed | Added a move to the left edge |
+| 33 | `exercises/concept/coordinate-transformation/test.scm:62` | taste | Called y below 0 "the bottom" and y past the height "the top", the wrong way round for a web page. | AI review | fixed | Now "below 0 along y" and "past the height along y" |
 
 ### Known before review
 
