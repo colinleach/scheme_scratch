@@ -2,8 +2,16 @@
 
 ## Basics
 
-Scheme is a small dialect of Lisp.
+Scheme is part of the family of Lisp-derived languages.
+
+Lisp was designed in 1958, which makes it the second-oldest high-level language still in common use, after Fortran.
+
+Many variants of the original Lisp have been introduced over the decades, and Exercism has tracks for several of these besides Scheme, including Racket, Common Lisp, Emacs Lisp, Clojure and LFE.
+
+Scheme is a small dialect of Lisp, designed in the 1970s and still widely used for teaching and research.
+
 This track uses the R6RS standard, and your code is tested with GNU Guile.
+
 Exercises are written to work with Chez Scheme too where possible, but this is not guaranteed.
 
 ### Expressions

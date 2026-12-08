@@ -1,7 +1,15 @@
 # About
 
+Scheme is part of the family of Lisp-derived languages.
+
+Lisp was designed in 1958, which makes it the second-oldest high-level language still in common use, after Fortran.
+
+Many variants of the original Lisp have been introduced over the decades, and Exercism has tracks for several of these besides Scheme, including Racket, Common Lisp, Emacs Lisp, Clojure and LFE.
+
 [Scheme][wiki-scheme] is a small dialect of Lisp, designed in the 1970s and still widely used for teaching and research.
+
 This track uses the [R6RS][ref-r6rs-report] standard, and your code is tested with [GNU Guile][ref-guile-manual].
+
 Exercises are written to work with [Chez Scheme][ref-chez-guide] too where possible, but this is not guaranteed.
 
 ## Expressions
@@ -18,7 +26,8 @@ This is called [prefix notation][wiki-prefix].
 ```
 
 Parentheses are not just for grouping: each pair either calls a procedure or forms part of a *special form*, such as `define`, which looks like a procedure call but has its own rules.
-So you cannot add extra ones as you might in other languages.
+
+Parentheses are never optional in Scheme: you cannot add extra ones as you might in other languages.
 `((+ 2 3))` is an error, because it tries to call the number `5` as a procedure.
 
 In this syllabus, `; =>` in a code example shows the value that the expression returns.
@@ -38,6 +47,7 @@ The [arithmetic procedures][ref-r6rs-arithmetic] are ordinary procedures, so the
 
 Division of two integers gives an exact result, which may be a fraction.
 If either number is a decimal, the result is a decimal.
+This will be discussed more fully in the [Numbers concept][concept-numbers].
 
 ```scheme
 (/ 8 2)    ; => 4
@@ -133,7 +143,7 @@ This loads the R6RS standard library, which provides `define`, the arithmetic pr
 (+ 1 #;(this expression is ignored) 2)  ; => 3
 ```
 
-`#;` comments out the single expression that follows it, which is handy for temporarily disabling code.
+`#;` comments out the single expression that follows it, which is useful for temporarily disabling code.
 
 ## Further reading
 
@@ -149,4 +159,5 @@ The "Getting Started" chapter of [The Scheme Programming Language][web-tspl] is 
 [ref-r6rs-define]: https://www.r6rs.org/final/html/r6rs/r6rs-Z-H-14.html#node_sec_11.2
 [ref-r6rs-lambda]: https://www.r6rs.org/final/html/r6rs/r6rs-Z-H-14.html#node_sec_11.4.2
 [web-tspl]: https://www.scheme.com/tspl4/start.html
+[concept-numbers]: https://exercism.org/tracks/scheme/concepts/numbers
 [concept-lambda]: https://exercism.org/tracks/scheme/concepts/lambda
