@@ -19,7 +19,7 @@ A hash table needs to know how to compare its keys:
 
 ```scheme
 (make-eq-hashtable)                 ; keys compared with eq?, for symbols
-(make-eqv-hashtable)                ; keys compared with eqv?, for numbers and characters
+(make-eqv-hashtable)                ; keys compared with eqv?, for numbers
 (make-hashtable equal-hash equal?)  ; keys compared with equal?, for strings and lists
 ```
 

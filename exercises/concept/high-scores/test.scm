@@ -13,6 +13,13 @@
               entries)
     table))
 
+;; Passes 'implement-me! through unchanged, so an unfinished task 1 reports
+;; "actual: implement-me!" rather than crashing on a hashtable procedure:
+;; Guile's hashtable procedures raise conditions without a message, which
+;; test-util.ss can't report.
+(define (if-table table proc)
+  (if (hashtable? table) (proc table) table))
+
 ;; players returns the names in any order.
 (define (same-names? actual expected)
   (and (list? actual)
@@ -24,19 +31,22 @@
   `((test-success "1. makes a hash table" eq?
                   (lambda () (hashtable? (make-high-score-table))) '() #t)
     (test-success "1. the table starts empty" equal?
-                  (lambda () (hashtable-size (make-high-score-table))) '() 0)
+                  (lambda () (if-table (make-high-score-table) hashtable-size)) '() 0)
     (test-success "1. the table finds a name built from other strings" equal?
                   (lambda ()
-                    (let ((table (make-high-score-table)))
-                      (hashtable-set! table "louis" 1234)
-                      (hashtable-ref table (string-append "lou" "is") 0)))
+                    (if-table (make-high-score-table)
+                              (lambda (table)
+                                (hashtable-set! table "louis" 1234)
+                                (hashtable-ref table (string-append "lou" "is") 0))))
                   '() 1234)
     (test-success "1. each call makes a new table" equal?
                   (lambda ()
                     (let ((first-table (make-high-score-table))
                           (second-table (make-high-score-table)))
-                      (hashtable-set! first-table "louis" 1)
-                      (hashtable-size second-table)))
+                      (if-table first-table
+                                (lambda (table)
+                                  (hashtable-set! table "louis" 1)
+                                  (hashtable-size second-table)))))
                   '() 0)))
 
 (define task-2

@@ -36,7 +36,7 @@ Keys that are equal must have the same hash, so the two procedures go together:
 | `symbol-hash` | `eq?`       | symbols only                          |
 
 Choose the comparison to suit the keys.
-Two strings with the same characters may be different objects, so an `eq?` table can't find a string key:
+Two strings with the same characters may be different objects, so an `eq?` table may not find a string key, and doesn't here, where the key is built with `string-append`:
 
 ```scheme
 (define names (make-eq-hashtable))
@@ -139,7 +139,7 @@ Both return *vectors*, which come in the [Vectors concept][concept-vectors].
 
 A hash table keeps its entries in no particular order, and the order differs between Guile and Chez Scheme, and can change as the table grows.
 If the order matters, sort the keys.
-`list-sort` takes a comparison and a list:
+`list-sort`, from the [Sorting concept][concept-sorting], takes a comparison and a list:
 
 ```scheme
 (list-sort string<? '("bo" "ann" "cy"))  ; => ("ann" "bo" "cy")
@@ -218,3 +218,4 @@ This track uses the R6RS procedures, which work in both.
 [concept-higher-order-functions]: https://exercism.org/tracks/scheme/concepts/higher-order-functions
 [concept-vectors]: https://exercism.org/tracks/scheme/concepts/vectors
 [concept-multiple-values]: https://exercism.org/tracks/scheme/concepts/multiple-values
+[concept-sorting]: https://exercism.org/tracks/scheme/concepts/sorting

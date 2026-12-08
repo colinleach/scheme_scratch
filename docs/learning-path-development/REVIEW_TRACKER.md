@@ -41,7 +41,7 @@ The columns:
 | 12 | `higher-order-functions` | `cheese-club`                | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 34–39 fixed |
 | 13 | `tail-recursion`         | `pipers-pie`                 | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 40–42 fixed; tests can't check tail recursion |
 | 14 | `association-lists`      | `inventory-management`       | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 43–46 fixed |
-| 15 | `hash-tables`            | `high-scores`                | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
+| 15 | `hash-tables`            | `high-scores`                | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 47–50 fixed |
 | 16 | `vectors`                | `elyses-enchantments`        | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
 | 17 | `equality`               | `key-comparison`             | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
 | 18 | `records`                | `bandwagoner`                | ⬜   | ⬜       | ⬜     | ⬜   |           |       |
@@ -60,7 +60,7 @@ The columns:
 | ------------------------------------------------------------------ | ------ | --------- | ----- |
 | Syllabus order and prerequisites (`LEARNING_PATH_ROADMAP.md`, `flowchart.md`) | ⬜ | |       |
 | Links between concepts (`concept-` labels, `DECISIONS.md` C3)      | ⬜     |           | Unchecked until the track is published |
-| `test-util.ss`, identical in every exercise                        | ⬜     |           | Reports no per-task `task_id` |
+| `test-util.ss`, identical in every exercise                        | ⬜     |           | Reports no per-task `task_id`; `process-condition` calls `condition-message` without checking `message-condition?`, so a Guile condition with no message (such as from the R6RS hashtable procedures) crashes the harness, and `--docker` writes nothing (finding 47) |
 | `REVIEW_GUIDE.md` and `DECISIONS.md`                               | ⬜     |           |       |
 | Skills in `.claude/skills/`                                        | ⬜     |           |       |
 
@@ -170,6 +170,10 @@ Record one finding per row, numbered in order.
 | 44 | `concepts/association-lists/about.md:180` | correction | Said Chez Scheme provides `set-car!` after `(import (rnrs))`; in an R6RS program it is unbound without `(rnrs mutable-pairs)`. | AI review | fixed | Now distinguishes the REPL and scripts from R6RS programs |
 | 45 | `exercises/concept/inventory-management/.meta/exemplar.scm:27` | taste | `remove-item` used `remp`, which only the Higher-Order Functions concept's `about.md` teaches, while the introduction and hints point to `filter`. | AI review | fixed | Now `filter` with `not` |
 | 46 | `concepts/association-lists/introduction.md:38` | gap | Mentioned characters, which aren't up the prerequisite chain. | AI review | fixed | Now "compares numbers by value" |
+| 47 | `exercises/concept/high-scores/test.scm:26` | correction | Task 1's tests called `hashtable-size` and `hashtable-set!` on the stub's `'implement-me!`; Guile's message-less condition crashed `test-util.ss`, and `--docker` wrote no results. | AI review | fixed | New `if-table` helper passes a non-table through, so the stub fails cleanly; the harness issue is noted under Track-wide items |
+| 48 | `concepts/hash-tables/introduction.md:22` | gap | Mentioned characters, which aren't up the prerequisite chain. | AI review | fixed | Now "for numbers" |
+| 49 | `concepts/hash-tables/about.md:39` | correction | Said an `eq?` table can't find a string key; it may, for literals in a file Guile has compiled. | AI review | fixed | Now "may not find … and doesn't here" |
+| 50 | `concepts/hash-tables/about.md:142` | taste | Used `list-sort` without linking the Sorting concept. | AI review | fixed | Linked |
 
 ### Known before review
 
