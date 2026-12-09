@@ -58,4 +58,5 @@ The base case returns `'()`, which ends the new list.
 ### When recursion goes wrong
 
 A recursive procedure must always move towards a base case.
+
 If the base case is missing, a procedure over a list usually ends with an error when it applies `car` or `cdr` to the empty list.

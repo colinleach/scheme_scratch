@@ -3,7 +3,7 @@
 A [recursive][wiki-recursion] procedure is one that calls itself.
 
 Scheme has no `for` or `while` loop.
-It does have a `do` loop, which comes in the [Tail Recursion concept][concept-tail-recursion].
+It does have a `do` loop, which will be discussed in the [Tail Recursion concept][concept-tail-recursion].
 But repetition is usually done with recursion, and a list is the natural thing to recurse over.
 
 ## Base cases and recursive cases
@@ -150,6 +150,7 @@ Common mistakes are:
 - recursing on something that isn't smaller, such as `lst` instead of `(cdr lst)`.
 
 On a list, a missing base case usually ends in an error, when `car` or `cdr` is applied to the empty list.
+
 On numbers, the procedure may never reach its base case.
 For example, `(factorial -1)` counts down past 0, and keeps going until the program runs out of memory and crashes.
 
