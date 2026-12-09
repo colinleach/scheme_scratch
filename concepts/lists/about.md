@@ -54,10 +54,12 @@ Nothing inside it is evaluated:
 ```
 
 Without the quote, `(1 2 3)` would try to call the number `1` as a procedure, which is an error.
-The quote mark is short for the special form [`quote`][ref-r6rs-quote], which comes back in the [Symbols concept][concept-symbols].
+
+The quote mark is short for the special form [`quote`][ref-r6rs-quote], which will be discussed in the [Symbols concept][concept-symbols].
 
 None of the procedures in this concept change a list: they all return a new one, or part of an existing one.
-(A quoted list is a constant, and must never be changed in place, by procedures such as `set-car!` from the [Association Lists concept][concept-association-lists].)
+
+A quoted list is a constant, and must never be changed in place by procedures such as `set-car!` (from the [Association Lists concept][concept-association-lists]).
 
 A list can hold any mixture of values, including other lists:
 
