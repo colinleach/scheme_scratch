@@ -131,7 +131,8 @@ Every argument must be a string: `(string-append "x" 7)` is an error.
 To include a number, convert it first (see below).
 
 None of these procedures changes a string: each returns a new one.
-A string literal is a constant, and must never be changed in place, by R6RS procedures such as `string-set!`, which this syllabus doesn't cover.
+
+A string literal is a constant, and must never be changed in place (for example, by R6RS procedures such as `string-set!`, which this syllabus doesn't cover).
 
 ## Comparing strings
 
