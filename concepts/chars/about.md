@@ -36,7 +36,7 @@ A character is not a string, even a string of length 1:
 (string? #\a)  ; => #f
 ```
 
-So string procedures don't accept characters: `(string-append "a" #\b)` is an error.
+So string procedures do not accept characters: `(string-append "a" #\b)` is an error.
 
 ## Comparing characters
 

@@ -5,7 +5,7 @@
 
 ;; Tests that check what was raised wrap the call in a guard, which returns
 ;; 'no-exception if nothing was raised, so that a solution that returns
-;; normally can't pass by accident.
+;; normally cannot pass by accident.
 
 ;; The machine-error record type of task 3 is not defined in the stub, since
 ;; defining it is the task.  So every test calls the solution inside a lambda:

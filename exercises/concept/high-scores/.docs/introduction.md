@@ -13,7 +13,7 @@ The lists you have used so far are never changed: procedures such as `cons` and 
 A hash table is different: its procedures change the table itself.
 
 By convention, the names of procedures that change their arguments end in `!`, as in `hashtable-set!`.
-They are called for this effect, and return an unspecified value, so don't use their result.
+They are called for this effect, and return an unspecified value, so do not use their result.
 
 ### Making a hash table
 
@@ -37,7 +37,7 @@ Two strings with the same characters may be different objects, so string keys ne
 (hashtable-set! ages 'ann 32)   ; replaces ann's value
 
 (hashtable-ref ages 'ann 0)     ; => 32
-(hashtable-ref ages 'zed 0)     ; => 0, the default, since zed isn't there
+(hashtable-ref ages 'zed 0)     ; => 0, the default, since zed is not there
 
 (hashtable-contains? ages 'ann) ; => #t
 (hashtable-size ages)           ; => 1, the number of entries
@@ -50,7 +50,7 @@ Two strings with the same characters may be different objects, so string keys ne
 ### Updating
 
 `hashtable-update!` changes the value for a key with a procedure.
-If the key isn't there yet, the procedure is called with the default:
+If the key is not there yet, the procedure is called with the default:
 
 ```scheme
 (hashtable-update! ages 'bo (lambda (age) (+ age 1)) 0)

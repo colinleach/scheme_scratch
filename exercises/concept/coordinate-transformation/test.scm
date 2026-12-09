@@ -10,7 +10,7 @@
 (define (call-if-procedure f x y)
   (if (procedure? f) (f x y) f))
 
-;; Transforms written here, so that tasks 3 and 4 don't depend on tasks 1 and 2.
+;; Transforms written here, so that tasks 3 and 4 do not depend on tasks 1 and 2.
 (define (move-right-2 x y) (list (+ x 2) y))
 (define (double x y) (list (* 2 x) (* 2 y)))
 (define (move-left-5 x y) (list (- x 5) y))

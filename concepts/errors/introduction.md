@@ -13,7 +13,7 @@ It takes a *who*, usually a symbol naming the procedure that found the problem; 
 ```
 
 `assertion-violation` takes the same arguments.
-It signals a *violation*: the procedure was called in a way it doesn't allow, which is a bug in the caller rather than a problem with the data.
+It signals a *violation*: the procedure was called in a way it does not allow, which is a bug in the caller rather than a problem with the data.
 
 `assert` raises an assertion violation if its expression is `#f`:
 

@@ -12,7 +12,7 @@
 (define task-1
   `((test-success "1. ratings of only 1 and 5" eq? emphatic? '((1 5 5 1 5)) #t)
     (test-success "1. ratings with nuance" eq? emphatic? '((2 3 4 4 1)) #f)
-    (test-success "1. only one rating that isn't 1 or 5" eq? emphatic? '((1 5 3 5 1)) #f)
+    (test-success "1. only one rating that is not 1 or 5" eq? emphatic? '((1 5 3 5 1)) #f)
     (test-success "1. all ratings of 1" eq? emphatic? '((1 1 1)) #t)
     (test-success "1. a single rating of 4" eq? emphatic? '((4)) #f)))
 

@@ -34,6 +34,6 @@
     (test-success "5. a number is not an identifier" eq? valid-identifier? '(42) #f)
     (test-success "5. an identifier must be uppercase" eq? valid-identifier? '(Pale) #f)
     (test-success "5. an identifier must have four characters" eq? valid-identifier? '(PALERMO) #f)
-    (test-success "5. an identifier can't be too short" eq? valid-identifier? '(PAL) #f)))
+    (test-success "5. an identifier cannot be too short" eq? valid-identifier? '(PAL) #f)))
 
 (run-with-cli "port-palermo.scm" (list task-1 task-2 task-3 task-4 task-5))

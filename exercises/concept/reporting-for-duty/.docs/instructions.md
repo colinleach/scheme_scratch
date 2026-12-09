@@ -46,7 +46,7 @@ Collected in a string, the same report is:
 ; => "\nThe value last quarter: 3.14\nThe value this quarter: 0\n"
 ```
 
-What `format-two-quarters` returns doesn't matter.
+What `format-two-quarters` returns does not matter.
 
 ## 3. Write the report for Lisp Aliens
 

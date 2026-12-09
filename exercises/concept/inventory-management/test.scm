@@ -3,7 +3,7 @@
 ;; One suite per task, in task order.
 ;; The task number starts each description.
 
-;; The order of the entries in an inventory doesn't matter, so two inventories
+;; The order of the entries in an inventory does not matter, so two inventories
 ;; are the same if they have the same length and every expected entry is in
 ;; the actual one.
 ;; Each item appears once, so equal lengths rule out extra entries.
@@ -20,7 +20,7 @@
     (test-success "1. repeated items" same-inventory? create-inventory
                   '((coal wood wood diamond diamond diamond))
                   '((coal . 1) (wood . 2) (diamond . 3)))
-    (test-success "1. repeats that aren't next to each other" same-inventory? create-inventory
+    (test-success "1. repeats that are not next to each other" same-inventory? create-inventory
                   '((iron gold iron gold iron))
                   '((iron . 3) (gold . 2)))
     (test-success "1. no items" same-inventory? create-inventory
@@ -44,7 +44,7 @@
   `((test-success "3. decrement items" same-inventory? decrement-items
                   '(((coal . 3) (diamond . 1) (iron . 5)) (diamond coal iron iron))
                   '((coal . 2) (diamond . 0) (iron . 3)))
-    (test-success "3. counts don't go below zero" same-inventory? decrement-items
+    (test-success "3. counts do not go below zero" same-inventory? decrement-items
                   '(((coal . 2) (wood . 1) (diamond . 2)) (coal coal wood wood diamond))
                   '((coal . 0) (wood . 0) (diamond . 1)))
     (test-success "3. items not in the inventory are ignored" same-inventory? decrement-items
@@ -61,7 +61,7 @@
     (test-success "4. remove an item with a count of zero" same-inventory? remove-item
                   '(((coal . 2) (wood . 0)) wood)
                   '((coal . 2)))
-    (test-success "4. remove an item that isn't there" same-inventory? remove-item
+    (test-success "4. remove an item that is not there" same-inventory? remove-item
                   '(((coal . 2) (wood . 1) (diamond . 2)) gold)
                   '((coal . 2) (wood . 1) (diamond . 2)))
     (test-success "4. remove the only item" same-inventory? remove-item

@@ -30,7 +30,7 @@ $2 = 4
 
 ## Receiving several values
 
-A procedure call that returns several values can't be used where a single value is expected, as an argument to another procedure, say, or in a `let`.
+A procedure call that returns several values cannot be used where a single value is expected, as an argument to another procedure, say, or in a `let`.
 Instead, R6RS has forms that receive them.
 
 ### `let-values`
@@ -139,7 +139,7 @@ A list says that there may be any number, all of the same kind.
 
 Values also avoid building a list only to take it apart again.
 
-But values can't be stored, put in a list, or passed on as one argument.
+But values cannot be stored, put in a list, or passed on as one argument.
 When the results need to be kept together, as in a table of results, return a list or a record, from the [Records concept][concept-records].
 
 To turn values into a list, use `list` as the consumer of `call-with-values`.
@@ -153,20 +153,20 @@ To turn a list into values, use `apply`, from the [Higher-Order Functions concep
 
 R6RS says it is an error to return several values where one is expected, but leaves implementations free to do what they like.
 
-Chez Scheme reports an error:
-
-```scheme
-(list (values 1 2))  ; Chez Scheme: error, returned two values to single value return context
-```
-
 Guile quietly keeps the first value, and drops the rest:
 
 ```scheme
 (list (values 1 2))  ; Guile: => (1)
 ```
 
+Chez Scheme reports an error:
+
+```scheme
+(list (values 1 2))  ; Chez Scheme: error, returned two values to single value return context
+```
+
 So code that runs in Guile may fail in Chez Scheme.
-Don't rely on Guile's behaviour: receive the values with `let-values` or `call-with-values`.
+Do not rely on Guile's behaviour: receive the values with `let-values` or `call-with-values`.
 
 In the middle of a body, where the result is thrown away, several values are fine in both:
 
@@ -194,7 +194,7 @@ It works in both Guile and Chez Scheme, and is part of R7RS, a later version of 
 ; => 3
 ```
 
-Guile needs `(use-modules (srfi srfi-8))` before it, and Chez Scheme doesn't have it.
+Guile needs `(use-modules (srfi srfi-8))` before it, and Chez Scheme does not have it.
 
 ## Further reading
 

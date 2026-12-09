@@ -59,7 +59,7 @@ Calls to `map` can be nested, to work on a list of lists:
 ; => ((10 20) (30 40))
 ```
 
-R6RS doesn't say in which order `map` calls the procedure on the elements, only that the results come back in order.
+R6RS does not say in which order `map` calls the procedure on the elements, only that the results come back in order.
 This matters only for a procedure with an effect, such as printing.
 
 ## `for-each`
@@ -74,7 +74,7 @@ It calls the procedure on each element, in order from first to last:
 This prints 1, 2 and 3, each on its own line.
 `display` prints a value, and `newline` ends the line.
 
-Don't use the value that `for-each` returns.
+Do not use the value that `for-each` returns.
 Guile returns an unspecified value, and Chez Scheme returns the result of the last call, but R6RS leaves it unspecified.
 
 ## Filtering
@@ -101,7 +101,7 @@ Beware of `remove`: in R6RS it takes a value, not a predicate, and removes every
 `(remove 2 '(1 2 3 2))` is `(1 3)`, and `(remove even? '(1 2 3 4))` removes nothing, since no element is the procedure `even?`.
 
 `partition` does both at once.
-It returns two lists, the elements that pass and the elements that don't:
+It returns two lists, the elements that pass and the elements that do not:
 
 ```scheme
 (let-values (((evens odds) (partition even? '(1 2 3 4 5 6))))
@@ -109,7 +109,7 @@ It returns two lists, the elements that pass and the elements that don't:
 ; => ((2 4 6) (1 3 5))
 ```
 
-A procedure that returns two values can't be used like one that returns a single value.
+A procedure that returns two values cannot be used like one that returns a single value.
 `let-values` is like `let`, but each binding takes a list of names, one for each value.
 It is described fully in the [Multiple Values concept][concept-multiple-values].
 
@@ -122,7 +122,7 @@ It is described fully in the [Multiple Values concept][concept-multiple-values].
 (find even? '(1 3 5))  ; => #f
 ```
 
-So `find` can't tell you whether a list contains `#f` itself.
+So `find` cannot tell you whether a list contains `#f` itself.
 
 `for-all` tests whether the predicate is true for every element, and `exists` tests whether it is true for at least one:
 
@@ -136,7 +136,7 @@ So `find` can't tell you whether a list contains `#f` itself.
 Both stop as soon as they know the answer, like `and` and `or`.
 For an empty list, `for-all` returns `#t`, since no element fails, and `exists` returns `#f`, since no element passes.
 
-Strictly, `exists` returns the first true value the predicate returns, and `for-all` returns the last one, so they don't always return `#t`:
+Strictly, `exists` returns the first true value the predicate returns, and `for-all` returns the last one, so they do not always return `#t`:
 
 ```scheme
 (exists (lambda (x) (and (> x 2) x)) '(1 5 7))  ; => 5
@@ -185,7 +185,7 @@ Its procedure takes the element first, and the accumulator second:
 (fold-right (lambda (x acc) (cons (* x x) acc)) '() '(1 2 3))  ; => (1 4 9)
 ```
 
-The direction matters when the procedure isn't symmetrical:
+The direction matters when the procedure is not symmetrical:
 
 ```scheme
 (fold-left - 0 '(1 2 3))   ; => -6, as (- (- (- 0 1) 2) 3)
@@ -200,7 +200,7 @@ The direction matters when the procedure isn't symmetrical:
 
 Other languages call them `reduce` (Python's `functools.reduce`, and JavaScript's `reduce` and `reduceRight`) or `foldl` and `foldr` (Haskell and Elm).
 Guile also has `fold` and `reduce` from [SRFI-1][ref-guile-srfi-1-fold], after `(use-modules (srfi srfi-1))`.
-They take their arguments in a different order, and they are not part of R6RS, so Chez Scheme doesn't have them.
+They take their arguments in a different order, and they are not part of R6RS, so Chez Scheme does not have them.
 
 ## `apply`
 

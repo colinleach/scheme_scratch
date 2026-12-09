@@ -3,7 +3,7 @@
 ## General
 
 - Positions count from 0, so the top card of a stack of length `n` is at position `n - 1`.
-- A procedure whose name ends in `!` changes the stack it is given, and its return value doesn't matter.
+- A procedure whose name ends in `!` changes the stack it is given, and its return value does not matter.
 - [Vectors][ref-r6rs-vectors] in R6RS describes every vector procedure.
 
 ## 1. Retrieve a card from a stack

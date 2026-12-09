@@ -33,7 +33,7 @@ Two values that are made separately, such as strings, pairs, vectors and procedu
 (eq? (lambda (x) x) (lambda (x) x)) ; => #f
 ```
 
-R6RS leaves `eq?` unspecified for numbers, characters and empty strings, so don't use it for them.
+R6RS leaves `eq?` unspecified for numbers, characters and empty strings, so do not use it for them.
 Guile and Chez Scheme both return `#t` for small integers and characters.
 For large integers, inexact numbers and empty strings, the answer varies even within one implementation.
 Guile merges equal constants in a file it has compiled, so there `(eq? 2.5 2.5)` is `#t`, though it is `#f` at Guile's REPL and in Chez Scheme:
@@ -82,7 +82,7 @@ For anything else, it is the same as `eqv?`:
 (equal? '(1 (2 #(3))) (list 1 (list 2 (vector 3))))   ; => #t
 ```
 
-Since it uses `eqv?` for the elements, `equal?` doesn't ignore the difference between exact and inexact numbers, nor between upper and lower case:
+Since it uses `eqv?` for the elements, `equal?` does not ignore the difference between exact and inexact numbers, nor between upper and lower case:
 
 ```scheme
 (equal? 13 13.0)                   ; => #f
@@ -94,7 +94,7 @@ Since it uses `eqv?` for the elements, `equal?` doesn't ignore the difference be
 `equal?` is the most useful of the three when you want to know whether two values look the same.
 It is also the slowest, since it may have to look at every element, and it is what `assoc`, `member` and the test suites of this track use.
 
-`equal?` doesn't compare procedures, or the hash tables of the [Hash Tables concept][concept-hash-tables], by their contents: they are `equal?` only if they are the same object.
+`equal?` does not compare procedures, or the hash tables of the [Hash Tables concept][concept-hash-tables], by their contents: they are `equal?` only if they are the same object.
 
 ## Choosing between them
 
@@ -153,13 +153,13 @@ Floating-point numbers also have two zeros and a "not a number" value, `+nan.0`:
 ```
 
 `string-ci=?` follows Unicode, so it can treat one character as two.
-Here Guile and Chez Scheme disagree: `(string-ci=? "Straße" "STRASSE")` is `#t` in Chez Scheme and `#f` in Guile.
+Here Guile and Chez Scheme disagree: `(string-ci=? "Straße" "STRASSE")` is `#f` in Guile and `#t` in Chez Scheme.
 
 ### Others
 
 `symbol=?` compares symbols, and `boolean=?` compares booleans.
 Like `=`, all of these take two or more arguments.
-`=`, `char=?` and `string=?` report an error if given a value of the wrong type; `symbol=?` and `boolean=?` do so in Chez Scheme, but return `#f` in Guile.
+`=`, `char=?` and `string=?` report an error if given a value of the wrong type; `symbol=?` and `boolean=?` return `#f` in Guile, but report an error in Chez Scheme.
 That error can be useful: `(string=? 'apple "apple")` fails loudly, where `(equal? 'apple "apple")` would quietly return `#f`.
 
 ## Comparing in your own way
@@ -176,7 +176,7 @@ Write one from the type-specific predicates:
 ```
 
 `for-all` from the [Higher-Order Functions concept][concept-higher-order-functions] takes several lists, so it can compare them element by element.
-Check the lengths first: R6RS requires lists of the same length, and Chez Scheme reports an error for different lengths, while Guile returns `#f`.
+Check the lengths first: R6RS requires lists of the same length, and for different lengths Guile returns `#f`, while Chez Scheme reports an error.
 
 ## Further reading
 

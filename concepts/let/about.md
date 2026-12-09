@@ -80,7 +80,7 @@ x  ; => 10
 ; => 2
 ```
 
-In the inner `let`, `(+ x 1)` uses the outer `x`, because the inner `x` doesn't exist until its value has been worked out.
+In the inner `let`, `(+ x 1)` uses the outer `x`, because the inner `x` does not exist until its value has been worked out.
 
 Scheme uses *lexical* scope: you can tell which binding a name refers to by reading the code, without running it.
 The binding is the closest one that encloses the name.
@@ -90,7 +90,7 @@ A procedure's parameters are local names too, with the procedure's body as their
 ## `let*`
 
 `let` works out all the values first, and only then binds the names.
-So the expression for one binding can't use a name from the same `let`:
+So the expression for one binding cannot use a name from the same `let`:
 
 ```scheme
 (let ((a 1)
@@ -151,7 +151,7 @@ A `define` at the start of a procedure body creates a local name, just as `let` 
 
 This is called an [internal definition][ref-r6rs-bodies].
 It is the usual way to define a helper procedure that only one procedure needs.
-`square` exists only inside `hypotenuse`, so it can't clash with a `square` elsewhere.
+`square` exists only inside `hypotenuse`, so it cannot clash with a `square` elsewhere.
 
 Internal definitions can define values as well as procedures, and later ones can use earlier ones, as in `let*`:
 
@@ -167,15 +167,14 @@ Internal definitions can define values as well as procedures, and later ones can
 Internal definitions can also go at the start of the body of a `let` or `let*`.
 
 In R6RS, every internal definition must come before the other expressions in a body.
-Chez Scheme enforces this, and reports "invalid context for definition" for a `define` after an expression.
 Guile is more relaxed, and accepts definitions mixed with expressions.
-But code that relies on this won't run in Chez Scheme.
+But code that relies on this does not run in Chez Scheme, which reports "invalid context for definition" for a `define` after an expression.
 
 ## Choosing between them
 
 - Use `let` or `let*` to name intermediate values in an expression.
 - Use internal `define` for helper procedures, and when a body has several local names that read better as a list of definitions.
-- Keep each name's scope as small as it can be: a name that exists only where it is needed can't be confused with another.
+- Keep each name's scope as small as it can be: a name that exists only where it is needed cannot be confused with another.
 
 ## More forms of `let`
 

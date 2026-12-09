@@ -5,7 +5,7 @@ You have been hired as an Assistant Production Engineer in a company that produc
 Orders come in throughout the day, each with a customer's name and a quantity of quilts.
 They are processed in the morning, before the day's production starts.
 
-You get to go home with full pay as soon as all the day's orders are filled, so there's an incentive to shorten the workday as much as possible.
+You get to go home with full pay as soon as all the day's orders are filled, so there is an incentive to shorten the workday as much as possible.
 Each order is handled by a single machine, so scheduling the largest orders first pushes the overhead of starting a job onto the smaller orders, which shortens the total production time.
 So you have decided to write some sorting procedures to help with the scheduling, and get home to knit a sweater for your turtle.
 
@@ -23,7 +23,7 @@ The original list should not change.
 On busy days, the list of quantities is too long to copy, so it is kept in a vector instead.
 
 Define the `sort-quantities!` procedure, which takes a vector of quantities, and sorts it in place, from largest to smallest.
-Its return value doesn't matter.
+Its return value does not matter.
 
 ```scheme
 (define quantities (vector 8 9 5 6))

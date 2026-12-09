@@ -5,7 +5,7 @@ Leslie the Lisp Alien is programming their maze robot, as young Lisp Aliens are 
 The maze is a series of rooms, and each room has a choice of doors.
 Each door needs a key.
 If the robot uses the wrong key at a door, the door is likely to explode.
-Don't worry about the robot: there is no damage, but buffing out the scorch marks is quite annoying for Leslie.
+Do not worry about the robot: there is no damage, but buffing out the scorch marks is quite annoying for Leslie.
 
 Help Leslie by giving the robot the right key for each room.
 Each key is a procedure that takes two values, and returns `#t` if they are equal in the way the room needs, or `#f` if they are not.

@@ -24,12 +24,12 @@
 
 ## 5. Remove a player
 
-- Removing a key that isn't there is not an error.
+- Removing a key that is not there is not an error.
 
 ## 6. Add points to a score
 
 - One procedure changes a value with a procedure that you give it, which can be a `lambda`.
-- Its last argument is the value to start from when the key isn't there yet.
+- Its last argument is the value to start from when the key is not there yet.
 
 ## 7. List the players
 

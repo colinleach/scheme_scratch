@@ -4,7 +4,7 @@ Piper is an avid pie baker.
 
 No one knows whether she took up pie baking because of her name, or changed her name to match her hobby.
 The second seems unlikely, but you see, Piper is absolutely fascinated by pies.
-She's always tinkering in the kitchen, tweaking her recipes and improving her craft, to the delight of her friends.
+She is always tinkering in the kitchen, tweaking her recipes and improving her craft, to the delight of her friends.
 
 Her latest interest?
 Baking pies as circular as possible, to the point of mathematical perfection, with the help of her favorite number: π.
@@ -21,7 +21,7 @@ Each procedure in this exercise should be tail-recursive: every recursive call s
 
 ## 1. Factorial
 
-Let's warm up first.
+The first task is a warm-up.
 The factorial of `n`, usually written `n!`, is defined as:
 
 ```text
@@ -62,7 +62,7 @@ Define the `pipers-pi` procedure, which takes a non-negative integer `limit`.
 It approximates π by adding up the terms of the formula for `k` from 0 to `limit`, in place of infinity, and doubling the total.
 Return the result as an inexact number.
 
-Let's work out the first term together.
+Here is how to work out the first term.
 With a `limit` of 0, there is only the term for `k` = 0:
 
 ```text

@@ -1,6 +1,6 @@
 # Instructions
 
-You're an avid bird watcher who keeps track of how many birds have visited your garden each day.
+You are an avid bird watcher who keeps track of how many birds have visited your garden each day.
 
 You have decided to take your bird watching to a new level, and write some tools to help you track and process the data.
 

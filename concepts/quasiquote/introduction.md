@@ -9,7 +9,7 @@ Inside it, a comma, `,`, marks an expression to evaluate, and its value takes th
 ```scheme
 (define x 42)
 
-'(x is ,x)                         ; => (x is (unquote x)): the comma isn't evaluated
+'(x is ,x)                         ; => (x is (unquote x)): the comma is not evaluated
 `(x is ,x)                         ; => (x is 42)
 `(sum ,(+ 1 2) product ,(* 2 3))   ; => (sum 3 product 6)
 ```

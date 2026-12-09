@@ -17,7 +17,7 @@
     (test-success "1. a coach who was a former player" eq?
                   (lambda () (coach-former-player? (make-coach "Steve Kerr" #t)))
                   '() #t)
-    (test-success "1. a coach who wasn't a former player" eq?
+    (test-success "1. a coach who was not a former player" eq?
                   (lambda () (coach-former-player? (make-coach "Erik Spoelstra" #f)))
                   '() #f)
     (test-success "1. a coach is a coach" eq?
@@ -76,10 +76,10 @@
                                (team-coach-set! t (make-coach "Jason Kidd" #t))
                                (coach-name (team-coach t))))
                   '() "Jason Kidd")
-    (test-error "3. a team's name can't be changed"
+    (test-error "3. a team's name cannot be changed"
                 (lambda () team-name-set!)
                 '())
-    (test-error "3. a team's stats can't be changed"
+    (test-error "3. a team's stats cannot be changed"
                 (lambda () team-stats-set!)
                 '())))
 
@@ -175,12 +175,12 @@
                                                         (make-coach "James Borrego" #f)
                                                         (make-stats 39 43))))
                   '() #t)
-    (test-success "6. don't root for a team with 59 wins" eq?
+    (test-success "6. do not root for a team with 59 wins" eq?
                   (lambda () (root-for-team? (make-team "Dallas Mavericks"
                                                         (make-coach "Rick Carlisle" #f)
                                                         (make-stats 59 23))))
                   '() #f)
-    (test-success "6. don't root for a team with as many wins as losses" eq?
+    (test-success "6. do not root for a team with as many wins as losses" eq?
                   (lambda () (root-for-team? (make-team "Orlando Magic"
                                                         (make-coach "Steve Clifford" #f)
                                                         (make-stats 41 41))))

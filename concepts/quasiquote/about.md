@@ -106,7 +106,7 @@ But Scheme reads the short forms as the long ones, which explains some surprises
 
   Guile and Chez Scheme both print it in the long form.
 - **A comma after a dot:** `` `(name . ,name) `` is read as `(quasiquote (name unquote name))`, a list of three elements.
-  It still gives the pair `(name . "Ann")`, as shown above, but `,@` after a dot doesn't splice.
+  It still gives the pair `(name . "Ann")`, as shown above, but `,@` after a dot does not splice.
 
 ## Building code
 
@@ -116,7 +116,7 @@ A list that starts with a symbol looks like Scheme code, so quasiquote can build
 `(if ,(> x 10) big small)  ; => (if #t big small)
 ```
 
-The result is only a list: it isn't evaluated.
+The result is only a list: it is not evaluated.
 Building code like this is the basis of *macros*, which the [Macros concept][concept-macros] covers.
 Scheme's own macros, with `syntax-rules`, use patterns instead of quasiquote, but quasiquote is how macros are written in many other Lisps.
 
@@ -135,7 +135,7 @@ Each list of tests is a template, so that the test cases are kept as data until 
   (eq? (cdr `(1 ,@tail)) tail)  ; => #t
   ```
 
-  That doesn't matter unless the list is changed in place, which this track's code never does.
+  That does not matter unless the list is changed in place, which this track's code never does.
 - **Nested quasiquotes:** a backquote inside a backquote starts a new level, and each comma only undoes one level.
   This is rarely needed outside macros that write macros:
 

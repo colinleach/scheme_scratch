@@ -1,7 +1,7 @@
 # Instructions
 
 Your friend Chandler plans to visit exotic countries all around the world.
-Sadly, Chandler's math skills aren't good.
+Sadly, Chandler's math skills are not good.
 Chandler is worried about being scammed by currency exchanges during the trip.
 Chandler wants you to make a currency calculator.
 Here are the specifications for the app.
@@ -62,7 +62,7 @@ It returns the total value of the bills.
 The exchange booth deals only in cash, in bills of a single denomination.
 
 Define the `get-number-of-bills` procedure, which takes an `amount` and a `denomination`.
-It returns the number of whole bills you can receive for that amount: you can't receive part of a bill.
+It returns the number of whole bills you can receive for that amount: you cannot receive part of a bill.
 If the amount is less than one bill, the result is `0`.
 
 The result must be an exact integer, such as `25`, not an inexact one such as `25.0`.

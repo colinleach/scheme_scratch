@@ -1,13 +1,13 @@
 # Instructions
 
-In this exercise, you'll be writing code to keep track of a list of programming languages you want to learn on Exercism.
+In this exercise, you will be writing code to keep track of a list of programming languages you want to learn on Exercism.
 
 You have eight tasks, which all involve lists.
 Each language is a string, such as `"Scheme"`.
 
 ## 1. Define a new list
 
-To keep track of the languages you want to learn, you'll need a new, empty list.
+To keep track of the languages you want to learn, you will need a new, empty list.
 Define `new-list` as an empty list.
 
 ```scheme

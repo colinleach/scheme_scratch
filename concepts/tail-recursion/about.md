@@ -36,7 +36,7 @@ Scheme is [*properly tail-recursive*][ref-r6rs-proper-tail]: R6RS requires every
 The calling procedure has nothing left to do, so the call replaces it rather than waiting on top of it.
 `(count-down 10000000)` runs in a fixed amount of memory, in both Guile and Chez Scheme.
 
-Many languages, including Python, Java and JavaScript in most browsers, don't do this, so a deep recursion there can fail with a "stack overflow".
+Many languages, including Python, Java and JavaScript in most browsers, do not do this, so a deep recursion there can fail with a "stack overflow".
 In Scheme, a tail-recursive procedure is as efficient as a loop.
 
 ### Where is the tail?
@@ -67,7 +67,7 @@ In each of these, it is not:
 (list (f x))          ; an argument to another procedure
 ```
 
-A tail call doesn't have to be a call to the same procedure.
+A tail call does not have to be a call to the same procedure.
 Two procedures that call each other in tail position also run in a fixed amount of memory:
 
 ```scheme
@@ -110,7 +110,7 @@ Compare `sum-list`, which adds the numbers up only on the way back out of the ca
 
 The starting value of the accumulator is the answer for the simplest case: `0` for a sum, `1` for a product, and `'()` for a list.
 
-The caller shouldn't have to supply the starting value, so the tail-recursive procedure is usually a *helper*, inside a procedure with the parameters the caller expects:
+The caller should not have to supply the starting value, so the tail-recursive procedure is usually a *helper*, inside a procedure with the parameters the caller expects:
 
 ```scheme
 (define (factorial n)
@@ -180,9 +180,9 @@ Inside the body, calling `loop` starts the next round with new values.
 The name can be anything, but `loop` and `iter` are common.
 
 Named `let` is the most common way to write a loop in Scheme.
-It keeps the starting values next to the names they are bound to, and the loop doesn't need a separate definition.
+It keeps the starting values next to the names they are bound to, and the loop does not need a separate definition.
 
-Named `let` doesn't make a call a tail call: `(+ 1 (loop ...))` inside a named `let` still uses memory for each round.
+Named `let` does not make a call a tail call: `(+ 1 (loop ...))` inside a named `let` still uses memory for each round.
 
 ## `do`
 

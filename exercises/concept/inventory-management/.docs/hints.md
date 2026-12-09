@@ -21,7 +21,7 @@
 ## 3. Decrement items in an inventory
 
 - This is the same pattern as task 2, with a different change to each entry.
-- An item that isn't in the inventory needs no special case if you only change entries whose key matches.
+- An item that is not in the inventory needs no special case if you only change entries whose key matches.
 - `max` can keep a count from falling below 0.
 
 ## 4. Remove an item from an inventory

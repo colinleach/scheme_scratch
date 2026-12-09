@@ -37,7 +37,7 @@ An extra parameter, called an *accumulator*, carries the result so far:
 
 The calls go `(sum-list '(1 2 3) 0)`, `(sum-list '(2 3) 1)`, `(sum-list '(3) 3)`, then `(sum-list '() 6)`, which returns 6.
 
-The caller shouldn't have to supply the starting value of the accumulator, so the tail-recursive part is usually a helper inside the procedure:
+The caller should not have to supply the starting value of the accumulator, so the tail-recursive part is usually a helper inside the procedure:
 
 ```scheme
 (define (sum numbers)

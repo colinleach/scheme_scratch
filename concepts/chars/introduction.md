@@ -14,7 +14,7 @@ A character is written `#\` followed by the character, and a few have names:
 (string-ref "hello" 1)  ; => #\e
 ```
 
-A character is not a string, even a string of length 1, so string procedures don't accept characters.
+A character is not a string, even a string of length 1, so string procedures do not accept characters.
 
 ## Comparing characters
 

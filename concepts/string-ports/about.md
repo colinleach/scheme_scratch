@@ -143,7 +143,7 @@ Each call carries on where the last one stopped.
 When there is nothing left, `read` returns a special *end-of-file object*, which `eof-object?` tests for.
 Guile prints it as `#<eof>`, and Chez Scheme as `#!eof`.
 
-`read` only reads the value; it doesn't evaluate it, so `(a b)` comes back as a list of two symbols, not as a call of `a`.
+`read` only reads the value; it does not evaluate it, so `(a b)` comes back as a list of two symbols, not as a call of `a`.
 
 A value written by `write` can be read back by `read`, so `write` and `read` together save data as text and restore it, which is called [*serialization*][wiki-serialization]:
 
@@ -155,13 +155,13 @@ A value written by `write` can be read back by `read`, so `write` and `read` tog
 (read (open-string-input-port text))  ; => ("a \"quoted\" word" 1.5 #\x)
 ```
 
-This doesn't work with `display`, which drops the quotes: the text `(a "quoted" word 1.5 x)` would read back as a list of symbols.
+This does not work with `display`, which drops the quotes: the text `(a "quoted" word 1.5 x)` would read back as a list of symbols.
 
 Incomplete text, such as `"(a b"`, is an error, in both Guile and Chez Scheme.
 
 ### Reading in order
 
-R6RS doesn't say in which order the arguments of a procedure call are evaluated, and Guile and Chez Scheme differ:
+R6RS does not say in which order the arguments of a procedure call are evaluated, and Guile and Chez Scheme differ:
 
 ```scheme
 (define port (open-string-input-port "1 2 3"))
@@ -212,7 +212,7 @@ Guile's built-in `format` handles only the simplest directives, and the full ver
 ### Other procedures
 
 Guile and Chez Scheme both have `with-output-to-string`, which takes a procedure of no arguments, and returns as a string everything that procedure printed to the current output port.
-Both also have `open-output-string` and `get-output-string`, much like `open-string-output-port`, but Chez Scheme's `get-output-string` empties the port, as the R6RS procedure does, while Guile's returns everything written so far.
+Both also have `open-output-string` and `get-output-string`, much like `open-string-output-port`, but Guile's `get-output-string` returns everything written so far, while Chez Scheme's empties the port, as the R6RS procedure does.
 None of these are part of R6RS.
 
 R6RS also has ports for files, such as `open-file-input-port`, and *binary* ports, which read and write bytes rather than characters.

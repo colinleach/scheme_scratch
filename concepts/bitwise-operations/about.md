@@ -115,7 +115,7 @@ It is an [*arithmetic shift*][wiki-arithmetic-shift]: a negative number stays ne
 ```
 
 The amount for `bitwise-arithmetic-shift-left` and `-right` must not be negative.
-Chez Scheme reports an error for a negative amount, but Guile shifts the other way instead, so don't rely on either.
+For a negative amount, Guile shifts the other way instead, but Chez Scheme reports an error, so do not rely on either.
 
 ### No logical shift
 

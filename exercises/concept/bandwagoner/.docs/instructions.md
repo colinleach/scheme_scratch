@@ -1,9 +1,9 @@
 # Instructions
 
-In this exercise you're a big sports fan, and you've just discovered a passion for NBA basketball.
-Being new to NBA basketball, you're doing a deep dive into NBA history, keeping track of teams, coaches and their win/loss stats, and comparing them against each other.
+In this exercise you are a big sports fan, and you have just discovered a passion for NBA basketball.
+Being new to NBA basketball, you are doing a deep dive into NBA history, keeping track of teams, coaches and their win/loss stats, and comparing them against each other.
 
-As you don't yet have a favorite team, you'll also be developing an algorithm to figure out whether to root for a particular team.
+As you do not yet have a favorite team, you will also be developing an algorithm to figure out whether to root for a particular team.
 
 You have six tasks to help you develop your proprietary _root-for-a-team_ algorithm.
 
@@ -61,7 +61,7 @@ The other two fields should not be mutable.
 
 NBA owners being impatient, you found that bad team results would often lead to the coach being replaced.
 Define the `replace-coach!` procedure, which takes a team and its new coach, and changes the team's coach to the new one.
-Its return value doesn't matter.
+Its return value does not matter.
 
 ```scheme
 (replace-coach! pacers (make-coach "Isiah Thomas" #t))
@@ -91,7 +91,7 @@ It returns `#t` if they have the same name and their coaches have the same name,
 
 ## 6. Check if you should root for a team
 
-Having looked at many teams and games, you've come up with an algorithm.
+Having looked at many teams and games, you have come up with an algorithm.
 You root for a team if any of these is true:
 
 - the coach's name is "Gregg Popovich";

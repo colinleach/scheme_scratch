@@ -6,7 +6,7 @@
 ;; The procedures change a table rather than return a result, so each test
 ;; makes a table, calls the procedures, and returns what it finds in the table.
 ;; Tasks 2 to 7 make their tables with new-table rather than with the
-;; learner's make-high-score-table, so they don't depend on task 1.
+;; learner's make-high-score-table, so they do not depend on task 1.
 (define (new-table . entries)
   (let ((table (make-hashtable equal-hash equal?)))
     (for-each (lambda (entry) (hashtable-set! table (car entry) (cdr entry)))
@@ -16,7 +16,7 @@
 ;; Passes 'implement-me! through unchanged, so an unfinished task 1 reports
 ;; "actual: implement-me!" rather than crashing on a hashtable procedure:
 ;; Guile's hashtable procedures raise conditions without a message, which
-;; test-util.ss can't report.
+;; test-util.ss cannot report.
 (define (if-table table proc)
   (if (hashtable? table) (proc table) table))
 
@@ -115,7 +115,7 @@
                       (list (hashtable-contains? table "louis")
                             (hashtable-size table))))
                   '() '(#f 1))
-    (test-success "5. remove a player who isn't there" equal?
+    (test-success "5. remove a player who is not there" equal?
                   (lambda ()
                     (let ((table (new-table '("lilly" . 5))))
                       (remove-player table "ghost")

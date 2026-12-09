@@ -35,7 +35,7 @@ Inside the body, a local name hides any other binding of the same name.
 ### `let*`
 
 `let` works out all the values first, and only then binds the names.
-So the expression for one binding can't use a name from the same `let`.
+So the expression for one binding cannot use a name from the same `let`.
 `let*` binds the names one at a time, from first to last, so each expression can use the names before it:
 
 ```scheme

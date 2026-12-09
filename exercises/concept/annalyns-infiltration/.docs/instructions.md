@@ -1,6 +1,6 @@
 # Instructions
 
-In this exercise, you'll be writing some logic for a video game a friend is developing.
+In this exercise, you will be writing some logic for a video game a friend is developing.
 The game's main character is Annalyn, a brave girl with a fierce and loyal pet dog.
 Unfortunately, disaster strikes: her best friend is kidnapped while searching for berries in the forest.
 Annalyn will try to find and free her friend, optionally taking her dog with her on this quest.
@@ -40,7 +40,7 @@ It returns `#t` if spying is possible, and `#f` otherwise.
 ## 3. Check if the 'Signal Prisoner' option should be shown
 
 The prisoner can be signaled using bird sounds if she is awake and the archer is sleeping.
-If the archer is awake, she can't be safely signaled, because the archer is also trained in bird signaling.
+If the archer is awake, she cannot be safely signaled, because the archer is also trained in bird signaling.
 
 Define the `can-signal-prisoner?` procedure, which takes two arguments, `archer-awake` and `prisoner-awake`.
 It returns `#t` if the prisoner can be signaled, and `#f` otherwise.
@@ -59,7 +59,7 @@ This is a risky thing to do, and can succeed in only one of two ways:
   The knight is scared of the dog, and the archer will not have time to get ready before Annalyn and her friend can escape.
 - If Annalyn does not have her dog, then she and the prisoner must be very sneaky.
   Annalyn can free the prisoner if the prisoner is awake and the knight and archer are both sleeping.
-  If the prisoner is sleeping, she can't be rescued: she would be startled by Annalyn's sudden appearance and wake up the knight and archer.
+  If the prisoner is sleeping, she cannot be rescued: she would be startled by Annalyn's sudden appearance and wake up the knight and archer.
 
 Define the `can-free-prisoner?` procedure, which takes four arguments: `knight-awake`, `archer-awake`, `prisoner-awake` and `dog-present`.
 It returns `#t` if the prisoner can be freed, and `#f` otherwise.

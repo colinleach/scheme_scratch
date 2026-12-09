@@ -96,11 +96,11 @@ The three procedures differ only in how they compare keys:
 [`eq?`][ref-r6rs-equivalence], from the [Symbols concept][concept-symbols], tests whether two values are the same object.
 That works for symbols, since every symbol with the same name is the same object.
 Two strings with the same characters may or may not be the same object, so `assq` may or may not find a string key.
-The first line below gives `#f` in Chez Scheme, but `("b" . 2)` in a file that Guile has compiled, since Guile merges equal string constants.
+The first line below gives `("b" . 2)` in a file that Guile has compiled, since Guile merges equal string constants, but `#f` in Chez Scheme.
 `assoc` finds the key in both:
 
 ```scheme
-(assq "b" '(("a" . 1) ("b" . 2)))   ; => #f, or ("b" . 2): don't rely on either
+(assq "b" '(("a" . 1) ("b" . 2)))   ; => ("b" . 2), or #f: do not rely on either
 (assoc "b" '(("a" . 1) ("b" . 2)))  ; => ("b" . 2)
 ```
 
@@ -184,13 +184,13 @@ Neither Guile nor Chez Scheme reports an error if you do, but the result is unpr
 Code that builds new lists, as above, avoids the problem, and is usually easier to reason about.
 
 Guile has more alist procedures, such as `assoc-ref` and `assq-set!`.
-They are not part of R6RS, and Chez Scheme doesn't have them.
+They are not part of R6RS, and Chez Scheme does not have them.
 
 ## When to use an alist
 
 An alist is simple, prints readably, and keeps its entries in order.
 But every lookup searches the list from the front, so it gets slower as the list grows.
-For a few dozen entries, that doesn't matter.
+For a few dozen entries, that does not matter.
 For thousands of entries that are looked up often, a hash table, from the [Hash Tables concept][concept-hash-tables], is much faster.
 
 ## Further reading

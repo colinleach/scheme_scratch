@@ -32,7 +32,7 @@ A field can hold any value, including another record.
 
 ### Mutable fields
 
-Fields can't be changed, unless they are marked `mutable`.
+Fields cannot be changed, unless they are marked `mutable`.
 A mutable field also gets a *mutator*, named after its accessor with `-set!` added:
 
 ```scheme
@@ -47,15 +47,15 @@ A mutable field also gets a *mutator*, named after its accessor with `-set!` add
 
 By convention, a procedure that changes its argument has a name ending in `!`, pronounced "bang".
 It changes the record itself, rather than making a new one.
-Its result is not useful, so call it for its effect, and don't use the value it returns.
+Its result is not useful, so call it for its effect, and do not use the value it returns.
 
 ### Comparing records
 
 `eq?` tests whether two records are the same record.
 Two records made separately are different records, even if their fields are the same.
 
-`equal?` compares lists and strings by their contents, but R6RS says that it doesn't look inside records.
-Chez Scheme follows R6RS, but Guile's `equal?` does compare the fields of records.
+`equal?` compares lists and strings by their contents, but R6RS says that it does not look inside records.
+Guile's `equal?` does compare the fields of records, but Chez Scheme follows R6RS.
 So to compare records in a way that works everywhere, compare the fields you care about, with the right predicate for each.
 `eq?` works for `#t` and `#f`, as it does for symbols:
 

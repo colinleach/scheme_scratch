@@ -13,7 +13,7 @@ A hash table is different.
 It is *mutable*: procedures change the table itself, and every part of the program that uses the table sees the change.
 
 By convention, the names of procedures that change their arguments end in `!`, pronounced "bang", as in `hashtable-set!`.
-They are called for this effect, and return an unspecified value, so don't use their result.
+They are called for this effect, and return an unspecified value, so do not use their result.
 
 ## Making a hash table
 
@@ -36,7 +36,7 @@ Keys that are equal must have the same hash, so the two procedures go together:
 | `symbol-hash` | `eq?`       | symbols only                          |
 
 Choose the comparison to suit the keys.
-Two strings with the same characters may be different objects, so an `eq?` table may not find a string key, and doesn't here, where the key is built with `string-append`:
+Two strings with the same characters may be different objects, so an `eq?` table may not find a string key, and does not here, where the key is built with `string-append`:
 
 ```scheme
 (define names (make-eq-hashtable))
@@ -48,7 +48,7 @@ Two strings with the same characters may be different objects, so an `eq?` table
 (hashtable-ref names (string-append "lou" "is") 'missing)  ; => 1
 ```
 
-Chez Scheme also has `make-equal-hashtable`, but it is not part of R6RS, and Guile doesn't have it.
+Guile has no `make-equal-hashtable`: it is an addition in Chez Scheme, and not part of R6RS.
 Use `(make-hashtable equal-hash equal?)`, which works in both.
 
 The make procedures take an optional starting size, as in `(make-eq-hashtable 1000)`, but a hash table grows as needed, so this only saves a little work.
@@ -65,7 +65,7 @@ The make procedures take an optional starting size, as in `(make-eq-hashtable 10
 (hashtable-set! ages 'ann 32)   ; replaces 31
 ```
 
-`hashtable-ref` takes a key and a *default*, which it returns if the key isn't there:
+`hashtable-ref` takes a key and a *default*, which it returns if the key is not there:
 
 ```scheme
 (hashtable-ref ages 'ann 0)   ; => 32
@@ -87,7 +87,7 @@ Choose a default that suits the values, such as `0` for counts, or `#f` when any
 ## Updating
 
 `hashtable-update!` changes the value for a key with a procedure.
-It takes the key, the procedure, and a default to pass to the procedure if the key isn't there yet:
+It takes the key, the procedure, and a default to pass to the procedure if the key is not there yet:
 
 ```scheme
 (hashtable-update! ages 'ann (lambda (age) (+ age 1)) 0)
@@ -110,14 +110,14 @@ This is the natural way to count things:
 (hashtable-ref (count-words '(a b a c a)) 'a 0)  ; => 3
 ```
 
-`for-each`, from the [Higher-Order Functions concept][concept-higher-order-functions], is like `map`, but calls the procedure only for its effect, and doesn't build a list of results.
+`for-each`, from the [Higher-Order Functions concept][concept-higher-order-functions], is like `map`, but calls the procedure only for its effect, and does not build a list of results.
 That suits procedures that end in `!`.
 A body can hold several expressions, as here, where the last one returns the table.
 
 ## Removing
 
 `hashtable-delete!` removes a key and its value.
-Removing a key that isn't there does nothing, and is not an error:
+Removing a key that is not there does nothing, and is not an error:
 
 ```scheme
 (hashtable-delete! ages 'bo)
@@ -175,12 +175,12 @@ Pass `#t` as a second argument for a copy you can change:
 (hashtable-contains? a 'y)  ; => #f
 ```
 
-`equal?` doesn't compare hash tables by their contents: two tables are `equal?` only if they are the same table.
+`equal?` does not compare hash tables by their contents: two tables are `equal?` only if they are the same table.
 
 ## Printing
 
 Guile and Chez Scheme print hash tables very differently.
-Chez Scheme prints `#<eq hashtable>`, and Guile prints a long description of how the table is built.
+Guile prints a long description of how the table is built, and Chez Scheme prints `#<eq hashtable>`.
 Neither shows the entries, so to see them, print the list of keys or entries.
 
 ## Hash tables or association lists?
@@ -199,7 +199,7 @@ For many entries that are looked up often, a hash table is the better choice.
 ## Guile's own hash tables
 
 Guile also has its own hash tables, with procedures such as `make-hash-table`, `hash-ref` and `hash-set!`, and SRFI-69 hash tables.
-They are described in the [Guile manual][ref-guile-hash-tables], but are not part of R6RS, and Chez Scheme doesn't have them.
+They are described in the [Guile manual][ref-guile-hash-tables], but are not part of R6RS, and Chez Scheme does not have them.
 This track uses the R6RS procedures, which work in both.
 
 ## Further reading

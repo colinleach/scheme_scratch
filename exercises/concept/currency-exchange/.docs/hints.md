@@ -20,7 +20,7 @@
 ## 4. Calculate number of bills
 
 - Dividing the amount by the denomination gives the number of bills, but possibly with a fractional part.
-- One of the rounding procedures removes the fractional part in the right direction: you can't receive a bill you haven't paid for in full.
+- One of the rounding procedures removes the fractional part in the right direction: you cannot receive a bill you have not paid for in full.
 - Rounding an inexact number gives an inexact result, such as `25.0`, which needs [converting][ref-r6rs-conversions] to an exact integer.
 
 ## 5. Calculate leftover after exchanging into bills

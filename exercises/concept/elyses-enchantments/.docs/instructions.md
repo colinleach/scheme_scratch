@@ -20,7 +20,7 @@ It returns the card at that position.
 
 Perform some sleight of hand: define the `set-card!` procedure, which takes a stack, a position and a replacement card.
 It changes the stack, putting the replacement card at that position.
-Its return value doesn't matter.
+Its return value does not matter.
 
 ```scheme
 (define stack (vector 1 2 4 1))
@@ -54,7 +54,7 @@ It returns a new stack, with each card doubled, and leaves the original stack un
 
 Define the `swap-top-and-bottom!` procedure, which takes a stack with at least one card.
 It changes the stack, swapping its top and bottom cards, and leaves the others where they are.
-Its return value doesn't matter.
+Its return value does not matter.
 
 ```scheme
 (define stack (vector 5 9 7 1))
@@ -66,7 +66,7 @@ stack
 ## 6. Find a card
 
 Define the `find-card` procedure, which takes a stack and a card.
-It returns the position of the card, or `#f` if the card isn't in the stack.
+It returns the position of the card, or `#f` if the card is not in the stack.
 If the card appears more than once, it returns the lowest position.
 
 ```scheme

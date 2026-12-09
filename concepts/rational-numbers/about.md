@@ -105,7 +105,7 @@ Comparisons, though, compare the exact values:
 ```
 
 `exact` goes the other way, giving the fraction that the float represents *exactly*.
-Most decimal fractions, such as 0.1, can't be written exactly in binary, so the result can be surprising:
+Most decimal fractions, such as 0.1, cannot be written exactly in binary, so the result can be surprising:
 
 ```scheme
 (exact 0.5)  ; => 1/2
@@ -114,7 +114,7 @@ Most decimal fractions, such as 0.1, can't be written exactly in binary, so the 
 ```
 
 That huge fraction is not a bug: it is exactly the value stored for `0.1`, which is a little more than one tenth.
-It shows why converting to floats early, then back again, can't recover the fraction you started with:
+It shows why converting to floats early, then back again, cannot recover the fraction you started with:
 
 ```scheme
 (exact (inexact 1/3))  ; => 6004799503160661/18014398509481984

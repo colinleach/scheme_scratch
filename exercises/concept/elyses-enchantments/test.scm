@@ -75,7 +75,7 @@
                       (swap-top-and-bottom! stack)
                       stack))
                   '() '#(6))
-    (test-success "5. the cards in between don't move" equal?
+    (test-success "5. the cards in between do not move" equal?
                   (lambda ()
                     (let ((stack (vector 1 2 3 4 5 6)))
                       (swap-top-and-bottom! stack)
@@ -87,7 +87,7 @@
     (test-success "6. the bottom card" equal? find-card '(#(5 9 7 1) 5) 0)
     (test-success "6. the top card" equal? find-card '(#(5 9 7 1) 1) 3)
     (test-success "6. the first of several copies" equal? find-card '(#(2 4 6 4) 4) 1)
-    (test-success "6. a card that isn't there" equal? find-card '(#(5 9 7 1) 10) #f)
+    (test-success "6. a card that is not there" equal? find-card '(#(5 9 7 1) 10) #f)
     (test-success "6. an empty stack" equal? find-card '(#() 3) #f)))
 
 (define task-7

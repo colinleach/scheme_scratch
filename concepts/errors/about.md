@@ -18,7 +18,7 @@ In R6RS Scheme, it is `raise` and its relatives, with `guard`.
 
 It takes three kinds of argument:
 
-- the *who*: usually a symbol naming the procedure that found the problem, or `#f` if there isn't one;
+- the *who*: usually a symbol naming the procedure that found the problem, or `#f` if there is none;
 - the *message*: a string describing the problem;
 - any number of *irritants*: the values that caused it, such as a bad argument.
 
@@ -33,7 +33,7 @@ Chez Scheme: Exception in humidity-check: humidity level too high with irritant 
 
 ### `assertion-violation`
 
-[`assertion-violation`][ref-r6rs-errors] takes the same arguments, but signals a *violation*: the procedure was called in a way it doesn't allow, which is a bug in the caller.
+[`assertion-violation`][ref-r6rs-errors] takes the same arguments, but signals a *violation*: the procedure was called in a way it does not allow, which is a bug in the caller.
 
 ```scheme
 (define (check-reading reading)
@@ -59,7 +59,7 @@ Otherwise it returns the value:
 (assert (> 1 2))  ; raises an assertion violation
 ```
 
-It is a quick way to check what should always be true, but it doesn't take a who, message or irritants.
+It is a quick way to check what should always be true, but it does not take a who, message or irritants.
 The message it makes differs: Guile says `"assertion failed: (> 1 2)"`, and Chez Scheme also gives the line in the source file.
 
 ### Errors from Scheme itself
@@ -73,7 +73,7 @@ Most of these are assertion violations, in both Guile and Chez Scheme, but the d
 | `(div 7 0)`         | a violation, but not an assertion violation | an assertion violation   |
 | `(/ 1.0 0)`         | raises an exception                      | returns `+inf.0`            |
 
-So don't depend on the exact kind of a built-in error, nor on its message.
+So do not depend on the exact kind of a built-in error, nor on its message.
 `violation?`, from the next section, catches all of these in both implementations.
 
 ## Handling an exception with `guard`
@@ -161,11 +161,11 @@ A record, from the [Records concept][concept-records], can carry as much informa
 ; => boiler
 ```
 
-A record raised in this way is not a condition, so `condition?` and `error?` are `#f` for it, and the predicates and accessors above don't apply.
-If nothing catches it, the report is less helpful than for a condition: Chez Scheme says `Exception occurred with non-condition value`, and Guile says ``Throw to key `%exception'``, each followed by the value.
+A record raised in this way is not a condition, so `condition?` and `error?` are `#f` for it, and the predicates and accessors above do not apply.
+If nothing catches it, the report is less helpful than for a condition: Guile says ``Throw to key `%exception'``, and Chez Scheme says `Exception occurred with non-condition value`, each followed by the value.
 
 R6RS also has `define-condition-type`, for making new kinds of condition that work with `error?` and the other predicates, and `condition`, for combining several conditions into one.
-Most programs don't need them.
+Most programs do not need them.
 
 ## Handlers that continue
 
@@ -187,7 +187,7 @@ For most programs, `guard` is simpler.
 ## Guile's own exceptions
 
 Guile has older procedures of its own, such as `catch`, `throw` and `false-if-exception`, described in the [Guile manual][ref-guile-exceptions].
-They are not part of R6RS, and Chez Scheme doesn't have them.
+They are not part of R6RS, and Chez Scheme does not have them.
 This track uses the R6RS forms, which work in both.
 
 ## Further reading

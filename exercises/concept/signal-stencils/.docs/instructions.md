@@ -1,6 +1,6 @@
 # Instructions
 
-You're maintaining the toolkit of a signal station.
+You are maintaining the toolkit of a signal station.
 Each macro in it is a *stencil*: a small template that stamps out code wherever it is used.
 
 Each task asks for one macro, defined with `define-syntax` and `syntax-rules`.
@@ -17,7 +17,7 @@ It returns the value of the second evaluation.
 ; prints beep beep
 ```
 
-A procedure can't do this: its argument would be evaluated only once, before the call.
+A procedure cannot do this: its argument would be evaluated only once, before the call.
 
 ## 2. Collect readings
 
@@ -62,7 +62,7 @@ The value always goes in as the *first* argument, before any arguments the step 
 Define the `signal-case` macro, which takes an expression for a signal code, then one or more clauses.
 Each clause but the last is a number and a result, in parentheses.
 The last clause is the word `otherwise` and a default result, in parentheses.
-If the last clause isn't an `otherwise` clause, the use is a syntax error.
+If the last clause is not an `otherwise` clause, the use is a syntax error.
 
 `signal-case` returns the result of the first clause whose number equals the code, or the default if none does.
 

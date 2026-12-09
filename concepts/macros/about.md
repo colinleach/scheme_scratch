@@ -6,13 +6,13 @@ This lets you add new forms to the language, with their own rules for what gets 
 
 Many of the forms used so far, such as `let`, `cond`, `and` and `or`, could be written as macros, and implementations often define them that way.
 
-## Why procedures aren't enough
+## Why procedures are not enough
 
 Scheme evaluates every argument of a procedure before calling it.
 That is usually what you want, but not always.
 
 Suppose you want `my-unless`, which evaluates its body only if a test is false.
-As a procedure, it can't work:
+As a procedure, it cannot work:
 
 ```scheme
 (define (proc-unless test value)
@@ -49,7 +49,7 @@ Each clause is a *pattern*, then a *template*:
 So `(my-unless (> 1 2) 'ran)` is rewritten to `(if (> 1 2) #f 'ran)` before anything is evaluated.
 This rewriting is called *expansion*.
 
-The pattern variables match code, not values: a macro can rearrange its arguments in ways a procedure can't.
+The pattern variables match code, not values: a macro can rearrange its arguments in ways a procedure cannot.
 This one swaps the two arguments of any call:
 
 ```scheme
@@ -114,7 +114,7 @@ This macro gives a loop over a list a syntax of its own, with `in` as a literal:
 ; prints 123
 
 (for n on '(1 2 3) (display n))
-; error: on is not in, so the pattern doesn't match
+; error: on is not in, so the pattern does not match
 ```
 
 `for-each`, from the [Higher-Order Functions concept][concept-higher-order-functions], calls a procedure on each element of a list, for its effect.
@@ -122,8 +122,8 @@ This macro gives a loop over a list a syntax of its own, with `in` as a literal:
 
 ## Recursive macros
 
-A template can use the macro itself, as long as each step gets closer to a clause that doesn't.
-This version of `or` returns the first value that isn't `#f`:
+A template can use the macro itself, as long as each step gets closer to a clause that does not.
+This version of `or` returns the first value that is not `#f`:
 
 ```scheme
 (define-syntax my-or
@@ -198,7 +198,7 @@ This is a big difference from the macros of C, which substitute text, and of Com
 
   Bind the value with `let` first, as `my-or` does, when the code may be slow or have side effects.
 - **A macro is not a value.**
-  It can't be passed to `map` or stored in a list: `(map my-unless (list #t))` is a syntax error.
+  It cannot be passed to `map` or stored in a list: `(map my-unless (list #t))` is a syntax error.
   Wrap it in a `lambda` if you need a procedure.
 - **Define a macro before you use it.**
   A procedure can call another that is defined later in the file, but a macro must be defined before the code that uses it is expanded.
@@ -227,7 +227,7 @@ In Guile's REPL, `,expand (my-or a b)` does the same, though Guile may tidy the 
 Write a procedure whenever a procedure will do.
 Procedures are values, they are easier to test and debug, and their arguments behave predictably.
 
-Write a macro only when you need something a procedure can't do:
+Write a macro only when you need something a procedure cannot do:
 
 - control when, or whether, code is evaluated, as in `my-unless` and `my-or`;
 - introduce names, as `for` and `my-let*` do;
@@ -244,7 +244,7 @@ R6RS has more ways to define macros:
   Its templates are written with `#'`, short for `syntax`.
 
 Guile also has `define-macro`, an older, non-hygienic macro whose body builds the expansion as a list, usually with quasiquote, from the [Quasiquote concept][concept-quasiquote].
-It is not part of R6RS, and Chez Scheme doesn't have it.
+It is not part of R6RS, and Chez Scheme does not have it.
 
 ## Further reading
 

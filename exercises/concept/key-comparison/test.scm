@@ -5,7 +5,7 @@
 ;; Every key must return #t or #f, so results are compared with eq?.
 
 ;; Tests that need two separate objects with the same contents make them
-;; with string-copy, list or vector, so that they can't be the same object.
+;; with string-copy, list or vector, so that they cannot be the same object.
 ;; Likewise, the inexact and large numbers in task 2 are computed separately:
 ;; Guile can make two equal quoted numbers the same object, so that eq? would
 ;; pass the test.

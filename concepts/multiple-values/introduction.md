@@ -9,7 +9,7 @@ A Scheme procedure can return several values directly, without packing them into
   (values (min a b c) (max a b c)))
 ```
 
-A call that returns several values can't be used where one value is expected.
+A call that returns several values cannot be used where one value is expected.
 `let-values` receives them: it is like `let`, but each binding has a list of names, one for each value:
 
 ```scheme

@@ -26,8 +26,8 @@ Like a list literal, it must be quoted:
 '#()               ; => #(), the empty vector
 ```
 
-R6RS requires the quote, and Chez Scheme rejects an unquoted `#(1 2 3)` with "invalid syntax".
-Guile accepts it, but code that leaves out the quote won't run in Chez Scheme.
+R6RS requires the quote.
+Guile accepts an unquoted `#(1 2 3)`, but Chez Scheme rejects it with "invalid syntax".
 
 `vector` makes a vector from its arguments, as `list` does for lists, and `make-vector` makes a vector of a given length:
 
@@ -75,7 +75,7 @@ v  ; => #(x 2 3)
 ```
 
 By convention, a procedure that changes its argument has a name ending in `!`, pronounced "bang".
-Such a procedure returns an unspecified value, so call it for its effect, and don't use the result.
+Such a procedure returns an unspecified value, so call it for its effect, and do not use the result.
 
 `vector-fill!` sets every element to the same value:
 
@@ -85,7 +85,8 @@ v  ; => #(0 0 0)
 ```
 
 A vector made by a quoted literal is a constant, and R6RS says it must not be changed.
-Chez Scheme doesn't report an error if you change one anyway, but Guile does in a file it has compiled, as it compiles your solution for the tests: `vector-set!` fails with "expecting mutable vector".
+If you change one anyway, Guile reports an error in a file it has compiled, as it compiles your solution for the tests: `vector-set!` fails with "expecting mutable vector".
+Chez Scheme does not report an error.
 Make a vector you intend to change with `vector` or `make-vector`, or copy it with `vector->list` and `list->vector`.
 
 Since a vector is changed in place, two names for the same vector see the same changes:
@@ -142,7 +143,7 @@ R6RS also has `vector-sort` and `vector-sort!`, in its [sorting library][ref-r6r
 ## Looping over indexes
 
 There are no `filter` or `fold` procedures for vectors in R6RS.
-For anything `vector-map` and `vector-for-each` can't do, either convert to a list, or loop over the indexes with a named `let`, from the [Tail Recursion concept][concept-tail-recursion]:
+For anything `vector-map` and `vector-for-each` cannot do, either convert to a list, or loop over the indexes with a named `let`, from the [Tail Recursion concept][concept-tail-recursion]:
 
 ```scheme
 (define (vector-sum v)

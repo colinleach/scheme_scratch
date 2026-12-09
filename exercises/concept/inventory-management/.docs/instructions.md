@@ -10,7 +10,7 @@ Each key is the name of an item, as a symbol, and each value is the number of th
 ```
 
 Each item appears only once in an inventory.
-The order of the entries doesn't matter, so the tests accept the entries in any order.
+The order of the entries does not matter, so the tests accept the entries in any order.
 
 None of your procedures should change the inventory they are given: each returns a new inventory.
 
@@ -28,7 +28,7 @@ It returns an inventory with each item paired with the number of times it appear
 
 Define the `add-items` procedure, which takes an inventory and a list of items.
 It returns the inventory with the count of each item increased by 1 for each time it appears in the list.
-An item that isn't in the inventory yet is added with a count of 1.
+An item that is not in the inventory yet is added with a count of 1.
 
 ```scheme
 (add-items '((coal . 1)) '(wood iron coal wood))
@@ -47,7 +47,7 @@ It returns the inventory with the count of each item decreased by 1 for each tim
 
 A count should never fall below 0.
 Once it reaches 0, further requests to decrement it are ignored.
-Items in the list that aren't in the inventory are ignored too.
+Items in the list that are not in the inventory are ignored too.
 
 ```scheme
 (decrement-items '((coal . 2) (wood . 1) (diamond . 2)) '(coal coal wood wood diamond))
@@ -64,7 +64,7 @@ It returns the inventory without that item's entry.
 ; => ((wood . 1) (diamond . 2))
 ```
 
-If the item isn't in the inventory, it returns the inventory unchanged.
+If the item is not in the inventory, it returns the inventory unchanged.
 
 ```scheme
 (remove-item '((coal . 2) (wood . 1) (diamond . 2)) 'gold)

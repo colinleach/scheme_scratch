@@ -1,6 +1,6 @@
 # Instructions
 
-In this exercise you'll be processing lines from a log file.
+In this exercise you will be processing lines from a log file.
 
 Each log line is a string formatted as follows: `"[<LEVEL>]: <MESSAGE>"`.
 There is always exactly one space after the colon, and the message runs to the end of the line.

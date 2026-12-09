@@ -1,7 +1,7 @@
 # Instructions
 
 You have been given a new cookbook for your birthday, and you want to find out whether its lasagna recipe is better than your current favorite.
-In this exercise you're going to write some code to help you cook the lasagna from the new cookbook.
+In this exercise you are going to write some code to help you cook the lasagna from the new cookbook.
 
 Each task asks you to use one of the ways of making local names, to keep the code simple and expressive.
 

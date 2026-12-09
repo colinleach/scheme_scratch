@@ -5,7 +5,7 @@ It is Scheme's version of a `struct` in C, or of a simple class with only data i
 
 A list can also hold several values, but a record has advantages:
 
-- it is a new *type*, with its own predicate, so a coach can't be mistaken for a list or a string;
+- it is a new *type*, with its own predicate, so a coach cannot be mistaken for a list or a string;
 - its fields are known in advance, and each has a name, and its own procedure to read it, rather than a position in a list;
 - a misspelled field name is an unbound variable, so the mistake is reported straight away.
 
@@ -65,7 +65,7 @@ That defines a *mutator* too, with `-set!` after the accessor's name:
 ```
 
 By convention, a procedure that changes its argument has a name ending in `!`, pronounced "bang".
-Its result is not useful, so call it for its effect, and don't use the value it returns.
+Its result is not useful, so call it for its effect, and do not use the value it returns.
 
 The mutator changes the record itself, so every part of the program that has the record sees the change.
 
@@ -116,7 +116,7 @@ Reach the inner fields by calling accessors one inside another:
 
 (eqv? a a)    ; => #t
 (eqv? a b)    ; => #f
-(equal? a b)  ; => #f in Chez Scheme, but #t in Guile
+(equal? a b)  ; => #t in Guile, but #f in Chez Scheme
 ```
 
 Guile and Chez Scheme disagree here: Guile's `equal?` compares the fields of records, one by one, but Chez Scheme follows R6RS.
@@ -144,7 +144,7 @@ The long name in Chez Scheme's output is generated, and changes from run to run.
 
 ## More features
 
-`define-record-type` has more clauses, which this track doesn't use:
+`define-record-type` has more clauses, which this track does not use:
 
 - `(parent <type>)` makes a record type that extends another: a `dog` with parent `animal` has the fields of both, and `animal?` and `animal-name` work on a `dog`.
 - `(protocol ...)` replaces the default constructor with one of your own, for example to give fields default values or to check the arguments.

@@ -151,7 +151,7 @@ That stays true wherever the procedure is later called.
 ```
 
 `scale` uses the top-level `factor`, because that is the one that encloses it in the code.
-The `factor` in the `let` is a different binding, and `scale` can't see it.
+The `factor` in the `let` is a different binding, and `scale` cannot see it.
 
 A `let` around a `lambda` gives the procedure a private value that no other code can reach:
 
@@ -178,7 +178,7 @@ A `let` is the same as calling a `lambda` straight away, with the values as argu
 ; => 6
 ```
 
-This explains why the bindings of a `let` can't refer to each other: the arguments of a call are all worked out before the procedure is called.
+This explains why the bindings of a `let` cannot refer to each other: the arguments of a call are all worked out before the procedure is called.
 
 ## Calling with the wrong number of arguments
 

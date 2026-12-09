@@ -2,7 +2,7 @@
 
 ;; One suite per task, in task order.
 ;; The task number starts each description.
-;; A macro can't be passed to a test as a procedure, so each test quotes a
+;; A macro cannot be passed to a test as a procedure, so each test quotes a
 ;; use of the macro, and run-macro returns a procedure that evaluates it.
 ;; The macro is expanded only when the test runs, so a use that matches none
 ;; of its patterns fails that one test, rather than stopping every test.

@@ -4,7 +4,7 @@
 
 - A tail-recursive procedure carries its result so far in an extra variable, an *accumulator*, and returns it when the loop ends.
 - A named `let` gives the loop variables their starting values, and calling its name starts the next round.
-- Check that every call to the loop's name is the last thing done: its result shouldn't be passed to `*`, `+` or anything else.
+- Check that every call to the loop's name is the last thing done: its result should not be passed to `*`, `+` or anything else.
 - [Iteration][ref-r6rs-iteration] in R6RS describes named `let`.
 
 ## 1. Factorial

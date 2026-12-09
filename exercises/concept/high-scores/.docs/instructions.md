@@ -7,7 +7,7 @@ The scores are kept in a hash table.
 Each key is a player's name, as a string, and each value is that player's score.
 
 Most of these procedures change the table they are given.
-Their return value doesn't matter: the tests look at the table afterwards.
+Their return value does not matter: the tests look at the table afterwards.
 
 ## 1. Make the high score table
 
@@ -59,7 +59,7 @@ It returns the player's score, or 0 if the player is not in the table.
 
 Define the `remove-player` procedure, which takes the table and a player's name.
 It removes the player and their score from the table.
-If the player isn't in the table, it does nothing.
+If the player is not in the table, it does nothing.
 
 ```scheme
 (remove-player table "louis")
@@ -71,7 +71,7 @@ If the player isn't in the table, it does nothing.
 
 Define the `add-points` procedure, which takes the table, a player's name and a number of points.
 It adds the points to the player's score.
-A player who isn't in the table yet starts from a score of 0.
+A player who is not in the table yet starts from a score of 0.
 
 ```scheme
 (add-points table "lilly" 40)

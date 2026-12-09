@@ -34,7 +34,7 @@ Any procedure that compares two values of the right type will do:
 `string<?` compares characters by their numeric codes, in which `A` to `Z` come before `a` to `z`: `"Zebra"` sorts before `"apple"`.
 `string-ci<?` ignores case.
 
-Mixing exact and inexact numbers is fine, but mixing types that the comparison doesn't accept is an error:
+Mixing exact and inexact numbers is fine, but mixing types that the comparison does not accept is an error:
 
 ```scheme
 (list-sort < '(3 1.5 2 1/2))  ; => (1/2 1.5 2 3)
@@ -110,7 +110,7 @@ v  ; => #(9 8 6 5)
 Sorting in place saves making a copy, which matters for large vectors.
 As with any change in place, the vector must not be a quoted literal.
 
-R6RS doesn't require `vector-sort!` to be stable.
+R6RS does not require `vector-sort!` to be stable.
 
 ## Guile's and Chez Scheme's own `sort`
 
