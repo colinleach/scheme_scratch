@@ -59,6 +59,7 @@ Look for four kinds of problem:
    - long sentences with several clauses;
    - unclear pronouns, or jargon without context;
    - breaks of the Markdown rules in `CLAUDE.md`, such as several sentences on one line;
+   - contractions, such as "can't" or "isn't", or a difference between Guile and Chez Scheme that puts Chez Scheme first (see **Wording** in `CLAUDE.md`);
    - a mention of another concept of this syllabus, such as "the Lists concept", without a `concept-` link, or with a link in `introduction.md` to a concept that is not up the prerequisite chain (see **Links between concepts** in `CLAUDE.md`).
 4. **Too much at once**:
    - too many procedures, forms or ideas for one concept and one exercise;

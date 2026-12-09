@@ -95,6 +95,15 @@ The [Scheme][wiki-scheme] programming language...
 [wiki-scheme]: https://en.wikipedia.org/wiki/Scheme_(programming_language)
 ```
 
+### Wording
+
+These rules apply to everything students read: concept docs, and exercise instructions and hints.
+
+- Avoid contractions: write "cannot", "is not" and "you will", not "can't", "isn't" and "you'll".
+  They are natural to native English speakers, but confuse students with weaker English.
+  Possessives, such as "the list's length", are fine.
+- Where Guile and Chez Scheme behave differently, put Guile first, since the test runner uses it: "Guile returns `#f`, while Chez Scheme raises an error".
+
 ### Links between concepts
 
 When a concept's docs mention another concept of this syllabus by name, link the mention with a `concept-` label and the concept's URL on the Exercism website:

@@ -6,7 +6,7 @@ description: Write the files for a new concept in the Exercism Scheme track (abo
 # Add Concept
 
 Full documentation is at <https://exercism.org/docs/building/tracks/concepts>.
-Follow the Markdown and link style in `CLAUDE.md`.
+Follow the Markdown, wording and link style in `CLAUDE.md`: in particular, no contractions, and Guile before Chez Scheme where they differ.
 
 A concept has no executable code, only snippets for illustration, so its files have the same layout in every track.
 

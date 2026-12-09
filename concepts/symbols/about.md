@@ -4,6 +4,7 @@ A [symbol][wiki-symbol] is a name used as a value.
 It looks like a variable name, such as `apple` or `in-stock`, but its value is just that name.
 
 Symbols are useful wherever a value is one of a fixed set of names: colors, directions, states such as `open` and `closed`, or the kinds of cargo on a ship.
+
 Other languages use enums, constants or short strings for these.
 Ruby, Elixir and Clojure have similar values, called symbols, atoms and keywords.
 
@@ -55,7 +56,7 @@ This is rarely what you want.
 ## What a symbol can look like
 
 A symbol can contain letters, digits and many punctuation characters, such as `-`, `?`, `!`, `>` and `*`.
-The one rule is that it can't look like a number.
+The one rule is that it must not look like a number.
 These are all symbols:
 
 ```scheme
@@ -93,7 +94,7 @@ So the fastest test for symbols is `eq?`, which checks whether two values are th
 ```
 
 R6RS also has `symbol=?`, which takes two or more symbols.
-If an argument isn't a symbol, Chez Scheme raises an error, while Guile returns `#f`.
+If an argument is not a symbol, Guile returns `#f`, while Chez Scheme raises an error.
 
 ```scheme
 (symbol=? 'apple 'apple)  ; => #t
@@ -142,7 +143,7 @@ This makes it easy to build a symbol with string procedures:
 ```
 
 `string->symbol` accepts any string, even one with spaces or one that is empty.
-Such a symbol can't be written with a plain quote, and Guile and Chez Scheme print it differently:
+Such a symbol cannot be written with a plain quote, and Guile and Chez Scheme print it differently:
 
 ```scheme
 (string->symbol "hello world")
@@ -154,7 +155,7 @@ Such a symbol can't be written with a plain quote, and Guile and Chez Scheme pri
 
 ## Symbols or strings?
 
-Use a symbol for a name from a fixed set, which your program compares but doesn't take apart: a level, a color, a command.
+Use a symbol for a name from a fixed set, which your program compares but does not take apart: a level, a color, a command.
 Use a string for text, which your program reads, displays, or takes apart with procedures such as `substring`.
 
 Symbols have no procedures for their characters, so to look inside a symbol, convert it to a string first.

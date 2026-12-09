@@ -75,6 +75,7 @@ If a check cannot run, say so; never report it as passed.
 - **Common slips**: check the instructions and hints for the slips listed under **Common slips** in the `review-concept-docs` skill.
   In particular, a mention of another concept in `hints.md`, such as "as in the Numbers concept", needs a `concept-` link, and the exercise's data may use only kinds of value up its prerequisite chain.
 - **Markdown**: follows `CLAUDE.md` (ventilated prose, blank lines around headings and lists, heading levels, reference-style links with the right label prefixes).
+- **Wording**: follows `CLAUDE.md` (no contractions, and Guile before Chez Scheme where they differ).
 - **`.meta/config.json`**: `authors`, `files` (solution `<slug>.scm`; test `test.scm` and `test-util.ss`; exemplar `.meta/exemplar.scm`) and a one-sentence `blurb`, consistent with `config.json`.
 - **`.meta/design.md`**: each learning objective is taught (in the introduction, instructions or hints) and practised (in a task and its tests).
   Nothing listed under Out of scope is needed by any task.

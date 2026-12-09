@@ -6,7 +6,7 @@ description: Write a complete concept exercise for the Exercism Scheme track, gi
 # Add Concept Exercise
 
 Full documentation is at <https://exercism.org/docs/building/tracks/concept-exercises>.
-Follow the Markdown and link style in `CLAUDE.md`.
+Follow the Markdown, wording and link style in `CLAUDE.md`: in particular, no contractions, and Guile before Chez Scheme where they differ.
 
 `exercises/concept/lasagna/` (concept `basics`) is the model for every concept exercise.
 Read it before starting, and copy its structure, except for its stub (see below).

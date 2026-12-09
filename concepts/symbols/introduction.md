@@ -2,6 +2,7 @@
 
 A *symbol* is a name used as a value.
 It looks like a variable name, such as `apple` or `in-stock`, but its value is just that name.
+
 Symbols are useful wherever a value is one of a fixed set of names, like an enum in other languages.
 
 ## Quoting
