@@ -17,6 +17,7 @@ Teach the `conditionals` concept: comparing numbers, and choosing between values
 - An `if` with no alternative, and a `cond` with no `else`.
 - Comparing values other than numbers.
 - `case`.
+- Rounding, and exact and inexact numbers, which come in `numbers`.
 
 ## Concepts
 
@@ -24,12 +25,13 @@ Teach the `conditionals` concept: comparing numbers, and choosing between values
 
 ## Prerequisites
 
-- `numbers`: decimals, and `floor` and `exact` for task 3.
+- `basics`, through `booleans`: defining procedures, and arithmetic.
 - `booleans`: `#t` and `#f`, and that only `#f` counts as false.
 
 ## Notes for maintainers
 
 - Adapted from the Julia exercise.
 - Decimal results are compared with `approx?`, to a tolerance of `1e-6`, so `success-rate` may return `0` or `1` instead of `0.0` or `1.0`.
-- Task 3 must return an exact integer, so `test.scm` checks it with `exact=?`, which fails a result such as `19.0`.
+- Julia's task 3 returns a whole number of cars.
+  Here it returns the average as a decimal, since `numbers`, which teaches rounding, is not a prerequisite.
 - At speed 0, `(* 221 0 0.0)` is `0.0` in Guile but exact `0` in Chez Scheme; both pass the tests.

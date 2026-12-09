@@ -53,8 +53,8 @@ Each of these is a number:
 Floating-point numbers have about 15 to 17 significant digits, and they store most decimal fractions only approximately.
 
 ```scheme
-(+ 0.1 0.2)    ; => 0.30000000000000004
-(+ 1/10 2/10)  ; => 3/10
+(+ 0.1 0.2)    ; => 0.30000000000000004  (inexact)
+(+ 1/10 2/10)  ; => 3/10  (exact)
 ```
 
 ## Exact and inexact numbers
@@ -101,6 +101,7 @@ They return `#t` (true) or `#f` (false).
 ```
 
 So `exact` is best used on numbers that are already whole, such as the result of rounding.
+
 Older code uses the names `exact->inexact` and `inexact->exact`, which do the same thing.
 R6RS keeps them only for [compatibility with older standards][ref-r6rs-r5rs].
 
@@ -161,11 +162,14 @@ They also work with decimals, keeping the decimal part in the remainder:
 
 ### Negative numbers
 
-With negative numbers, languages [disagree about the answer][wiki-modulo-variants].
+With negative numbers, languages [disagree about the results][wiki-modulo-variants] of integer division and remainders.
+
 In C, Java and JavaScript, `%` gives a result with the same sign as the number being divided, so `-7 % 2` is `-1`.
+
 In Python, `%` gives a result with the same sign as the divisor.
 
 Scheme's `mod` is never negative: it is always at least zero and less than the divisor, ignoring its sign.
+
 `div` is then chosen to match, so that `(+ (* (div x y) y) (mod x y))` equals `x`.
 For example, `(div -7 2)` is `-4` and `(mod -7 2)` is `1`, and `(+ (* -4 2) 1)` is `-7`.
 This is called [Euclidean division][wiki-euclidean-division].

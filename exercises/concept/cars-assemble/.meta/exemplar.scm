@@ -13,4 +13,4 @@
   (* cars-per-hour-at-speed-1 speed (success-rate speed)))
 
 (define (working-items-per-minute speed)
-  (exact (floor (/ (production-rate-per-hour speed) 60))))
+  (/ (production-rate-per-hour speed) 60))

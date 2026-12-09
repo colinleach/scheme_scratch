@@ -36,8 +36,9 @@ As with `and` and `or`, only `#f` counts as false.
 (if (> 3 2) 10 20)  ; => 10
 ```
 
-Unlike `if` statements in many languages, a Scheme `if` is an expression with a value, like `test ? a : b` in C or JavaScript, or `a if test else b` in Python.
-So it can be used anywhere a value is needed:
+Unlike `if` statements in many languages, a Scheme `if` is an expression with a value: like `test ? a : b` in C or JavaScript, or `a if test else b` in Python.
+
+It can be used anywhere a value is needed:
 
 ```scheme
 (* 5 (if (even? 5) 2 1))  ; => 5, because 5 is odd
@@ -58,7 +59,9 @@ So it can be used anywhere a value is needed:
 ```
 
 Each clause is wrapped in its own parentheses, and holds a test and an expression.
+
 Note the double parentheses at the start of each clause: the outer pair holds the clause, and the inner pair is the test, such as `(< n 0)`.
+
 `cond` returns the value from the first clause whose test is true, and ignores the rest.
 The `else` clause at the end catches everything that no earlier test matched.
 

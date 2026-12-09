@@ -12,9 +12,9 @@ Every exercise has the status `wip` in `config.json`, and `status.concept_exerci
 | #  | Concept                  | Exercise                     | Prerequisites                                   | Adapted from                       |
 | -- | ------------------------ | ---------------------------- | ----------------------------------------------- | ---------------------------------- |
 | 1  | `basics`                 | `lasagna`                    | none                                            | Julia                              |
-| 2  | `numbers`                | `currency-exchange`          | basics                                          | Julia                              |
-| 3  | `booleans`               | `annalyns-infiltration`      | basics                                          | Julia                              |
-| 4  | `conditionals`           | `cars-assemble`              | numbers, booleans                               | Julia                              |
+| 2  | `booleans`               | `annalyns-infiltration`      | basics                                          | Julia                              |
+| 3  | `conditionals`           | `cars-assemble`              | booleans                                        | Julia                              |
+| 4  | `numbers`                | `currency-exchange`          | booleans                                        | Julia                              |
 | 5  | `lists`                  | `tracks-on-tracks-on-tracks` | conditionals                                    | Elm, Clojure                       |
 | 6  | `recursion`              | `bird-count`                 | lists                                           | Elixir                             |
 | 7  | `strings`                | `log-levels`                 | conditionals                                    | Julia                              |
@@ -183,7 +183,6 @@ Exercises also pass under Chez Scheme, but a student's own solution may not: for
 
 ## Known gaps
 
-- The order of `numbers`, `booleans` and `conditionals` is provisional (`DECISIONS.md`, S2).
 - `multiple-values` and `quasiquote` have no exercise.
 - `test-util.ss` reports no per-task `task_id`, and it isn't known whether the test runner could use one.
 - `bin/verify-exercises-chez`, run on every exercise, stops at the practice exercise `house`, whose example has an unquoted vector literal; this was so before the fork.
@@ -191,7 +190,7 @@ Exercises also pass under Chez Scheme, but a student's own solution may not: for
 
 ## Suggested order
 
-1. The first four exercises, `lasagna` to `cars-assemble`, which every student sees, together with the open question of their order.
+1. The first four exercises, `lasagna` to `currency-exchange`, which every student sees.
 2. `lists`, `recursion`, `strings` and `symbols`, where Scheme differs most from the C-like languages that students know.
 3. The rest, in syllabus order.
 4. The docs-only concepts, and `signal-stencils`, which has only Factor's very different exercise to compare with.

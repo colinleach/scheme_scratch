@@ -20,11 +20,15 @@ Wherever Scheme tests whether a value is true, in `not`, `and` and `or` here and
 Every other value counts as true, including `0`, the empty string `""` from the [Strings concept][concept-strings], and the empty list from the [Lists concept][concept-lists].
 
 This is stricter than in many languages.
-In Python and JavaScript, `0` and `""` are "falsy", and in C, `0` is false.
-In Common Lisp, `nil` (which is also the empty list) is false, and in Clojure, `nil` and `false` are.
-None of this applies in Scheme.
 
-A value that counts as true is sometimes called "truthy", but in Scheme that means simply "anything except `#f`".
+- In Python and JavaScript, `0` and `""` are "falsy".
+- In C, `0` is false.
+- In Common Lisp, `nil` (which is also the empty list) is false.
+- In Clojure, `nil` and `false` are false.
+
+*None* of this applies in Scheme.
+
+A value that counts as true is sometimes called *"truthy"*, but in Scheme that means simply "anything except `#f`".
 
 ## `not`
 
@@ -94,10 +98,12 @@ So an argument that would cause an error is never reached if the answer is alrea
 (or 1 2)      ; => 1
 ```
 
-So `and` returns either `#f` or its last argument.
-`or` returns the first argument that is not `#f`, or `#f` if there is none.
+- `and` returns either `#f` or its last argument.
+- `or` returns the first argument that is not `#f`, or `#f` if there is none.
 
-This is useful once you meet procedures that return either a useful value or `#f`, as many Scheme procedures do, such as `assq` in the [Association Lists concept][concept-association-lists], which returns a matching entry or `#f`.
+This is useful once you meet procedures that return either a useful value or `#f`, as many Scheme procedures do.
+For example, `assq` in the [Association Lists concept][concept-association-lists] returns a matching entry or `#f`.
+
 When you need a true boolean, make sure every argument is a boolean.
 
 ## Predicates
@@ -131,7 +137,7 @@ Predicates combine naturally with `and`, `or` and `not`:
 (boolean=? #t #f)    ; => #f
 ```
 
-Comparisons such as `=` and `<`, and choosing between values with `if` and `cond`, are in the [Conditionals concept][concept-conditionals].
+Comparisons such as `=` and `<`, and choosing between values with `if` and `cond`, are discussed in the [Conditionals concept][concept-conditionals].
 
 ## Further reading
 

@@ -8,12 +8,6 @@
   (and (number? actual)
        (< (abs (- actual expected)) 1e-6)))
 
-;; Results that must be exact: 3 passes, but 3.0 fails.
-(define (exact=? actual expected)
-  (and (number? actual)
-       (exact? actual)
-       (= actual expected)))
-
 (define task-1
   `((test-success "1. success rate for speed 0" approx? success-rate '(0) 0.0)
     (test-success "1. success rate for speed 1" approx? success-rate '(1) 1.0)
@@ -33,12 +27,12 @@
     (test-success "2. production rate per hour for speed 10" approx? production-rate-per-hour '(10) 1701.7)))
 
 (define task-3
-  `((test-success "3. working items per minute for speed 0" exact=? working-items-per-minute '(0) 0)
-    (test-success "3. working items per minute for speed 1" exact=? working-items-per-minute '(1) 3)
-    (test-success "3. working items per minute for speed 5" exact=? working-items-per-minute '(5) 16)
-    (test-success "3. working items per minute for speed 6" exact=? working-items-per-minute '(6) 19)
-    (test-success "3. working items per minute for speed 8" exact=? working-items-per-minute '(8) 26)
-    (test-success "3. working items per minute for speed 9" exact=? working-items-per-minute '(9) 26)
-    (test-success "3. working items per minute for speed 10" exact=? working-items-per-minute '(10) 28)))
+  `((test-success "3. working items per minute for speed 0" approx? working-items-per-minute '(0) 0.0)
+    (test-success "3. working items per minute for speed 1" approx? working-items-per-minute '(1) 3.6833333333)
+    (test-success "3. working items per minute for speed 5" approx? working-items-per-minute '(5) 16.575)
+    (test-success "3. working items per minute for speed 6" approx? working-items-per-minute '(6) 19.89)
+    (test-success "3. working items per minute for speed 8" approx? working-items-per-minute '(8) 26.52)
+    (test-success "3. working items per minute for speed 9" approx? working-items-per-minute '(9) 26.52)
+    (test-success "3. working items per minute for speed 10" approx? working-items-per-minute '(10) 28.3616666667)))
 
 (run-with-cli "cars-assemble.scm" (list task-1 task-2 task-3))

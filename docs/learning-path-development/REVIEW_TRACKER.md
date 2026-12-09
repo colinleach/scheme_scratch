@@ -28,9 +28,9 @@ The columns:
 | #  | Concept                  | Exercise                     | Docs | Exercise | Solved | Beta | Reviewers | Notes |
 | -- | ------------------------ | ---------------------------- | ---- | -------- | ------ | ---- | --------- | ----- |
 | 1  | `basics`                 | `lasagna`                    | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 1–5 fixed; still needs a person to solve it |
-| 2  | `numbers`                | `currency-exchange`          | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 6–9 fixed |
-| 3  | `booleans`               | `annalyns-infiltration`      | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 10–11 fixed; exercise had no findings |
-| 4  | `conditionals`           | `cars-assemble`              | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 12–14 fixed |
+| 2  | `booleans`               | `annalyns-infiltration`      | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 10–11 fixed; exercise had no findings |
+| 3  | `conditionals`           | `cars-assemble`              | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 12–14 fixed; task 3 changed after the review, 2026-12-09 (S2) |
+| 4  | `numbers`                | `currency-exchange`          | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 6–9 fixed |
 | 5  | `lists`                  | `tracks-on-tracks-on-tracks` | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 15–16 fixed; exercise had no findings |
 | 6  | `recursion`              | `bird-count`                 | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 17–19 fixed; tests can't check that a solution recurses |
 | 7  | `strings`                | `log-levels`                 | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 20–22 fixed |
@@ -71,7 +71,7 @@ Tick each one once a reviewer agrees with it, or record a finding to change it.
 
 ### Syllabus
 
-- [x] **S2**: the order `numbers` and `booleans`, then `conditionals` (marked Maintainer, but provisional). Confirmed by the maintainer, 2026-12-07, after the AI review of the first four exercises.
+- [x] **S2**: the order `numbers` and `booleans`, then `conditionals` (marked Maintainer, but provisional). Confirmed by the maintainer, 2026-12-07, after the AI review of the first four exercises. Replaced by the maintainer, 2026-12-09: `conditionals` now comes before `numbers`, and both depend only on `booleans`.
 
 ### Tests and stubs
 

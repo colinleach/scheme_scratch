@@ -20,14 +20,14 @@ Decisions marked ✅ in `LEARNING_PATH_ROADMAP.md` are built, and reversing one 
   Common Lisp's syllabus, where exercises teach several concepts, was considered and rejected.
 - **Decided by**: Maintainer.
 
-### S2. Start of the syllabus: `numbers` and `booleans`, then `conditionals`
+### S2. Start of the syllabus: `booleans`, `conditionals`, then `numbers`
 
-- **Decision**: following Julia, `numbers` and `booleans` both depend only on `basics`, and `conditionals` depends on both.
-- **Why**: each of the three is then taught on its own.
-- **Cost**: the `numbers` exercise, `currency-exchange`, can't use any branching.
-- **Status**: provisional.
-  It is the main open question in the roadmap, to revisit once reviewers have tried the first exercises.
-- **Reverse by**: making `conditionals` depend only on `basics`, and adding it to the prerequisites of `numbers`; then rework `currency-exchange` and `cars-assemble`.
+- **Decision**: `conditionals` comes before `numbers`, and both depend only on `booleans`.
+  Decided on 2026-12-09.
+  It replaces Julia's order, where `numbers` and `booleans` both depended only on `basics`, and `conditionals` on both.
+- **Cost**: the `numbers` exercise, `currency-exchange`, can't use any branching, and the `conditionals` exercise, `cars-assemble`, can't use `exact` or rounding.
+  So its task 3 returns a decimal average, rather than a whole number of cars as in Julia.
+- **Reverse by**: making `numbers` depend only on `basics`, and adding it to the prerequisites of `conditionals`; then restoring the rounding in task 3 of `cars-assemble` if wanted.
 - **Decided by**: Maintainer.
 
 ### S3. Docs-only concepts
@@ -236,7 +236,6 @@ New tasks, added so that the exercise practises something from the concept's **T
 
 ## Open questions
 
-- The order of `numbers`, `booleans` and `conditionals` (S2).
 - Exercises for the docs-only concepts, `multiple-values` and `quasiquote`.
 - Whether Exercism's Scheme test runner can report a per-task `task_id`; `test-util.ss` reports none.
 - When to move exercises from `wip` to `beta`, and set `status.concept_exercises` to `true` in `config.json`.

@@ -20,9 +20,8 @@ The `add-concept` and `add-concept-exercise` skills read it.
 
 ## Open questions
 
-- **`conditionals` versus `numbers` (provisionally decided, 2026-12-06)**: following Julia, `numbers` and `booleans` both depend only on `basics`, and `conditionals` depends on both.
-  The cost is that the `numbers` exercise cannot use any branching.
-  The user may revisit this once more exercises exist.
+- **`conditionals` versus `numbers` (decided, 2026-12-09)**: `conditionals` comes before `numbers`, and both depend only on `booleans`.
+  So neither exercise can rely on the other's concept.
 - **Strings without search (decided, 2026-12-06)**: R6RS has no procedure to search inside a string (`string-contains` and `string-index` are Guile-only, and unbound in Chez).
   The `strings` exercise is adapted so that text is found by comparing the start of a line with `string=?`, and at positions worked out from `string-length`, rather than by searching.
 
@@ -37,13 +36,6 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Concept Exercise**: *Lasagna* (`lasagna`, existing story, forked from `julia/lasagna`): compute preparation, remaining and total cooking times with simple procedures.
 - **Note**: The stub has only comments, because this concept teaches how to define a procedure; later exercises define every name with an `'implement-me!` placeholder.
 
-### `numbers` ✅
-
-- **Prerequisites**: `basics`
-- **Teaches**: Exact integers and fractions versus inexact decimals, `exact` and `inexact`, `floor`, `ceiling`, `round` and `truncate`, `div` and `mod` (and how they differ from C-like `/` and `%` on negative numbers), `abs`, `min`, `max`, `expt` and `sqrt`.
-- **Concept Exercise**: *Currency Exchange* (`currency-exchange`, existing story, from `julia/currency-exchange`): work out exchanged values, numbers of bills and leftovers.
-- **Note**: The exercise must not need `if` or `cond`, since `conditionals` comes later.
-
 ### `booleans` ✅
 
 - **Prerequisites**: `basics`
@@ -52,9 +44,17 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 
 ### `conditionals` ✅
 
-- **Prerequisites**: `numbers`, `booleans`
+- **Prerequisites**: `booleans`
 - **Teaches**: Numeric comparisons (`=`, `<`, `>`, `<=`, `>=`), `if`, `cond` with `else`, and `when` and `unless`.
 - **Concept Exercise**: *Cars, Assemble!* (`cars-assemble`, existing story, from `julia/cars-assemble`): compute success rates and production by speed band.
+- **Note**: The exercise must not need `exact` or rounding, since `numbers` is not one of its prerequisites.
+
+### `numbers` ✅
+
+- **Prerequisites**: `booleans`
+- **Teaches**: Exact integers and fractions versus inexact decimals, `exact` and `inexact`, `floor`, `ceiling`, `round` and `truncate`, `div` and `mod` (and how they differ from C-like `/` and `%` on negative numbers), `abs`, `min`, `max`, `expt` and `sqrt`.
+- **Concept Exercise**: *Currency Exchange* (`currency-exchange`, existing story, from `julia/currency-exchange`): work out exchanged values, numbers of bills and leftovers.
+- **Note**: The exercise must not need `if` or `cond`, since `conditionals` is not one of its prerequisites.
 
 ### `lists` ✅
 

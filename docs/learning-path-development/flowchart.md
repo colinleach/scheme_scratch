@@ -17,15 +17,14 @@ graph TD
 start(("Start")) --basics--> basics["lasagna"]
 style basics fill:#0f0
 
-basics --numbers--> numbers["currency-exchange"]
-style numbers fill:#0f0
-
 basics --booleans--> booleans["annalyns-infiltration"]
 style booleans fill:#0f0
 
-numbers --conditionals--> conditionals["cars-assemble"]
 booleans --conditionals--> conditionals["cars-assemble"]
 style conditionals fill:#0f0
+
+booleans --numbers--> numbers["currency-exchange"]
+style numbers fill:#0f0
 
 conditionals --lists--> lists["tracks-on-tracks-on-tracks"]
 style lists fill:#0f0
@@ -88,6 +87,7 @@ vectors --sorting--> sorting["ordering-ordeal"]
 association-lists --sorting--> sorting["ordering-ordeal"]
 style sorting fill:#0f0
 
+numbers --bitwise-operations--> bitwise-operations["secrets"]
 conditionals --bitwise-operations--> bitwise-operations["secrets"]
 style bitwise-operations fill:#0f0
 

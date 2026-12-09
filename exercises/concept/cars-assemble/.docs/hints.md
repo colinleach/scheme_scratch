@@ -17,9 +17,6 @@
 ## 3. Calculate the number of working items produced per minute
 
 - There are 60 minutes in an hour, so start from the production rate from task 2.
-- Round the result in the right direction: a car that is only partly finished doesn't count.
-- If the rounded result is inexact, such as `19.0`, it needs converting to an exact integer, as in the [Numbers concept][concept-numbers].
 
 [ref-r6rs-cond]: https://www.r6rs.org/final/html/r6rs/r6rs-Z-H-14.html#node_sec_11.4.5
 [ref-r6rs-arithmetic-operations]: https://www.r6rs.org/final/html/r6rs/r6rs-Z-H-14.html#node_sec_11.7.4.3
-[concept-numbers]: https://exercism.org/tracks/scheme/concepts/numbers

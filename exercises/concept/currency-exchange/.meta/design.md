@@ -20,7 +20,7 @@ Teach the `numbers` concept: how exact and inexact numbers behave in arithmetic,
 - Negative numbers in `div` and `mod`.
 - `abs`, `min`, `max`, `expt` and `sqrt`, which are in `about.md` only.
 - Division by zero, infinities and NaN.
-- Conditionals, booleans and `let`.
+- Conditionals, which come on another branch of the syllabus, booleans and `let`.
 
 ## Concepts
 
@@ -28,7 +28,8 @@ Teach the `numbers` concept: how exact and inexact numbers behave in arithmetic,
 
 ## Prerequisites
 
-- `basics`: defining procedures, and the arithmetic procedures `+`, `-`, `*` and `/`.
+- `booleans`, only to set the syllabus order: no task uses it.
+- `basics`, through `booleans`: defining procedures, and the arithmetic procedures `+`, `-`, `*` and `/`.
 
 ## Notes for maintainers
 

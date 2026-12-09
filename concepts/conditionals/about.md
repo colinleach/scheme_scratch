@@ -13,6 +13,7 @@ The [numeric comparison procedures][ref-r6rs-arithmetic-operations] `=`, `<`, `>
 ```
 
 Like the arithmetic procedures, they are ordinary procedures written in prefix notation, and they take any number of arguments.
+
 With more than two, they check every neighboring pair, so `(< a b c)` means `a` is less than `b`, and `b` is less than `c`.
 This makes a range check short:
 
@@ -108,10 +109,12 @@ Nested `if` expressions become hard to read when there are more than two choices
 ```
 
 Each clause is wrapped in its own parentheses: a test, followed by one or more expressions.
+
 `cond` evaluates the tests in order.
-At the first test that is true, it evaluates that clause's expressions and returns the value of the last one.
-The remaining clauses are ignored.
-An `else` clause at the end catches everything that no earlier test matched.
+
+- At the first test that is true, it evaluates that clause's expressions and returns the value of the last one.
+- The remaining clauses are ignored.
+- An `else` clause at the end catches everything that no earlier test matched.
 
 Because the first match wins, the order of the clauses matters.
 Testing the highest range first lets each test assume that the earlier ones failed:

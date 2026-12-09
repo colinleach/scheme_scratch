@@ -42,12 +42,11 @@ The result can have a fractional part, as here.
 
 ## 3. Calculate the number of working items produced per minute
 
-Define the `working-items-per-minute` procedure, which returns the number of whole working cars produced each minute at the given speed.
-A car that is not finished by the end of the minute doesn't count.
-
-The result must be an exact integer, such as `19`, not an inexact one such as `19.0`.
+Define the `working-items-per-minute` procedure, which returns the average number of working cars produced each minute at the given speed.
 
 ```scheme
 (working-items-per-minute 6)
-; => 19
+; => 19.89
 ```
+
+As in task 2, the result can have a fractional part.
