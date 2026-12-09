@@ -1,7 +1,8 @@
 # About
 
 A *character* is a single letter, digit, punctuation mark, space or other mark in a piece of text.
-A string is a sequence of characters, and `string-ref` returns one of them.
+
+A string is a sequence of characters, and `string-ref` returns one of them, as described in the [Strings concept][concept-strings].
 
 Characters in Guile and Chez Scheme are [Unicode][wiki-unicode].
 They include the letters of every writing system, mathematical signs and emojis, as well as the English letters, digits and punctuation of [ASCII][wiki-ascii].
@@ -41,6 +42,7 @@ So string procedures do not accept characters: `(string-append "a" #\b)` is an e
 ## Comparing characters
 
 `char=?` tests whether characters are the same.
+
 `char<?`, `char>?`, `char<=?` and `char>=?` compare them by their Unicode numbers.
 Like `=`, they take any number of arguments.
 

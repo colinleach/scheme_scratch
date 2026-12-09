@@ -21,6 +21,7 @@ A character is not a string, even a string of length 1, so string procedures do 
 ### Comparing characters
 
 `char=?` tests whether characters are the same.
+
 `char<?`, `char>?`, `char<=?` and `char>=?` compare them by their Unicode numbers.
 For the unaccented letters `a` to `z`, and `A` to `Z`, that is alphabetical order.
 
