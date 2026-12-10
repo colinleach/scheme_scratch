@@ -23,8 +23,8 @@ A hash table needs to know how to compare its keys:
 (make-hashtable equal-hash equal?)  ; keys compared with equal?, for strings and lists
 ```
 
-`equal-hash` turns a key into a number, which the table uses to find the key quickly.
-Two strings with the same characters may be different objects, so string keys need the `equal?` table.
+`equal-hash` turns a key into a number, which the hashtable uses to find the key quickly.
+Two strings with the same characters may be different objects, so string keys need the `equal?` hashtable.
 
 ## Adding, looking up and removing
 
@@ -58,7 +58,7 @@ If the key is not there yet, the procedure is called with the default:
 ## Getting the keys
 
 `hashtable-keys` returns all the keys, in no particular order, as a *vector*.
-Vectors come in a later concept: for now, `vector->list` turns one into a list.
+Vectors will be discussed in a later concept: for now, `vector->list` turns one into a list.
 
 ```scheme
 (vector->list (hashtable-keys ages))  ; => (bo)

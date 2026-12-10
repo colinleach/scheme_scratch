@@ -9,6 +9,7 @@ R6RS calls them *hashtables*, without a space, and its [hashtable procedures][re
 ## Changing values in place
 
 Every data structure so far has been *immutable* in practice: procedures such as `cons`, `map` and `filter` build new lists, and leave the old ones as they were.
+
 A hash table is different.
 It is *mutable*: procedures change the table itself, and every part of the program that uses the table sees the change.
 
@@ -130,14 +131,17 @@ Removing a key that is not there does nothing, and is not an error:
 ## Getting all the keys
 
 `hashtable-keys` returns the keys, and `hashtable-entries` returns two values: the keys, and the values in the same order.
-Both return *vectors*, which come in the [Vectors concept][concept-vectors].
+
+Both procedures return *vectors*, which will be discussed in the [Vectors concept][concept-vectors].
 `vector->list` turns a vector into a list:
 
 ```scheme
 (vector->list (hashtable-keys ages))  ; => (ann cy), in some order
 ```
 
-A hash table keeps its entries in no particular order, and the order differs between Guile and Chez Scheme, and can change as the table grows.
+A hash table keeps its entries in no particular order.
+The order differs between Guile and Chez Scheme, and can change as the table grows.
+
 If the order matters, sort the keys.
 `list-sort`, from the [Sorting concept][concept-sorting], takes a comparison and a list:
 
@@ -190,7 +194,7 @@ Neither shows the entries, so to see them, print the list of keys or entries.
 | a lookup searches the list, so slows as it grows | a lookup takes about the same time at any size |
 | keep their entries in order                | keep no order                                 |
 | print readably                             | print as an opaque object                     |
-| changed by building a new list            | changed in place                              |
+| changed by building a new list             | changed in place                              |
 | quoted literals, such as `'((a . 1))`      | no literal syntax                             |
 
 For a handful of entries, or when you want to keep each version, an alist is simpler.
