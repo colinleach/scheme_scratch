@@ -95,8 +95,13 @@ The three procedures differ only in how they compare keys:
 
 [`eq?`][ref-r6rs-equivalence], from the [Symbols concept][concept-symbols], tests whether two values are the same object.
 That works for symbols, since every symbol with the same name is the same object.
+
 Two strings with the same characters may or may not be the same object, so `assq` may or may not find a string key.
-The first line below gives `("b" . 2)` in a file that Guile has compiled, since Guile merges equal string constants, but `#f` in Chez Scheme.
+The first line below gives:
+
+- `("b" . 2)` in a file that Guile has compiled, since Guile merges equal string constants.
+- `#f` in Chez Scheme.
+
 `assoc` finds the key in both:
 
 ```scheme
@@ -170,7 +175,8 @@ newer                ; => ((apple . 10) (apple . 3) (pear . 5))
 ```
 
 This is a quick way to update an alist, and it keeps the old values for code that still uses the old list.
-But the old entry is still there, so `(map car newer)` lists `apple` twice, and the list keeps growing.
+
+However, the old entry is still there, so `(map car newer)` lists `apple` twice, and the list keeps growing.
 If each key should appear once, replace the entry with `map` instead.
 
 ## Mutation
