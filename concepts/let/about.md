@@ -82,7 +82,7 @@ x  ; => 10
 
 In the inner `let`, `(+ x 1)` uses the outer `x`, because the inner `x` does not exist until its value has been worked out.
 
-Scheme uses *lexical* scope: you can tell which binding a name refers to by reading the code, without running it.
+Scheme uses [*lexical* scope][wiki-lexical]: you can tell which binding a name refers to by reading the code, without running it.
 The binding is the closest one that encloses the name.
 
 A procedure's parameters are local names too, with the procedure's body as their scope.
@@ -196,6 +196,7 @@ Others, such as `letrec`, are described in the [R6RS section on binding construc
 [web-tspl-let-intro]: https://www.scheme.com/tspl4/start.html#./start:h4
 [web-tspl-local-binding]: https://www.scheme.com/tspl4/binding.html#./binding:h4
 [wiki-scope]: https://en.wikipedia.org/wiki/Scope_(computer_science)
+[wiki-lexical]: https://en.wikipedia.org/wiki/Scope_(computer_programming)#Lexical_scope
 [concept-tail-recursion]: https://exercism.org/tracks/scheme/concepts/tail-recursion
 [concept-multiple-values]: https://exercism.org/tracks/scheme/concepts/multiple-values
 [concept-string-ports]: https://exercism.org/tracks/scheme/concepts/string-ports
