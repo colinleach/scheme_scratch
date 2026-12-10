@@ -104,7 +104,7 @@ a  ; => #(9 2)
 ```
 
 A vector's length never changes.
-To add or remove elements, make a new vector.
+To add or remove elements, make a new vector (as shown below).
 
 ## Vectors and lists
 
