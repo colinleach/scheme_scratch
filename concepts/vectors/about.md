@@ -17,7 +17,7 @@ Use a vector when you need to reach values by their position, or change them in 
 
 ## Making a vector
 
-A vector literal is written like a list, with `#` in front.
+A vector literal is written like a list, except with `#` in front.
 Like a list literal, it must be quoted:
 
 ```scheme
@@ -37,7 +37,7 @@ Guile accepts an unquoted `#(1 2 3)`, but Chez Scheme rejects it with "invalid s
 (make-vector 3 'x)    ; => #(x x x)
 ```
 
-Without the second argument, the elements are unspecified: Guile fills the vector with an unspecified value, and Chez Scheme with `0`.
+Without the second argument to `make-vector`, the elements are unspecified: Guile fills the vector with an unspecified value, and Chez Scheme with `0`.
 So give a second argument unless you are about to set every element.
 
 `vector?` tests for a vector:
@@ -50,7 +50,8 @@ So give a second argument unless you are about to set every element.
 ## Reading a vector
 
 `vector-length` returns the number of elements, and `vector-ref` returns the element at an index.
-Indexes start at 0, as with strings, so the last index is one less than the length:
+
+Indexing starts at 0, as with strings, so the last index is one less than the length:
 
 ```scheme
 (define colors '#(red green blue))
@@ -85,8 +86,12 @@ v  ; => #(0 0 0)
 ```
 
 A vector made by a quoted literal is a constant, and R6RS says it must not be changed.
-If you change one anyway, Guile reports an error in a file it has compiled, as it compiles your solution for the tests: `vector-set!` fails with "expecting mutable vector".
-Chez Scheme does not report an error.
+
+If you change one anyway:
+
+- Guile reports an error in a file it has compiled, as it compiles your solution for the tests: `vector-set!` fails with "expecting mutable vector".
+- Chez Scheme does not report an error.
+
 Make a vector you intend to change with `vector` or `make-vector`, or copy it with `vector->list` and `list->vector`.
 
 Since a vector is changed in place, two names for the same vector see the same changes:
@@ -116,6 +121,22 @@ This gives vectors all the list procedures, at the cost of a copy:
 (apply + (vector->list '#(1 2 3)))                 ; => 6
 (list->vector (reverse (vector->list '#(1 2 3))))  ; => #(3 2 1)
 ```
+
+It is also the simplest way to add or remove elements:
+
+```scheme
+(define letters '#(a b c))
+
+(list->vector (append (vector->list letters) '(d)))
+; => #(a b c d)
+
+(list->vector (filter (lambda (x) (not (eq? x 'b))) (vector->list letters)))
+; => #(a c)
+
+letters  ; => #(a b c), unchanged
+```
+
+Each change copies every element, so if you add or remove elements often, use a list instead.
 
 ## Higher-order procedures
 
