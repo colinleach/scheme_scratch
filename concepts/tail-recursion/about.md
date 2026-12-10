@@ -195,10 +195,10 @@ R6RS also has [`do`][ref-r6rs-do], a loop that looks more like the `for` loops o
 ; => 10, which is 0 + 1 + 2 + 3 + 4
 ```
 
-Each variable has a name, a starting value, and an expression for its next value.
-Then comes a test, and the result to return once the test is true.
-After that, an optional body runs on each round, for effects such as printing.
-All the next values are worked out before any variable changes, as in `let`.
+- Each variable has a name, a starting value, and an expression for its next value.
+- Then comes a test, and the result to return once the test is true.
+- After that, an optional body runs on each round, for effects such as printing.
+- All the next values are worked out before any variable changes, as in `let`.
 
 `do` is the same as a named `let` with a tail call, written differently.
 Many Scheme programmers prefer named `let`, which is more flexible: it can stop early, or loop with different arguments in different branches.
