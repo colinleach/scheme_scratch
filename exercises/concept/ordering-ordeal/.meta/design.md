@@ -25,7 +25,7 @@ Teach the `sorting` concept: R6RS `list-sort`, `vector-sort` and `vector-sort!`,
 
 ## Prerequisites
 
-- `higher-order-functions`: `lambda`, `filter` and `map`.
+- `higher-order-procedures`: `lambda`, `filter` and `map`.
 - `vectors`: the vector of task 2, and the `!` convention.
 - `association-lists`: pairs, for the orders of tasks 3 and 4.
 

@@ -1,8 +1,8 @@
 # Introduction
 
-## Higher-Order Functions
+## Higher-Order Procedures
 
-A *higher-order* procedure takes a procedure as an argument, or returns one.
+A *higher-order* procedure, often called a *higher-order function* in other languages, takes a procedure as an argument, or returns one.
 Scheme has several built in, which do the common jobs of working through a list.
 With them, many jobs on a list become a single call.
 

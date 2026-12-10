@@ -1,3 +1,3 @@
 # Introduction
 
-%{concept:higher-order-functions}
+%{concept:higher-order-procedures}

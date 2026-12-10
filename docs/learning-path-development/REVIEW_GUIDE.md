@@ -22,19 +22,19 @@ Every exercise has the status `wip` in `config.json`, and `status.concept_exerci
 | 9  | `chars`                  | `squeaky-clean`              | strings, recursion                              | Julia                              |
 | 10 | `let`                    | `marios-marvellous-lasagna`  | numbers                                         | Elm                                |
 | 11 | `lambda`                 | `coordinate-transformation`  | let, lists                                      | Clojure                            |
-| 12 | `higher-order-functions` | `cheese-club`                | lambda                                          | Julia                              |
+| 12 | `higher-order-procedures` | `cheese-club`                | lambda                                          | Julia                              |
 | 13 | `tail-recursion`         | `pipers-pie`                 | recursion, let                                  | Elm                                |
-| 14 | `association-lists`      | `inventory-management`       | symbols, higher-order-functions                 | Julia                              |
+| 14 | `association-lists`      | `inventory-management`       | symbols, higher-order-procedures                 | Julia                              |
 | 15 | `hash-tables`            | `high-scores`                | association-lists                               | Common Lisp                        |
-| 16 | `vectors`                | `elyses-enchantments`        | lists, tail-recursion, higher-order-functions   | Julia                              |
+| 16 | `vectors`                | `elyses-enchantments`        | lists, tail-recursion, higher-order-procedures   | Julia                              |
 | 17 | `equality`               | `key-comparison`             | chars, symbols, vectors                         | Common Lisp                        |
 | 18 | `records`                | `bandwagoner`                | symbols, conditionals                           | F#                                 |
 | 19 | `errors`                 | `factory-sensors`            | records, let                                    | Julia                              |
-| 20 | `rational-numbers`       | `problematic-probabilities`  | numbers, higher-order-functions                 | Julia                              |
-| 21 | `sorting`                | `ordering-ordeal`            | higher-order-functions, vectors, association-lists | Julia                           |
+| 20 | `rational-numbers`       | `problematic-probabilities`  | numbers, higher-order-procedures                 | Julia                              |
+| 21 | `sorting`                | `ordering-ordeal`            | higher-order-procedures, vectors, association-lists | Julia                           |
 | 22 | `bitwise-operations`     | `secrets`                    | numbers, conditionals                           | Julia                              |
 | 23 | `multiple-values`        | none: docs only              | (let, lambda)                                   |                                    |
-| 24 | `string-ports`           | `reporting-for-duty`         | strings, higher-order-functions                 | Common Lisp                        |
+| 24 | `string-ports`           | `reporting-for-duty`         | strings, higher-order-procedures                 | Common Lisp                        |
 | 25 | `quasiquote`             | none: docs only              | (symbols, lists)                                |                                    |
 | 26 | `macros`                 | `signal-stencils`            | lambda                                          | Factor                             |
 

@@ -205,7 +205,7 @@ New tasks, added so that the exercise practises something from the concept's **T
 ### E4. Prerequisites added beyond the roadmap's first plan
 
 - `factory-sensors` (errors) needs `let`, for `machine-monitor`.
-- `elyses-enchantments` (vectors) needs `higher-order-functions` (Maintainer).
+- `elyses-enchantments` (vectors) needs `higher-order-procedures` (Maintainer).
 - `ordering-ordeal` (sorting) needs `vectors` and `association-lists` (Maintainer).
 - **Decided by**: Proposed, except where marked.
 

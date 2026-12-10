@@ -26,7 +26,7 @@ Teach the `equality` concept: choosing between `eq?`, `eqv?` and `equal?`, and t
 
 - `chars`: characters, and through it `strings`.
 - `symbols`: symbols, and `eq?` on symbols.
-- `vectors`: vectors and `vector->list`, and through it `higher-order-functions` for `for-all`.
+- `vectors`: vectors and `vector->list`, and through it `higher-order-procedures` for `for-all`.
 
 ## Notes for maintainers
 

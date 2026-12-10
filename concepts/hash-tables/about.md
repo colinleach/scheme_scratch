@@ -110,7 +110,7 @@ This is the natural way to count things:
 (hashtable-ref (count-words '(a b a c a)) 'a 0)  ; => 3
 ```
 
-`for-each`, from the [Higher-Order Functions concept][concept-higher-order-functions], is like `map`, but calls the procedure only for its effect, and does not build a list of results.
+`for-each`, from the [Higher-Order Procedures concept][concept-higher-order-procedures], is like `map`, but calls the procedure only for its effect, and does not build a list of results.
 That suits procedures that end in `!`.
 A body can hold several expressions, as here, where the last one returns the table.
 
@@ -215,7 +215,7 @@ This track uses the R6RS procedures, which work in both.
 [web-tspl-hashtables]: https://www.scheme.com/tspl4/objects.html#./objects:h13
 [wiki-hash-table]: https://en.wikipedia.org/wiki/Hash_table
 [wiki-hash-function]: https://en.wikipedia.org/wiki/Hash_function
-[concept-higher-order-functions]: https://exercism.org/tracks/scheme/concepts/higher-order-functions
+[concept-higher-order-procedures]: https://exercism.org/tracks/scheme/concepts/higher-order-procedures
 [concept-vectors]: https://exercism.org/tracks/scheme/concepts/vectors
 [concept-multiple-values]: https://exercism.org/tracks/scheme/concepts/multiple-values
 [concept-sorting]: https://exercism.org/tracks/scheme/concepts/sorting

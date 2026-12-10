@@ -29,7 +29,7 @@ Teach the `vectors` concept: making vectors, reading and changing their elements
 
 - `lists`: lists, and through it `conditionals`.
 - `tail-recursion`: named `let`, for task 6.
-- `higher-order-functions`: `lambda` for `vector-map` in task 4, and `apply` or `fold-left` for task 7.
+- `higher-order-procedures`: `lambda` for `vector-map` in task 4, and `apply` or `fold-left` for task 7.
 
 ## Notes for maintainers
 

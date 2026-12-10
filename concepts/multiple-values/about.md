@@ -105,7 +105,7 @@ Passing `list` as the consumer is a quick way to see every value a procedure ret
 ## Built-in procedures that return several values
 
 R6RS has a few.
-`partition` comes from the [Higher-Order Functions concept][concept-higher-order-functions], and `hashtable-entries` from the [Hash Tables concept][concept-hash-tables].
+`partition` comes from the [Higher-Order Procedures concept][concept-higher-order-procedures], and `hashtable-entries` from the [Hash Tables concept][concept-hash-tables].
 
 | Procedure            | Returns                                                  | Example                        |
 | -------------------- | -------------------------------------------------------- | ------------------------------ |
@@ -143,7 +143,7 @@ But values cannot be stored, put in a list, or passed on as one argument.
 When the results need to be kept together, as in a table of results, return a list or a record, from the [Records concept][concept-records].
 
 To turn values into a list, use `list` as the consumer of `call-with-values`.
-To turn a list into values, use `apply`, from the [Higher-Order Functions concept][concept-higher-order-functions], with `values`:
+To turn a list into values, use `apply`, from the [Higher-Order Procedures concept][concept-higher-order-procedures], with `values`:
 
 ```scheme
 (call-with-values (lambda () (apply values '(1 2 3))) list)  ; => (1 2 3)
@@ -208,7 +208,7 @@ Guile needs `(use-modules (srfi srfi-8))` before it, and Chez Scheme does not ha
 [web-tspl-values]: https://www.scheme.com/tspl4/control.html#./control:h8
 [web-srfi-8]: https://srfi.schemers.org/srfi-8/srfi-8.html
 [concept-lambda]: https://exercism.org/tracks/scheme/concepts/lambda
-[concept-higher-order-functions]: https://exercism.org/tracks/scheme/concepts/higher-order-functions
+[concept-higher-order-procedures]: https://exercism.org/tracks/scheme/concepts/higher-order-procedures
 [concept-hash-tables]: https://exercism.org/tracks/scheme/concepts/hash-tables
 [concept-numbers]: https://exercism.org/tracks/scheme/concepts/numbers
 [concept-records]: https://exercism.org/tracks/scheme/concepts/records

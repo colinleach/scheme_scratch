@@ -120,7 +120,7 @@ R6RS also has `assp`, which takes a predicate instead of a key:
 
 ## Changing an alist
 
-An alist is an ordinary list, so the procedures of the [Higher-Order Functions concept][concept-higher-order-functions] can make a changed copy of it.
+An alist is an ordinary list, so the procedures of the [Higher-Order Procedures concept][concept-higher-order-procedures] can make a changed copy of it.
 The original alist stays as it was.
 
 To add an entry, `cons` it on the front:
@@ -208,5 +208,5 @@ For thousands of entries that are looked up often, a hash table, from the [Hash 
 [wiki-alist]: https://en.wikipedia.org/wiki/Association_list
 [concept-lists]: https://exercism.org/tracks/scheme/concepts/lists
 [concept-symbols]: https://exercism.org/tracks/scheme/concepts/symbols
-[concept-higher-order-functions]: https://exercism.org/tracks/scheme/concepts/higher-order-functions
+[concept-higher-order-procedures]: https://exercism.org/tracks/scheme/concepts/higher-order-procedures
 [concept-hash-tables]: https://exercism.org/tracks/scheme/concepts/hash-tables

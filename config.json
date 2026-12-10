@@ -173,7 +173,7 @@
         "name": "Cheese Club",
         "uuid": "87d5d6df-7a3d-43ad-a16a-3e21d8b0349d",
         "concepts": [
-          "higher-order-functions"
+          "higher-order-procedures"
         ],
         "prerequisites": [
           "lambda"
@@ -202,7 +202,7 @@
         ],
         "prerequisites": [
           "symbols",
-          "higher-order-functions"
+          "higher-order-procedures"
         ],
         "status": "wip"
       },
@@ -228,7 +228,7 @@
         "prerequisites": [
           "lists",
           "tail-recursion",
-          "higher-order-functions"
+          "higher-order-procedures"
         ],
         "status": "wip"
       },
@@ -281,7 +281,7 @@
         ],
         "prerequisites": [
           "numbers",
-          "higher-order-functions"
+          "higher-order-procedures"
         ],
         "status": "wip"
       },
@@ -293,7 +293,7 @@
           "sorting"
         ],
         "prerequisites": [
-          "higher-order-functions",
+          "higher-order-procedures",
           "vectors",
           "association-lists"
         ],
@@ -321,7 +321,7 @@
         ],
         "prerequisites": [
           "strings",
-          "higher-order-functions"
+          "higher-order-procedures"
         ],
         "status": "wip"
       },
@@ -1169,8 +1169,8 @@
     },
     {
       "uuid": "eae1b3da-e565-45b4-a410-29c63308ad50",
-      "slug": "higher-order-functions",
-      "name": "Higher-Order Functions"
+      "slug": "higher-order-procedures",
+      "name": "Higher-Order Procedures"
     },
     {
       "uuid": "e0ceac11-142a-433b-b791-233a2bbdb17a",

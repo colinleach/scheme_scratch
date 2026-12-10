@@ -27,7 +27,7 @@ Teach the `hash-tables` concept: making R6RS hash tables, and changing them in p
 
 ## Prerequisites
 
-- `association-lists`: mapping keys to values, and through it `strings`, `lambda` and `higher-order-functions`.
+- `association-lists`: mapping keys to values, and through it `strings`, `lambda` and `higher-order-procedures`.
 
 ## Notes for maintainers
 

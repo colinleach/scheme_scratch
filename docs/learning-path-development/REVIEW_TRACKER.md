@@ -38,7 +38,7 @@ The columns:
 | 9  | `chars`                  | `squeaky-clean`              | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Finding 26 fixed; exercise had no findings |
 | 10 | `let`                    | `marios-marvellous-lasagna`  | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 27–29 fixed; tests can't check which form is used |
 | 11 | `lambda`                 | `coordinate-transformation`  | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 30–33 fixed |
-| 12 | `higher-order-functions` | `cheese-club`                | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 34–39 fixed |
+| 12 | `higher-order-procedures` | `cheese-club`                | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 34–39 fixed |
 | 13 | `tail-recursion`         | `pipers-pie`                 | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 40–42 fixed; tests can't check tail recursion |
 | 14 | `association-lists`      | `inventory-management`       | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 43–46 fixed |
 | 15 | `hash-tables`            | `high-scores`                | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 47–50 fixed |
@@ -157,18 +157,18 @@ Record one finding per row, numbered in order.
 | 31 | `exercises/concept/coordinate-transformation/.docs/hints.md:7` | gap | Suggested `cadr`, which the Lists concept's `introduction.md` doesn't teach (only its `about.md`). | AI review | fixed | Now `car` of the `cdr`, with `cadr` as a shortcut from the linked Lists concept; `design.md:27` adjusted |
 | 32 | `exercises/concept/coordinate-transformation/test.scm:56` | gap | No test of the lower edge, 0, so `(< 0 new-x)` passed. | AI review | fixed | Added a move to the left edge |
 | 33 | `exercises/concept/coordinate-transformation/test.scm:62` | taste | Called y below 0 "the bottom" and y past the height "the top", the wrong way round for a web page. | AI review | fixed | Now "below 0 along y" and "past the height along y" |
-| 34 | `concepts/higher-order-functions/introduction.md:5` | gap | Referred to "the recursion you have written for lists", but `recursion` isn't up this concept's prerequisite chain. | AI review | fixed | Now "many jobs on a list become a single call" |
-| 35 | `concepts/higher-order-functions/introduction.md:13` | gap | Used symbols, `(a b c)`, which aren't up the prerequisite chain. | AI review | fixed | Now numbers, `(map car '((1 2) (3 4) (5 6)))`; same in `about.md:37` |
-| 36 | `concepts/higher-order-functions/about.md:7` | gap | Assumed recursion was learned in "earlier concepts", and didn't link the Recursion concept (also at `:249`). | AI review | fixed | Both now link the Recursion concept |
-| 37 | `concepts/higher-order-functions/about.md:114` | taste | Explained `let-values` without linking the Multiple Values concept. | AI review | fixed | Linked |
-| 38 | `concepts/higher-order-functions/about.md:201` | taste | "Many other tracks call these `reduce`, `foldl` and `foldr`" didn't name the languages. | AI review | fixed | Now names Python, JavaScript, Haskell and Elm |
+| 34 | `concepts/higher-order-procedures/introduction.md:5` | gap | Referred to "the recursion you have written for lists", but `recursion` isn't up this concept's prerequisite chain. | AI review | fixed | Now "many jobs on a list become a single call" |
+| 35 | `concepts/higher-order-procedures/introduction.md:13` | gap | Used symbols, `(a b c)`, which aren't up the prerequisite chain. | AI review | fixed | Now numbers, `(map car '((1 2) (3 4) (5 6)))`; same in `about.md:37` |
+| 36 | `concepts/higher-order-procedures/about.md:7` | gap | Assumed recursion was learned in "earlier concepts", and didn't link the Recursion concept (also at `:249`). | AI review | fixed | Both now link the Recursion concept |
+| 37 | `concepts/higher-order-procedures/about.md:114` | taste | Explained `let-values` without linking the Multiple Values concept. | AI review | fixed | Linked |
+| 38 | `concepts/higher-order-procedures/about.md:201` | taste | "Many other tracks call these `reduce`, `foldl` and `foldr`" didn't name the languages. | AI review | fixed | Now names Python, JavaScript, Haskell and Elm |
 | 39 | `exercises/concept/cheese-club/.meta/design.md:27` | taste | Said the Lists concept teaches `cadr`, which only its `about.md` does (as in finding 31). | AI review | fixed | Now "`car` and `cdr`, or `cadr` from its `about.md`" |
 | 40 | `exercises/concept/pipers-pie/.docs/hints.md:27` | taste | Mentioned the Numbers concept without a link. | AI review | fixed | Linked |
 | 41 | `exercises/concept/pipers-pie/.meta/design.md:38` | correction | Said `(double-factorial 30)` needs an integer larger than 64 bits; 42849873690624000 fits. | AI review | fixed | Now names only `(factorial 25)` |
 | 42 | `exercises/concept/pipers-pie/.docs/hints.md:14` | gap | A `factorial` loop that stops at 1 never ends for 0, so the tests hang instead of failing; the hints warned only for task 2. | AI review | fixed | Task 1's hints now say to stop for 0 too |
 | 43 | `concepts/association-lists/about.md:98` | correction | Said `assq` can't find a string key; in a file Guile has compiled, equal string constants are merged, so `(assq "b" '(("a" . 1) ("b" . 2)))` gives `("b" . 2)`. | AI review | fixed | Now "may or may not", with both results shown |
 | 44 | `concepts/association-lists/about.md:180` | correction | Said Chez Scheme provides `set-car!` after `(import (rnrs))`; in an R6RS program it is unbound without `(rnrs mutable-pairs)`. | AI review | fixed | Now distinguishes the REPL and scripts from R6RS programs |
-| 45 | `exercises/concept/inventory-management/.meta/exemplar.scm:27` | taste | `remove-item` used `remp`, which only the Higher-Order Functions concept's `about.md` teaches, while the introduction and hints point to `filter`. | AI review | fixed | Now `filter` with `not` |
+| 45 | `exercises/concept/inventory-management/.meta/exemplar.scm:27` | taste | `remove-item` used `remp`, which only the Higher-Order Procedures concept's `about.md` teaches, while the introduction and hints point to `filter`. | AI review | fixed | Now `filter` with `not` |
 | 46 | `concepts/association-lists/introduction.md:38` | gap | Mentioned characters, which aren't up the prerequisite chain. | AI review | fixed | Now "compares numbers by value" |
 | 47 | `exercises/concept/high-scores/test.scm:26` | correction | Task 1's tests called `hashtable-size` and `hashtable-set!` on the stub's `'implement-me!`; Guile's message-less condition crashed `test-util.ss`, and `--docker` wrote no results. | AI review | fixed | New `if-table` helper passes a non-table through, so the stub fails cleanly; the harness issue is noted under Track-wide items |
 | 48 | `concepts/hash-tables/introduction.md:22` | gap | Mentioned characters, which aren't up the prerequisite chain. | AI review | fixed | Now "for numbers" |
@@ -176,7 +176,7 @@ Record one finding per row, numbered in order.
 | 50 | `concepts/hash-tables/about.md:142` | taste | Used `list-sort` without linking the Sorting concept. | AI review | fixed | Linked |
 | 51 | `concepts/vectors/about.md:88` | correction | Said neither Guile nor Chez Scheme reports an error for changing a quoted vector literal; in a file Guile has compiled, `vector-set!` fails with "expecting mutable vector". | AI review | fixed | Corrected; `introduction.md:54` now says Guile reports an error |
 | 52 | `concepts/vectors/introduction.md:22` | gap | Used symbols (`'x`, `'#(red green blue)`), which aren't up the prerequisite chain. | AI review | fixed | Now numbers and strings |
-| 53 | `exercises/concept/elyses-enchantments/.docs/hints.md:39` | taste | Mentioned the Higher-Order Functions concept without a link. | AI review | fixed | Linked |
+| 53 | `exercises/concept/elyses-enchantments/.docs/hints.md:39` | taste | Mentioned the Higher-Order Procedures concept without a link. | AI review | fixed | Linked |
 | 54 | `exercises/concept/elyses-enchantments/test.scm:36` | gap | "2. exchange a card for the same card" passed against the stub, and tested nothing new. | AI review | fixed | Now "2. exchange the only card"; the two unavoidable stub-passing tests are listed in `REVIEW_GUIDE.md` |
 | 55 | `concepts/vectors/about.md:134` | taste | Introduced `vector-sort` without linking the Sorting concept. | AI review | fixed | Linked |
 | 56 | `concepts/equality/about.md:37` | correction | Said `eq?` gives `#f` for large integers and inexact numbers, and `(eq? "" "")` is `#f` in Guile; in a file Guile has compiled, all three are `#t`, since Guile merges equal constants. | AI review | fixed | Now says the answer varies, even within Guile, and shows `#f or #t` |
@@ -201,5 +201,5 @@ These were noticed while writing, and are not yet resolved:
 | -- | -------------------------------- | ---- | ----------------------------------------------------------------------------------------------- | ------ |
 | K1 | `concepts/strings/about.md`      | gap  | "A later concept shows how to process a string one character at a time" doesn't say which.     | fixed  |
 | K2 | `concepts/let/about.md`          | gap  | Points to R6RS for `let-values`, which now has its own concept, `multiple-values`.             | fixed  |
-| K3 | `concepts/hash-tables/about.md`  | gap  | Says `let-values` is described in the Higher-Order Functions concept; `multiple-values` covers it fully. | fixed |
+| K3 | `concepts/hash-tables/about.md`  | gap  | Says `let-values` is described in the Higher-Order Procedures concept; `multiple-values` covers it fully. | fixed |
 | K4 | `bin/verify-exercises-chez`      | gap  | A full run stops at the practice exercise `house`, whose example has an unquoted vector literal; this predates the fork. | won't fix: the track is Guile-first, and Chez Scheme is supported only where possible |

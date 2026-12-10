@@ -2,7 +2,7 @@
 
 ## Goal
 
-Teach the `higher-order-functions` concept: the built-in procedures that take a procedure and work through a list.
+Teach the `higher-order-procedures` concept: the built-in procedures that take a procedure and work through a list.
 
 ## Learning objectives
 
@@ -20,7 +20,7 @@ Teach the `higher-order-functions` concept: the built-in procedures that take a 
 
 ## Concepts
 
-- `higher-order-functions`: `map`, `filter`, `for-all`, `fold-left` and `apply`.
+- `higher-order-procedures`: `map`, `filter`, `for-all`, `fold-left` and `apply`.
 
 ## Prerequisites
 

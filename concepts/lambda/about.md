@@ -2,6 +2,7 @@
 
 In Scheme, procedures are values, just like numbers and lists.
 They can be given names, stored in lists, passed to other procedures and returned from them.
+
 [`lambda`][ref-r6rs-lambda] makes a procedure without giving it a name, which is called an [anonymous function][wiki-anonymous-function].
 
 ## `lambda`
@@ -26,6 +27,8 @@ Its body can start with internal definitions, and can hold several expressions.
 The value of the last one is returned.
 
 The name comes from the [lambda calculus][wiki-lambda-calculus], a mathematical model of computation that Lisp, and so Scheme, grew out of.
+
+You may notice that Scheme, Racket, Clojure and Common Lisp all have the Greek letter λ (lambda) in their track logo.
 
 ## Procedures are values
 
@@ -86,7 +89,7 @@ A parameter can be a procedure, which the body calls:
 
 A procedure that takes or returns another procedure is called a *higher-order* procedure.
 `lambda` is handy for the argument, when the procedure is short and needed only once.
-Scheme has many built-in higher-order procedures, which come in the [Higher-Order Functions concept][concept-higher-order-functions].
+Scheme has many built-in higher-order procedures, which come in the [Higher-Order Procedures concept][concept-higher-order-procedures].
 
 ## Returning procedures
 
@@ -227,6 +230,6 @@ This is how procedures such as `+` and `list` take any number of arguments.
 [wiki-lambda-calculus]: https://en.wikipedia.org/wiki/Lambda_calculus
 [wiki-composition]: https://en.wikipedia.org/wiki/Function_composition_(computer_science)
 [wiki-closure]: https://en.wikipedia.org/wiki/Closure_(computer_programming)
-[concept-higher-order-functions]: https://exercism.org/tracks/scheme/concepts/higher-order-functions
+[concept-higher-order-procedures]: https://exercism.org/tracks/scheme/concepts/higher-order-procedures
 [concept-let]: https://exercism.org/tracks/scheme/concepts/let
 [concept-lists]: https://exercism.org/tracks/scheme/concepts/lists

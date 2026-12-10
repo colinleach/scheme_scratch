@@ -1,6 +1,6 @@
 # About
 
-A [*higher-order*][wiki-higher-order] procedure takes a procedure as an argument, or returns one.
+A [*higher-order*][wiki-higher-order] procedure, often called a *higher-order function* in other languages, takes a procedure as an argument, or returns one.
 The [Lambda concept][concept-lambda] showed how to write your own.
 Scheme also has many built in, which handle the common ways of working through a list.
 
@@ -134,6 +134,7 @@ So `find` cannot tell you whether a list contains `#f` itself.
 ```
 
 Both stop as soon as they know the answer, like `and` and `or`.
+
 For an empty list, `for-all` returns `#t`, since no element fails, and `exists` returns `#f`, since no element passes.
 
 Strictly, `exists` returns the first true value the predicate returns, and `for-all` returns the last one, so they do not always return `#t`:
@@ -199,6 +200,7 @@ The direction matters when the procedure is not symmetrical:
 `fold-left` is the natural fold for totals and counts.
 
 Other languages call them `reduce` (Python's `functools.reduce`, and JavaScript's `reduce` and `reduceRight`) or `foldl` and `foldr` (Haskell and Elm).
+
 Guile also has `fold` and `reduce` from [SRFI-1][ref-guile-srfi-1-fold], after `(use-modules (srfi srfi-1))`.
 They take their arguments in a different order, and they are not part of R6RS, so Chez Scheme does not have them.
 
@@ -246,6 +248,7 @@ This adds up the columns of a list of rows:
 - To combine all the elements into one value: `fold-left` or `fold-right`, or `apply` when the procedure takes any number of arguments, as `+` and `max` do.
 
 These combine well, so a calculation often reads as a pipeline: filter the list, map over the result, then fold or apply.
+
 Explicit recursion, from the [Recursion concept][concept-recursion], is still the right tool when none of these fit, for example when you need to stop early with a result built so far.
 
 ## Further reading

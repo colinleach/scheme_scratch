@@ -119,7 +119,7 @@ This gives vectors all the list procedures, at the cost of a copy:
 
 ## Higher-order procedures
 
-`vector-map` and `vector-for-each` work like `map` and `for-each`, from the [Higher-Order Functions concept][concept-higher-order-functions]:
+`vector-map` and `vector-for-each` work like `map` and `for-each`, from the [Higher-Order Procedures concept][concept-higher-order-procedures]:
 
 ```scheme
 (vector-map (lambda (x) (* x x)) '#(1 2 3))  ; => #(1 4 9)
@@ -187,6 +187,6 @@ R6RS has bytevectors too, in a separate library.
 [ref-guile-vectors]: https://www.gnu.org/software/guile/manual/html_node/Vectors.html
 [web-tspl-vectors]: https://www.scheme.com/tspl4/objects.html#./objects:h9
 [wiki-array]: https://en.wikipedia.org/wiki/Array_(data_structure)
-[concept-higher-order-functions]: https://exercism.org/tracks/scheme/concepts/higher-order-functions
+[concept-higher-order-procedures]: https://exercism.org/tracks/scheme/concepts/higher-order-procedures
 [concept-tail-recursion]: https://exercism.org/tracks/scheme/concepts/tail-recursion
 [concept-sorting]: https://exercism.org/tracks/scheme/concepts/sorting

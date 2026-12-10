@@ -103,7 +103,7 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Concept Exercise**: *Coordinate Transformation* (`coordinate-transformation`, existing story, from `clojure/coordinate-transformation`): build, compose and bound transformation procedures.
 - **Note**: Clojure's task 4 memoizes a transformation, which needs mutation, so it is replaced by `bounded-transform`, which keeps points on a canvas.
 
-### `higher-order-functions` ✅
+### `higher-order-procedures` ✅
 
 - **Prerequisites**: `lambda`
 - **Teaches**: `map`, `for-each`, `filter`, `partition`, `find`, `for-all` and `exists`, `fold-left` and `fold-right`, and `apply`.
@@ -120,7 +120,7 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 
 ### `association-lists` ✅
 
-- **Prerequisites**: `symbols`, `higher-order-functions`
+- **Prerequisites**: `symbols`, `higher-order-procedures`
 - **Teaches**: Dotted pairs, association lists, `assq`, `assv` and `assoc`, and updating by building a new list.
 - **Concept Exercise**: *Inventory Management* (`inventory-management`, existing story, from `julia/inventory-management`): count, update and remove items in an inventory held as an alist.
 - **Note**: Items are symbols, so `assq` is the natural lookup. Julia's task 5 sorts the items, but sorting isn't taught yet, so the tests accept entries in any order.
@@ -135,10 +135,10 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 
 ### `vectors` ✅
 
-- **Prerequisites**: `lists`, `tail-recursion`, `higher-order-functions`
+- **Prerequisites**: `lists`, `tail-recursion`, `higher-order-procedures`
 - **Teaches**: Vector literals, `make-vector`, `vector-ref`, `vector-set!`, `vector-length`, `vector->list` and `list->vector`, `vector-map` and `vector-for-each`.
 - **Concept Exercise**: *Elyse's Enchantments* (`elyses-enchantments`, existing story, from `julia/elyses-enchantments`; the R version has the same tasks): manage a stack of cards, with seven tasks: `get-card`, `set-card!`, `make-stack`, `enchant`, `swap-top-and-bottom!`, `find-card` and `stack-total`.
-- **Note**: Julia's tasks mostly insert and remove cards, but R6RS vectors have a fixed length, so the user chose on 2026-12-07 to keep the story and tasks 1 and 2, and replace the rest with tasks that suit vectors (`vector-length`, `make-vector`, `vector-map`, swapping with `vector-set!`, converting to a list). `higher-order-functions` is a prerequisite because `vector-map` and `vector-for-each` take procedures.
+- **Note**: Julia's tasks mostly insert and remove cards, but R6RS vectors have a fixed length, so the user chose on 2026-12-07 to keep the story and tasks 1 and 2, and replace the rest with tasks that suit vectors (`vector-length`, `make-vector`, `vector-map`, swapping with `vector-set!`, converting to a list). `higher-order-procedures` is a prerequisite because `vector-map` and `vector-for-each` take procedures.
 
 ### `equality` ✅
 
@@ -164,14 +164,14 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 
 ### `rational-numbers` ✅
 
-- **Prerequisites**: `numbers`, `higher-order-functions`
+- **Prerequisites**: `numbers`, `higher-order-procedures`
 - **Teaches**: Exact fractions as Scheme's default, `numerator` and `denominator`, `exact` and `inexact` on fractions, and `rationalize`.
 - **Concept Exercise**: *Problematic Probabilities* (`problematic-probabilities`, existing story, from `julia/problematic-probabilities`).
 - **Note**: Julia's `rationalize` task is renamed `success-ratios`, since `rationalize` is an R6RS procedure; a new task 5, `simplest-ratio`, practises `rationalize`.
 
 ### `sorting` ✅
 
-- **Prerequisites**: `higher-order-functions`, `vectors`, `association-lists`
+- **Prerequisites**: `higher-order-procedures`, `vectors`, `association-lists`
 - **Teaches**: `list-sort` and `vector-sort` from R6RS, with custom comparison procedures.
 - **Concept Exercise**: *Ordering Ordeal* (`ordering-ordeal`, existing story, from `julia/ordering-ordeal`).
 - **Decision**: the user chose to adapt the story to Scheme rather than follow Julia's sort permutations (`sortperm`), which R6RS lacks: the tasks sort quantities with `list-sort`, a vector in place with `vector-sort!`, and `(customer . quantity)` orders with a custom comparison. `vectors` and `association-lists` (for pairs) were added as prerequisites.
@@ -192,7 +192,7 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 
 ### `string-ports` ✅
 
-- **Prerequisites**: `strings`, `higher-order-functions`
+- **Prerequisites**: `strings`, `higher-order-procedures`
 - **Teaches**: output to a port with `display`, `write` and `newline`; string output ports with `call-with-string-output-port` and `open-string-output-port`; string input ports with `open-string-input-port` and `read`; and the difference between `display` and `write`.
 - **Concept Exercise**: *Reporting for Duty* (`reporting-for-duty`, existing story, from `common-lisp/reporting-for-duty`): build report lines as strings, write them to a port passed as an argument, and write them in a form that `read` can read back; a new task 4 reads such a report back with `read`.
 - **Note**: `format` works in both Guile and Chez but is not R6RS, so it stays in `about.md`. R6RS leaves the order in which arguments are evaluated unspecified, and Chez evaluates `(list (read port) (read port) (read port))` out of order, giving `(2 3 1)`, so reads from a port must be sequenced with `let*`. `open-string-output-port` returns two values, but `multiple-values` is docs only and can't be a prerequisite, so the exercise uses `call-with-string-output-port`.

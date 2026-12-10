@@ -217,7 +217,7 @@ This prints 1, 2 and 3, each on its own line: `display` prints a value, and `new
 
 - A plain recursion, as in the [Recursion concept][concept-recursion], is often the clearest way to build a list, or to walk through a structure, such as a tree, with more than one branch.
 - Use tail recursion with an accumulator, usually as a named `let`, for loops that count or total, especially when the input can be large.
-- The [Higher-Order Functions concept][concept-higher-order-functions] has `map`, `filter` and the folds, which already contain the loop, and are often simpler still.
+- The [Higher-Order Procedures concept][concept-higher-order-procedures] has `map`, `filter` and the folds, which already contain the loop, and are often simpler still.
 
 Guile and Chez Scheme both grow the call stack as needed, so a plain recursion over a list of a million elements still works.
 It just uses more memory: counting to ten million with `(+ 1 (count (- n 1)))` takes hundreds of megabytes in Guile, and the tail-recursive version takes almost none.
@@ -240,4 +240,4 @@ It just uses more memory: counting to ten million with `(+ 1 (count (- n 1)))` t
 [wiki-call-stack]: https://en.wikipedia.org/wiki/Call_stack
 [wiki-tail-call]: https://en.wikipedia.org/wiki/Tail_call
 [concept-recursion]: https://exercism.org/tracks/scheme/concepts/recursion
-[concept-higher-order-functions]: https://exercism.org/tracks/scheme/concepts/higher-order-functions
+[concept-higher-order-procedures]: https://exercism.org/tracks/scheme/concepts/higher-order-procedures

@@ -175,7 +175,7 @@ Write one from the type-specific predicates:
 (same-numbers? '(13 23) '(13 23.0))  ; => #t
 ```
 
-`for-all` from the [Higher-Order Functions concept][concept-higher-order-functions] takes several lists, so it can compare them element by element.
+`for-all` from the [Higher-Order Procedures concept][concept-higher-order-procedures] takes several lists, so it can compare them element by element.
 Check the lengths first: R6RS requires lists of the same length, and for different lengths Guile returns `#f`, while Chez Scheme reports an error.
 
 ## Further reading
@@ -197,4 +197,4 @@ Check the lengths first: R6RS requires lists of the same length, and for differe
 [concept-association-lists]: https://exercism.org/tracks/scheme/concepts/association-lists
 [concept-hash-tables]: https://exercism.org/tracks/scheme/concepts/hash-tables
 [concept-numbers]: https://exercism.org/tracks/scheme/concepts/numbers
-[concept-higher-order-functions]: https://exercism.org/tracks/scheme/concepts/higher-order-functions
+[concept-higher-order-procedures]: https://exercism.org/tracks/scheme/concepts/higher-order-procedures

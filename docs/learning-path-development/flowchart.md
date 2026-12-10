@@ -50,22 +50,22 @@ let --lambda--> lambda["coordinate-transformation"]
 lists --lambda--> lambda["coordinate-transformation"]
 style lambda fill:#0f0
 
-lambda --higher-order-functions--> higher-order-functions["cheese-club"]
-style higher-order-functions fill:#0f0
+lambda --higher-order-procedures--> higher-order-procedures["cheese-club"]
+style higher-order-procedures fill:#0f0
 
 recursion --tail-recursion--> tail-recursion["pipers-pie"]
 let --tail-recursion--> tail-recursion["pipers-pie"]
 style tail-recursion fill:#0f0
 
 symbols --association-lists--> association-lists["inventory-management"]
-higher-order-functions --association-lists--> association-lists["inventory-management"]
+higher-order-procedures --association-lists--> association-lists["inventory-management"]
 style association-lists fill:#0f0
 
 association-lists --hash-tables--> hash-tables["high-scores"]
 style hash-tables fill:#0f0
 
 tail-recursion --vectors--> vectors["elyses-enchantments"]
-higher-order-functions --vectors--> vectors["elyses-enchantments"]
+higher-order-procedures --vectors--> vectors["elyses-enchantments"]
 style vectors fill:#0f0
 
 chars --equality--> equality["key-comparison"]
@@ -80,7 +80,7 @@ records --errors--> errors["factory-sensors"]
 let --errors--> errors["factory-sensors"]
 style errors fill:#0f0
 
-higher-order-functions --rational-numbers--> rational-numbers["problematic-probabilities"]
+higher-order-procedures --rational-numbers--> rational-numbers["problematic-probabilities"]
 style rational-numbers fill:#0f0
 
 vectors --sorting--> sorting["ordering-ordeal"]
@@ -92,7 +92,7 @@ conditionals --bitwise-operations--> bitwise-operations["secrets"]
 style bitwise-operations fill:#0f0
 
 strings --string-ports--> string-ports["reporting-for-duty"]
-higher-order-functions --string-ports--> string-ports["reporting-for-duty"]
+higher-order-procedures --string-ports--> string-ports["reporting-for-duty"]
 style string-ports fill:#0f0
 
 lambda --macros--> macros["signal-stencils"]

@@ -26,7 +26,7 @@ Teach the `string-ports` concept: writing to and reading from ports, and string 
 ## Prerequisites
 
 - `strings`: string literals and escapes.
-- `higher-order-functions`: procedures as arguments, for `call-with-string-output-port`.
+- `higher-order-procedures`: procedures as arguments, for `call-with-string-output-port`.
 
 ## Notes for maintainers
 

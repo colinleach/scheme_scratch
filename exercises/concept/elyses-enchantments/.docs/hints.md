@@ -36,7 +36,7 @@
 
 ## 7. Add up the stack
 
-- A vector can be turned into a list, and the [Higher-Order Functions concept][concept-higher-order-functions] showed ways to add up a list.
+- A vector can be turned into a list, and the [Higher-Order Procedures concept][concept-higher-order-procedures] showed ways to add up a list.
 
 [ref-r6rs-vectors]: https://www.r6rs.org/final/html/r6rs/r6rs-Z-H-14.html#node_sec_11.13
-[concept-higher-order-functions]: https://exercism.org/tracks/scheme/concepts/higher-order-functions
+[concept-higher-order-procedures]: https://exercism.org/tracks/scheme/concepts/higher-order-procedures
