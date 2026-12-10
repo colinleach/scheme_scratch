@@ -26,7 +26,7 @@ Teach the `strings` concept: taking strings apart by position, joining them, com
 
 ## Prerequisites
 
-- `conditionals`: `cond` and `=`, and through it `booleans` and `numbers`.
+- `conditionals`: `cond` and `=`, and through it `booleans`.
 
 ## Notes for maintainers
 

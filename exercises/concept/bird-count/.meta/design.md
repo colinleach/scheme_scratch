@@ -23,7 +23,7 @@ Teach the `recursion` concept: writing procedures that call themselves to work t
 
 ## Prerequisites
 
-- `lists`: `null?`, `car`, `cdr` and `cons`, and through it `conditionals`, `booleans` and `numbers`.
+- `lists`: `null?`, `car`, `cdr` and `cons`, and through it `conditionals` and `booleans`.
 
 ## Notes for maintainers
 

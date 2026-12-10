@@ -48,4 +48,4 @@
     (test-success "8. not learning a language" eq? learning? '("Cobol" ("Scheme" "Clojure" "Haskell")) #f)))
 
 (run-tasks-with-cli "tracks-on-tracks-on-tracks.scm"
-              (list task-1 task-2 task-3 task-4 task-5 task-6 task-7 task-8))
+                    (list task-1 task-2 task-3 task-4 task-5 task-6 task-7 task-8))

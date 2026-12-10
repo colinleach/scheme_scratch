@@ -26,7 +26,7 @@ Teach the `lists` concept: making lists, and the basic procedures to build them 
 
 ## Prerequisites
 
-- `conditionals`: `if`, for task 8, and through it `booleans` and `numbers`.
+- `conditionals`: `if`, for task 8, and through it `booleans`.
 
 ## Notes for maintainers
 

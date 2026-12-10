@@ -23,7 +23,7 @@ Teach the `symbols` concept: using symbols as names from a fixed set, comparing 
 
 ## Prerequisites
 
-- `lists`: the quote mark for lists, and through it `conditionals`, `booleans` and `numbers`.
+- `lists`: the quote mark for lists, and through it `conditionals` and `booleans`.
 - `strings`: `substring`, `string-length`, `string-upcase` and `string=?`, needed to look inside a symbol.
 
 ## Notes for maintainers
