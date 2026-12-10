@@ -54,7 +54,8 @@ Look for four kinds of problem:
    - in `introduction.md`, anything the exercise needs that is missing, or detail that belongs in `about.md` instead.
 2. **Not yet taught**:
    - procedures, special forms, syntax, terms or error behaviour used without explanation and not taught by a prerequisite;
-   - unstated assumptions about how Scheme works, such as evaluation order, quoting, exact versus inexact numbers, or what counts as true.
+   - unstated assumptions about how Scheme works, such as evaluation order, quoting, exact versus inexact numbers, or what counts as true;
+   - a style convention presented as a rule of the language, such as "names of predicates must end in `?`", or a feature of Guile or Chez Scheme presented as part of R6RS.
 3. **Hard to read**:
    - long sentences with several clauses;
    - unclear pronouns, or jargon without context;
