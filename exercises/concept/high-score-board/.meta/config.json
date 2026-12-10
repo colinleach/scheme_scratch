@@ -4,7 +4,7 @@
   ],
   "files": {
     "solution": [
-      "high-scores.scm"
+      "high-score-board.scm"
     ],
     "test": [
       "test.scm",

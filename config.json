@@ -207,8 +207,8 @@
         "status": "wip"
       },
       {
-        "slug": "high-scores",
-        "name": "High Scores",
+        "slug": "high-score-board",
+        "name": "High Score Board",
         "uuid": "934bd2b4-3615-4baf-a5d9-a1b450c53e62",
         "concepts": [
           "hash-tables"

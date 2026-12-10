@@ -172,7 +172,7 @@ New tasks, added so that the exercise practises something from the concept's **T
 | `port-palermo`              | 3, `ship-cargo`; 5, `valid-identifier?`        | `eq?` on symbols, `symbol?`         |
 | `marios-marvellous-lasagna` | 2 and 3                                        | `let*`, internal `define`           |
 | `cheese-club`               | 5, `cheese-scores`                             | a fold                              |
-| `high-scores`               | 6 and 7                                        | `hashtable-update!`, `hashtable-keys` |
+| `high-score-board`         | 6 and 7                                        | `hashtable-update!`, `hashtable-keys` |
 | `problematic-probabilities` | 5, `simplest-ratio`                            | `rationalize`                       |
 | `secrets`                   | 5, `bit-on?`                                   | `bitwise-bit-set?`                  |
 | `reporting-for-duty`        | 4, `read-two-quarters`                         | `open-string-input-port`, `read`    |
@@ -195,7 +195,7 @@ New tasks, added so that the exercise practises something from the concept's **T
 
 - `cheese-club`: Julia's dictionary and matrix become plain lists (Maintainer).
 - `inventory-management`: items are symbols rather than strings, so that `assq` is the natural lookup.
-- `high-scores`: names are strings, so the table needs `(make-hashtable equal-hash equal?)`.
+- `high-score-board`: names are strings, so the table needs `(make-hashtable equal-hash equal?)`.
 - `coordinate-transformation`: coordinates are lists, since vectors come later.
 - `factory-sensors`: Julia's `nothing` is `#f`; Julia's `ArgumentError` and `DomainError` become an assertion violation and an error; checks return `#t` rather than writing log messages.
 - `secrets`: every value is non-negative, since R6RS integers have no fixed size and there is no logical shift; Julia's negative 32-bit test value becomes its unsigned form, `2150633639`, with the same expected result.

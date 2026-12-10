@@ -41,7 +41,7 @@ The columns:
 | 12 | `higher-order-procedures` | `cheese-club`                | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 34–39 fixed |
 | 13 | `tail-recursion`         | `pipers-pie`                 | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 40–42 fixed; tests can't check tail recursion |
 | 14 | `association-lists`      | `inventory-management`       | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 43–46 fixed |
-| 15 | `hash-tables`            | `high-scores`                | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 47–50 fixed |
+| 15 | `hash-tables`            | `high-score-board`           | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 47–50 fixed |
 | 16 | `vectors`                | `elyses-enchantments`        | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 51–55 fixed |
 | 17 | `equality`               | `key-comparison`             | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 56–58 fixed |
 | 18 | `records`                | `bandwagoner`                | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | No findings |
@@ -86,7 +86,7 @@ Tick each one once a reviewer agrees with it, or record a finding to change it.
 - [ ] `port-palermo` task 3, `ship-cargo`, and task 5, `valid-identifier?`.
 - [ ] `marios-marvellous-lasagna` tasks 2 and 3.
 - [ ] `cheese-club` task 5, `cheese-scores`.
-- [ ] `high-scores` tasks 6 and 7.
+- [ ] `high-score-board` tasks 6 and 7.
 - [ ] `problematic-probabilities` task 5, `simplest-ratio`.
 - [ ] `secrets` task 5, `bit-on?`.
 - [ ] `reporting-for-duty` task 4, `read-two-quarters`.
@@ -101,7 +101,7 @@ Tick each one once a reviewer agrees with it, or record a finding to change it.
 ### Data adapted (E3)
 
 - [ ] `inventory-management`: items are symbols.
-- [ ] `high-scores`: names are strings, so the table needs `equal-hash` and `equal?`.
+- [ ] `high-score-board`: names are strings, so the table needs `equal-hash` and `equal?`.
 - [ ] `coordinate-transformation`: coordinates are lists.
 - [ ] `factory-sensors`: `#f` for a broken sensor, an assertion violation and an error for Julia's two exceptions, and checks that return `#t`.
 - [ ] `secrets`: only non-negative values, and `2150633639` for Julia's negative 32-bit value.
@@ -170,7 +170,7 @@ Record one finding per row, numbered in order.
 | 44 | `concepts/association-lists/about.md:180` | correction | Said Chez Scheme provides `set-car!` after `(import (rnrs))`; in an R6RS program it is unbound without `(rnrs mutable-pairs)`. | AI review | fixed | Now distinguishes the REPL and scripts from R6RS programs |
 | 45 | `exercises/concept/inventory-management/.meta/exemplar.scm:27` | taste | `remove-item` used `remp`, which only the Higher-Order Procedures concept's `about.md` teaches, while the introduction and hints point to `filter`. | AI review | fixed | Now `filter` with `not` |
 | 46 | `concepts/association-lists/introduction.md:38` | gap | Mentioned characters, which aren't up the prerequisite chain. | AI review | fixed | Now "compares numbers by value" |
-| 47 | `exercises/concept/high-scores/test.scm:26` | correction | Task 1's tests called `hashtable-size` and `hashtable-set!` on the stub's `'implement-me!`; Guile's message-less condition crashed `test-util.ss`, and `--docker` wrote no results. | AI review | fixed | New `if-table` helper passes a non-table through, so the stub fails cleanly; the harness issue is noted under Track-wide items |
+| 47 | `exercises/concept/high-score-board/test.scm:26` | correction | Task 1's tests called `hashtable-size` and `hashtable-set!` on the stub's `'implement-me!`; Guile's message-less condition crashed `test-util.ss`, and `--docker` wrote no results. | AI review | fixed | New `if-table` helper passes a non-table through, so the stub fails cleanly; the harness issue is noted under Track-wide items |
 | 48 | `concepts/hash-tables/introduction.md:22` | gap | Mentioned characters, which aren't up the prerequisite chain. | AI review | fixed | Now "for numbers" |
 | 49 | `concepts/hash-tables/about.md:39` | correction | Said an `eq?` table can't find a string key; it may, for literals in a file Guile has compiled. | AI review | fixed | Now "may not find … and doesn't here" |
 | 50 | `concepts/hash-tables/about.md:142` | taste | Used `list-sort` without linking the Sorting concept. | AI review | fixed | Linked |

@@ -61,7 +61,7 @@ symbols --association-lists--> association-lists["inventory-management"]
 higher-order-procedures --association-lists--> association-lists["inventory-management"]
 style association-lists fill:#0f0
 
-association-lists --hash-tables--> hash-tables["high-scores"]
+association-lists --hash-tables--> hash-tables["high-score-board"]
 style hash-tables fill:#0f0
 
 tail-recursion --vectors--> vectors["elyses-enchantments"]
