@@ -81,7 +81,8 @@ Earlier reviews found these again and again; look for each one on purpose:
 4. **A mention of another concept without a link**, such as "as in the Lists concept", in concept docs or in an exercise's `hints.md`.
 
 Also check that the content is true of Scheme as the track runs it.
-Run any snippet you doubt under `guile` (which the test runner uses) and under `scheme` (Chez), and report where they differ.
+Run `bin/check-doc-examples <slug>`, which checks every example against its `; =>` comment, and report any failure or warning.
+Run any other snippet you doubt under `guile` (which the test runner uses) and under `scheme` (Chez), and report where they differ.
 
 ### 4. Report
 

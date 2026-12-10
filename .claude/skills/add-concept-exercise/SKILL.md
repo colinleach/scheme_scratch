@@ -115,6 +115,12 @@ Report which checks ran and their results; if one could not run, say so, and nev
    bin/verify-exercises --validate-output -e <slug>
    ```
 
+   The examples in the instructions agree with the exemplar:
+
+   ```sh
+   bin/check-doc-examples <slug>
+   ```
+
 3. The stub runs and fails cleanly: each implementation should report `Passed 0/N tests` for task 1 and list the failures, not stop with an unbound-variable error or a read error.
    `-k` keeps `make` going to Guile after the expected Chez failure.
    Skip this step and the next for `lasagna`, whose stub is only comments.

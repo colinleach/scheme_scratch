@@ -49,6 +49,7 @@ These links are the one exception to checking that every link loads: they stay b
 Never guess a documentation URL.
 Check that every link in `about.md`, `introduction.md` and `links.json` loads (for example with `curl -sIL -o /dev/null -w '%{http_code}' <url>`), and that each anchor exists on its page.
 
+Run `bin/check-doc-examples <slug>`, which checks every example against its `; =>` comment, and fix any failure or warning.
 Finish with `bin/configlet lint`, then `git status` and `git diff` to check that only the concept's files and its `config.json` entry changed.
 Report which checks ran and their results; if one could not run, say so.
 

@@ -1,0 +1,530 @@
+#!/usr/bin/env python3
+"""Run the Scheme examples in the concept docs, and check them against their comments.
+
+usage: bin/check-doc-examples [-v] [--impl guile|chez] [<concept or concept-exercise slug>...]
+
+With no slugs, checks every concept (about.md and introduction.md) and every
+concept exercise (instructions.md and hints.md, with the exemplar loaded first).
+
+All the ```scheme blocks of one file run in order, in one process, so an example
+can use definitions from earlier in the same file.  These comments, at the end of
+a form's last line or on the lines after it, are checked:
+
+  ; => VALUE                           the value, as `write` prints it
+  ; => VALUE, or OTHER                 either value
+  ; => VALUE in Guile, but OTHER in Chez Scheme
+  ; => VALUE, in some order            a list, in any order
+  ; => VALUE, in both cases            also checks the form before
+  ; error ...   ; raises ...           the form must raise an error
+  ; => VALUE in Guile                  (or in Chez Scheme) checked only there
+  ; => 1 and 4                         several values
+  ; prints TEXT                        what the form printed, or what it and the
+                                       forms before it in the block printed
+  ; Guile: ...  ; Chez Scheme: ...     any of these, for one implementation
+
+For an example that cannot be checked like this, see ANY_ORDER and SKIPPED.
+A wrong result is a FAIL.  A form that raises an error which no comment mentions
+is a WARN: it may be a fragment that is not meant to run.  Exits with 1 if
+anything fails.
+"""
+import argparse
+import glob
+import os
+import re
+import subprocess
+import sys
+import tempfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+NAMES = {"guile": "Guile", "chez": "Chez Scheme"}
+COMMANDS = {"guile": ["guile", "--no-auto-compile", "-s"], "chez": ["scheme", "--script"]}
+TIMEOUT = 60
+
+# Each driver evaluates the forms in a fresh top level, with (rnrs) imported, and
+# prints one line for each: its number, ok or error, then the value (or message)
+# and the output, as lists of character codes.
+COMMON = r"""
+(define (codes s) (map char->integer (string->list s)))
+(define (report id status value output)
+  (write (list id status (codes value) (codes output)) real-out)
+  (newline real-out)
+  (flush real-out))
+(define (written vals)
+  (call-with-output-string
+    (lambda (p)
+      (let loop ((vs vals) (first #t))
+        (if (pair? vs)
+            (begin
+              (if (not first) (display " " p))
+              (write (car vs) p)
+              (loop (cdr vs) #f)))))))
+(define (run id text)
+  (let* ((value #f)
+         (status #f)
+         (output
+           (with-output-to-string
+             (lambda ()
+               (protect
+                 (lambda ()
+                   (let ((v (written (call-with-values
+                                       (lambda () (evaluate (call-with-port* text read)))
+                                       list))))
+                     (set! value v)
+                     (set! status 'ok)))
+                 (lambda (message)
+                   (set! value message)
+                   (set! status 'error)))))))
+    (report id status value output)))
+(define (call-with-port* text proc) (proc (open-input-string text)))
+"""
+DRIVERS = {
+    "guile": r"""
+(define real-out (current-output-port))
+(define (flush p) (force-output p))
+(define env (make-fresh-user-module))
+(define (evaluate form) (eval form env))
+(define (protect thunk on-error)
+  (catch #t thunk
+    (lambda args (on-error (call-with-output-string (lambda (p) (write args p)))))))
+(eval '(import (rnrs)) env)
+""" + COMMON,
+    "chez": r"""
+(define real-out (current-output-port))
+(define (flush p) (flush-output-port p))
+(define (evaluate form) (eval form))
+(define (call-with-output-string f)
+  (let ((p (open-output-string))) (f p) (get-output-string p)))
+(define (protect thunk on-error)
+  (call/cc
+    (lambda (k)
+      (with-exception-handler
+        (lambda (e)
+          (k (on-error (call-with-output-string
+                         (lambda (p)
+                           (if (condition? e) (display-condition e p) (write e p)))))))
+        thunk))))
+""" + COMMON,
+}
+
+# Docs whose examples list entries that can come in any order.
+ANY_ORDER = {"exercises/concept/inventory-management/.docs/instructions.md"}
+
+# Examples not to check: the file, how the example starts, and where to skip it.
+BOTH = ("guile", "chez")
+SKIPPED = [
+    # Fragments that show the shape of some code, and are not meant to run.
+    ("concepts/bitwise-operations/about.md", "(bitwise-ior value mask)", BOTH),
+    ("concepts/bitwise-operations/about.md", "(bitwise-xor value mask)", BOTH),
+    ("concepts/bitwise-operations/about.md", "(bitwise-and value ", BOTH),
+    ("concepts/conditionals/about.md", "(if test consequent alternative)", BOTH),
+    ("concepts/conditionals/introduction.md", "(if test consequent alternative)", BOTH),
+    ("concepts/tail-recursion/about.md", "(if (test? x) (f x) 0)", BOTH),
+    ("concepts/tail-recursion/about.md", "(cond ((null? x) 0) (else (f x)))", BOTH),
+    ("concepts/tail-recursion/about.md", "(let ((y (* x 2))) (f y))", BOTH),
+    ("concepts/tail-recursion/about.md", "(and (> x 0) (f x))", BOTH),
+    ("concepts/tail-recursion/about.md", "(+ 1 (f x))", BOTH),
+    ("concepts/tail-recursion/about.md", "(if (f x) 1 0)", BOTH),
+    ("concepts/tail-recursion/about.md", "(let ((y (f x))) y)", BOTH),
+    ("concepts/tail-recursion/about.md", "(list (f x))", BOTH),
+    # The text says that it raises an error.
+    ("concepts/errors/introduction.md", "(raise 'sensor-broken)", BOTH),
+    # The text says which implementation it is for.
+    ("concepts/records/about.md", "(use-modules (srfi srfi-9))", ("chez",)),
+    ("concepts/records/about.md", "(define-record-type <coach>", ("chez",)),
+    ("concepts/sorting/about.md", "(sort '(3 1 2) <)", ("chez",)),
+    ("concepts/sorting/about.md", "(sort < '(3 1 2))", ("guile",)),
+    # Guile needs a module for it, and Chez Scheme does not have it.
+    ("concepts/multiple-values/about.md", "(receive (lo hi)", BOTH),
+    # The expansion contains a generated name, which differs every time.
+    ("concepts/macros/about.md", "(expand '(my-or a b))", BOTH),
+]
+
+
+def is_skipped(name, example, impl):
+    return any(name == file and example.text.startswith(start) and impl in impls
+               for file, start, impls in SKIPPED)
+
+
+# Reading Scheme
+
+class Incomplete(Exception):
+    pass
+
+
+DELIMITERS = " \t\r\n()[]\";"
+
+
+def skip_space(s, i):
+    """Skip white space and block comments, but stop at a `;` comment."""
+    while i < len(s):
+        if s[i].isspace():
+            i += 1
+        elif s.startswith("#|", i):
+            end = s.find("|#", i)
+            if end < 0:
+                raise Incomplete
+            i = end + 2
+        else:
+            break
+    return i
+
+
+def skip_atmosphere(s, i):
+    """Skip white space and every kind of comment."""
+    while True:
+        i = skip_space(s, i)
+        if i < len(s) and s[i] == ";":
+            end = s.find("\n", i)
+            i = len(s) if end < 0 else end
+        elif s.startswith("#;", i):
+            i = datum_end(s, skip_atmosphere(s, i + 2))
+        else:
+            return i
+
+
+def datum_end(s, i):
+    """The position after the datum that starts at i."""
+    if i >= len(s):
+        raise Incomplete
+    prefix = re.compile(r"#'|#`|#,@|#,|'|`|,@|,").match(s, i)
+    if prefix:
+        return datum_end(s, skip_atmosphere(s, prefix.end()))
+    opening = re.compile(r"(#vu8|#)?[(\[]|#<|#\[|#\{").match(s, i)
+    if s[i] == '"':
+        j = i + 1
+        while j < len(s) and s[j] != '"':
+            j += 2 if s[j] == "\\" else 1
+        if j >= len(s):
+            raise Incomplete
+        return j + 1
+    if s.startswith("#\\", i):
+        j = i + 3
+        while j < len(s) and s[j] not in DELIMITERS:
+            j += 1
+        return j
+    if opening and opening[0] == "#<":
+        end = s.find(">", i)
+        if end < 0:
+            raise Incomplete
+        return end + 1
+    if opening and opening[0] != "#{":
+        i = opening.end()
+        while True:
+            i = skip_atmosphere(s, i)
+            if i >= len(s):
+                raise Incomplete
+            if s[i] in ")]":
+                return i + 1
+            i = datum_end(s, i)
+    if s[i] in ")]":
+        raise Incomplete
+    j = i + 1
+    while j < len(s) and s[j] not in DELIMITERS:
+        j += 1
+    return j
+
+
+TOKEN = re.compile(
+    r"""\s+|"(?:\\.|[^"\\])*"|\#\\.[^\s()\[\]";]*|\#<[^>]*>|\#(?:vu8)?\(|[()\[\]]|,@|['`,]|[^\s()\[\]";'`,]+""",
+    re.X | re.S)
+
+
+def normalize(text):
+    """The datum's tokens, so that spacing and 'x versus (quote x) do not matter."""
+    text = re.sub(r"\(quote ([^\s()]+)\)", r"'\1", text)
+    text = re.sub(r"\(quote \(\)\)", "'()", text)
+    return [t for t in TOKEN.findall(text) if not t.isspace()]
+
+
+def items(text):
+    """The elements of a written list or vector, normalized."""
+    start = text.index("(") + 1
+    out, i = [], start
+    while True:
+        i = skip_atmosphere(text, i)
+        if text[i] == ")":
+            return out
+        end = datum_end(text, i)
+        out.append(normalize(text[i:end]))
+        i = end
+
+
+# Reading the docs
+
+class Example:
+    def __init__(self, text, line):
+        self.text, self.line, self.comments = text, line, []
+        self.block = None  # the number of the block's first line
+
+
+def scheme_blocks(path):
+    """Yield the first line number and text of each ```scheme block."""
+    start, lines = None, []
+    with open(path, encoding="utf-8") as f:
+        for number, line in enumerate(f, 1):
+            fence = re.match(r"\s*```(\w*)", line)
+            if fence and start is None:
+                start, lines, language = number + 1, [], fence[1]
+            elif fence:
+                if language == "scheme":
+                    yield start, "".join(lines)
+                start = None
+            else:
+                lines.append(line)
+
+
+def parse_block(first_line, s):
+    """The examples in a block, each with the comments that follow it."""
+    examples, i = [], 0
+    while True:
+        i = skip_space(s, i)
+        if i >= len(s):
+            return examples
+        if s[i] == ";":
+            end = s.find("\n", i)
+            end = len(s) if end < 0 else end
+            comment = s[i:end].lstrip(";").strip()
+            if examples:
+                examples[-1].comments.append(comment)
+            i = end
+            continue
+        if s.startswith("#;", i):
+            i = skip_atmosphere(s, i)
+            continue
+        line = first_line + s.count("\n", 0, i)
+        try:
+            end = datum_end(s, i)
+        except Incomplete:
+            unbalanced = Example(s[i:], line)
+            unbalanced.comments = ["=> ("]  # reported as unreadable
+            examples.append(unbalanced)
+            return examples
+        examples.append(Example(s[i:end], line))
+        i = end
+
+
+def read_datum(text):
+    """Split text into its first datum and the rest, or return None."""
+    try:
+        i = skip_space(text, 0)
+        end = datum_end(text, i)
+        if text[end - 1] == "," and text[i:end] != "#\\,":
+            end -= 1
+        return text[i:end], text[end:]
+    except Incomplete:
+        return None
+
+
+class Expectation:
+    def __init__(self, kind, values=(), any_order=False, both=False):
+        self.kind, self.values, self.any_order, self.both = kind, list(values), any_order, both
+
+
+def parse_comment(comment, impl):
+    """What a comment says about an example under impl, or None."""
+    for name in NAMES.values():
+        if comment.startswith(name + ":"):
+            if name != NAMES[impl]:
+                return None
+            comment = comment[len(name) + 1:].strip()
+    if re.match(r"(error|raises)\b", comment):
+        return Expectation("error")
+    if comment.startswith("prints "):
+        return Expectation("prints", [re.sub(r", then returns .*", "", comment[7:])])
+    if not comment.startswith("=>"):
+        return None
+    first = read_datum(comment[2:])
+    if first is None:
+        return Expectation("unreadable", [comment])
+    value, rest = first
+    other = re.match(r" in (Guile|Chez Scheme), (?:but )?(.*)", rest)
+    if other:
+        if other[1] == NAMES[impl]:
+            return Expectation("value", [value])
+        second, tail = read_datum(other[2])
+        return Expectation("value", [second])
+    one = re.match(r"=> (.*) in (Guile|Chez Scheme)$", comment)
+    if one:
+        return Expectation("value", [one[1]]) if one[2] == NAMES[impl] else None
+    if comment.endswith("the end-of-file object"):
+        return Expectation("value", ["#<eof>", "#!eof"])
+    several = re.match(r"=> (\S+) and (\S+)$", comment)
+    if several:
+        return Expectation("value", [f"{several[1]} {several[2]}"])
+    values = [value]
+    either = re.match(r",? or (.*)", rest)
+    if either:
+        second = read_datum(either[1].replace(":", " "))
+        if second:
+            values.append(second[0])
+    return Expectation("value", values, "in some order" in rest, "in both cases" in rest)
+
+
+# Running and checking
+
+def run(impl, examples, preload):
+    source = DRIVERS[impl]
+
+    def quoted(s):
+        return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+    for path in preload:
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+        i = skip_atmosphere(text, 0)
+        while i < len(text):
+            end = datum_end(text, i)
+            source += f"(run -1 {quoted(text[i:end])})\n"
+            i = skip_atmosphere(text, end)
+    for number, example in enumerate(examples):
+        source += f"(run {number} {quoted(example.text)})\n"
+
+    results = {}
+    with tempfile.TemporaryDirectory() as directory:
+        driver = os.path.join(directory, "driver.scm")
+        with open(driver, "w", encoding="utf-8") as f:
+            f.write(source)
+        work = os.path.join(directory, "work")
+        os.mkdir(work)
+        try:
+            process = subprocess.run(
+                COMMANDS[impl] + [driver], cwd=work, stdin=subprocess.DEVNULL,
+                capture_output=True, timeout=TIMEOUT,
+                env={**os.environ, "LC_ALL": "C.UTF-8"})
+            stdout, stderr = process.stdout, process.stderr
+        except subprocess.TimeoutExpired as e:
+            stdout, stderr = e.stdout or b"", b"timed out"
+    for line in stdout.decode("utf-8", "replace").splitlines():
+        match = re.match(r"\((-?\d+) (\w+) \(([\d ]*)\) \(([\d ]*)\)\)$", line)
+        if match:
+            value, output = ("".join(chr(int(c)) for c in m.split()) for m in match.group(3, 4))
+            if match[1] == "-1" and match[2] == "error":
+                sys.exit(f"{impl}: {preload[0]}: {value}")
+            results[int(match[1])] = (match[2], value, output)
+    return results, stderr.decode("utf-8", "replace")
+
+
+def value_matches(expectation, actual):
+    for expected in expectation.values:
+        if expected == actual:
+            return True
+        if expected.startswith("#<procedure"):
+            if actual.startswith("#<procedure"):
+                return True
+        elif normalize(expected) == normalize(actual):
+            return True
+        elif expectation.any_order and expected.startswith("(") and actual.startswith("("):
+            if sorted(items(expected)) == sorted(items(actual)):
+                return True
+    return False
+
+
+def check(expectation, result):
+    """None if the result is as expected, otherwise a description of the problem."""
+    status, value, output = result
+    if expectation.kind == "unreadable":
+        return f"unbalanced example or comment: {expectation.values[0]}"
+    if expectation.kind == "error":
+        return None if status == "error" else f"expected an error, but got {value}"
+    if status == "error":
+        wanted = " or ".join(expectation.values)
+        return f"expected {wanted}, but it raised an error: {value}"
+    if expectation.kind == "prints":
+        wanted = " ".join(expectation.values[0].split())
+        if wanted == "nothing":
+            wanted_ok = output == ""
+        else:
+            wanted_ok = " ".join(output.split()).startswith(wanted)
+        return None if wanted_ok else f"expected to print {wanted!r}, but printed {output!r}"
+    if not value_matches(expectation, value):
+        return f"expected {' or '.join(expectation.values)}, but got {value}"
+    return None
+
+
+def check_file(path, impl, preload, verbose, counts):
+    examples = []
+    for start, block in scheme_blocks(path):
+        for example in parse_block(start, block):
+            example.block = start
+            examples.append(example)
+    if not examples:
+        return
+    results, stderr = run(impl, examples, preload)
+    name = os.path.relpath(path, ROOT)
+
+    def say(kind, example, message):
+        counts[kind] += 1
+        if kind != "pass" or verbose:
+            first = example.text.split("\n")[0]
+            print(f"{kind.upper()} [{impl}] {name}:{example.line}: {first}\n    {message}")
+
+    for number, example in enumerate(examples):
+        if is_skipped(name, example, impl):
+            counts["skipped"] += 1
+            continue
+        if number not in results:
+            say("fail", example, f"no result, and nothing after this ran: {stderr.strip()[-300:]}")
+            return
+        expectations = [e for e in (parse_comment(c, impl) for c in example.comments) if e]
+        following = examples[number + 1] if number + 1 < len(examples) else None
+        if not expectations and following:
+            expectations = [e for e in (parse_comment(c, impl) for c in following.comments)
+                            if e and e.both]
+        for expectation in expectations:
+            problem = check(expectation, results[number])
+            if problem and expectation.kind == "prints":
+                status, value, output = results[number]
+                printed = "".join(results[n][2] for n in range(number)
+                                  if examples[n].block == example.block)
+                if not check(expectation, (status, value, printed + output)):
+                    problem = None
+            if problem and name in ANY_ORDER:
+                expectation.any_order = True
+                problem = check(expectation, results[number])
+            say("fail" if problem else "pass", example, problem or results[number][1])
+        if not expectations:
+            elsewhere = any(re.search(rf"(^| in ){other}\b", c) for c in example.comments
+                            for other in NAMES.values() if other != NAMES[impl])
+            if results[number][0] == "error" and not elsewhere:
+                say("warn", example, f"raised an error: {results[number][1]}")
+            else:
+                counts["unchecked"] += 1
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("-v", "--verbose", action="store_true", help="also show what passes")
+    parser.add_argument("--impl", choices=list(NAMES), action="append",
+                        help="check under only this implementation (default: both)")
+    parser.add_argument("slugs", nargs="*")
+    args = parser.parse_args()
+
+    files = []
+    known = set()
+    for directory in sorted(glob.glob(os.path.join(ROOT, "concepts", "*"))):
+        known.add(os.path.basename(directory))
+        if not args.slugs or os.path.basename(directory) in args.slugs:
+            files += [(os.path.join(directory, f), []) for f in ("about.md", "introduction.md")]
+    for directory in sorted(glob.glob(os.path.join(ROOT, "exercises", "concept", "*"))):
+        known.add(os.path.basename(directory))
+        if not args.slugs or os.path.basename(directory) in args.slugs:
+            exemplar = [os.path.join(directory, ".meta", "exemplar.scm")]
+            files += [(os.path.join(directory, ".docs", f), exemplar)
+                      for f in ("instructions.md", "hints.md")]
+    unknown = [s for s in args.slugs if s not in known]
+    if unknown:
+        sys.exit("no such concept or concept exercise: " + ", ".join(unknown))
+
+    counts = dict.fromkeys(("pass", "fail", "warn", "skipped", "unchecked"), 0)
+    for impl in args.impl or NAMES:
+        for path, preload in files:
+            if os.path.exists(path):
+                check_file(path, impl, preload, args.verbose, counts)
+    print(f"{counts['pass']} passed, {counts['fail']} failed, {counts['warn']} warnings, "
+          f"{counts['skipped']} skipped; {counts['unchecked']} ran without a comment to check")
+    sys.exit(1 if counts["fail"] else 0)
+
+
+if __name__ == "__main__":
+    main()

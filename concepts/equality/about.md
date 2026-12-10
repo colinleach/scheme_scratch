@@ -159,6 +159,7 @@ Here Guile and Chez Scheme disagree: `(string-ci=? "Straße" "STRASSE")` is `#f`
 
 `symbol=?` compares symbols, and `boolean=?` compares booleans.
 Like `=`, all of these take two or more arguments.
+
 `=`, `char=?` and `string=?` report an error if given a value of the wrong type; `symbol=?` and `boolean=?` return `#f` in Guile, but report an error in Chez Scheme.
 That error can be useful: `(string=? 'apple "apple")` fails loudly, where `(equal? 'apple "apple")` would quietly return `#f`.
 
@@ -176,6 +177,7 @@ Write one from the type-specific predicates:
 ```
 
 `for-all` from the [Higher-Order Procedures concept][concept-higher-order-procedures] takes several lists, so it can compare them element by element.
+
 Check the lengths first: R6RS requires lists of the same length, and for different lengths Guile returns `#f`, while Chez Scheme reports an error.
 
 ## Further reading

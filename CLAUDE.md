@@ -29,6 +29,10 @@ make -C exercises/practice/<slug> guile solution=.meta/example.scm   # Guile onl
 # Verify using the real test-runner Docker image
 bin/verify-exercises-in-docker [<slug>...]
 
+# Run the examples in the concept docs and exercise instructions under Guile and Chez, and check
+# them against their comments (`; => VALUE`, `; error`, `; prints TEXT`); see --help
+bin/check-doc-examples [-v] [--impl guile|chez] [<concept or concept-exercise slug>...]
+
 # Regenerate test.scm from .meta/template.j2 (needs jinja2; runs `git pull` on problem-specifications unless --no-pull)
 # Use /usr/bin/python3: the script's shebang is `python`, and the miniconda python first on PATH lacks jinja2.
 /usr/bin/python3 bin/generate_tests [--no-pull] [<slug>...]   # no slugs = every exercise that has a template.j2
