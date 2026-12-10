@@ -56,4 +56,4 @@
     (test-success "6. a very small exchange rate" exact=? exchangeable-value '(425.33 0.0009 30 700) 363300)
     (test-success "6. no spread" exact=? exchangeable-value '(100 1 0 10) 100)))
 
-(run-with-cli "currency-exchange.scm" (list task-1 task-2 task-3 task-4 task-5 task-6))
+(run-tasks-with-cli "currency-exchange.scm" (list task-1 task-2 task-3 task-4 task-5 task-6))

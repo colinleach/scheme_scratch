@@ -25,4 +25,4 @@
     (test-success "3. five layers need two packs of noodles" equal? shopping-cost '(5) 1100)
     (test-success "3. eight layers" equal? shopping-cost '(8) 1400)))
 
-(run-with-cli "marios-marvellous-lasagna.scm" (list task-1 task-2 task-3))
+(run-tasks-with-cli "marios-marvellous-lasagna.scm" (list task-1 task-2 task-3))

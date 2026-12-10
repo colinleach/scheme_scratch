@@ -71,4 +71,4 @@
                   '("(\"The value first quarter: say \\\"hi\\\"\" \"The value second quarter: bye\")")
                   '("The value first quarter: say \"hi\"" "The value second quarter: bye"))))
 
-(run-with-cli "reporting-for-duty.scm" (list task-1 task-2 task-3 task-4))
+(run-tasks-with-cli "reporting-for-duty.scm" (list task-1 task-2 task-3 task-4))

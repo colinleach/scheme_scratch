@@ -64,4 +64,4 @@
     (test-success "4. a scale past the height along y" equal?
                   (lambda (x y) (call-if-procedure (bounded-transform double 20 10) x y)) '(3 6) '(3 6))))
 
-(run-with-cli "coordinate-transformation.scm" (list task-1 task-2 task-3 task-4))
+(run-tasks-with-cli "coordinate-transformation.scm" (list task-1 task-2 task-3 task-4))

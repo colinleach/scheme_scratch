@@ -88,7 +88,7 @@ If a check cannot run, say so; never report it as passed.
 
 #### C. Tests
 
-- `test.scm` loads `test-util.ss`, defines one suite per task (`task-1`, `task-2`, ...) in task order, and ends with `(run-with-cli "<slug>.scm" (list task-1 ...))`.
+- `test.scm` loads `test-util.ss`, defines one suite per task (`task-1`, `task-2`, ...) in task order, and ends with `(run-tasks-with-cli "<slug>.scm" (list task-1 ...))` (not `run-with-cli`, which reports no task numbers).
 - Every description starts with its task number.
 - Every task, and every example in the instructions, is covered.
 - Edge cases (zero, negative numbers, empty strings or lists, and so on) and any documented errors are tested; errors with `test-error`.

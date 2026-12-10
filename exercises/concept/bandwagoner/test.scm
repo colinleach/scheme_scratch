@@ -186,4 +186,4 @@
                                                         (make-stats 41 41))))
                   '() #f)))
 
-(run-with-cli "bandwagoner.scm" (list task-1 task-2 task-3 task-4 task-5 task-6))
+(run-tasks-with-cli "bandwagoner.scm" (list task-1 task-2 task-3 task-4 task-5 task-6))

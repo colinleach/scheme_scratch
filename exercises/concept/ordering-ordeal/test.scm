@@ -78,4 +78,4 @@
     (test-success "4. no orders" equal? production-schedule
                   '(()) '())))
 
-(run-with-cli "ordering-ordeal.scm" (list task-1 task-2 task-3 task-4))
+(run-tasks-with-cli "ordering-ordeal.scm" (list task-1 task-2 task-3 task-4))

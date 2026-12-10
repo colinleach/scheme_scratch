@@ -101,4 +101,4 @@
     (test-success "6. two empty vectors, loosely" eq? key-vectors-loosely
                   '(#() #()) #t)))
 
-(run-with-cli "key-comparison.scm" (list task-1 task-2 task-3 task-4 task-5 task-6))
+(run-tasks-with-cli "key-comparison.scm" (list task-1 task-2 task-3 task-4 task-5 task-6))

@@ -95,4 +95,4 @@
     (test-success "7. a single card" equal? stack-total '(#(10)) 10)
     (test-success "7. an empty stack" equal? stack-total '(#()) 0)))
 
-(run-with-cli "elyses-enchantments.scm" (list task-1 task-2 task-3 task-4 task-5 task-6 task-7))
+(run-tasks-with-cli "elyses-enchantments.scm" (list task-1 task-2 task-3 task-4 task-5 task-6 task-7))

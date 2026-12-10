@@ -36,4 +36,4 @@
     (test-success "5. an identifier must have four characters" eq? valid-identifier? '(PALERMO) #f)
     (test-success "5. an identifier cannot be too short" eq? valid-identifier? '(PAL) #f)))
 
-(run-with-cli "port-palermo.scm" (list task-1 task-2 task-3 task-4 task-5))
+(run-tasks-with-cli "port-palermo.scm" (list task-1 task-2 task-3 task-4 task-5))

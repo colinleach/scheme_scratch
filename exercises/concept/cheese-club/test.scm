@@ -57,4 +57,4 @@
     (test-success "5. a single cheese" equal? cheese-scores
                   '(((1) (1) (0) (1))) '(3))))
 
-(run-with-cli "cheese-club.scm" (list task-1 task-2 task-3 task-4 task-5))
+(run-tasks-with-cli "cheese-club.scm" (list task-1 task-2 task-3 task-4 task-5))

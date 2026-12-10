@@ -47,5 +47,5 @@
     (test-success "8. learning the last language in the list" eq? learning? '("Haskell" ("Scheme" "Clojure" "Haskell")) #t)
     (test-success "8. not learning a language" eq? learning? '("Cobol" ("Scheme" "Clojure" "Haskell")) #f)))
 
-(run-with-cli "tracks-on-tracks-on-tracks.scm"
+(run-tasks-with-cli "tracks-on-tracks-on-tracks.scm"
               (list task-1 task-2 task-3 task-4 task-5 task-6 task-7 task-8))

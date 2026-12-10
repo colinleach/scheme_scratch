@@ -38,4 +38,4 @@
     (test-success "5. beyond the highest bit" eq? bit-on? '(#b1010 10) #f)
     (test-success "5. zero has no bits on" eq? bit-on? '(0 0) #f)))
 
-(run-with-cli "secrets.scm" (list task-1 task-2 task-3 task-4 task-5))
+(run-tasks-with-cli "secrets.scm" (list task-1 task-2 task-3 task-4 task-5))

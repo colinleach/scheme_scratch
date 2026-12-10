@@ -31,4 +31,4 @@
     (test-success "3. ten more terms" close-to? pipers-pi '(10) 3.1411060216013778)
     (test-success "3. close to pi" close-to? pipers-pi '(50) 3.141592653589793)))
 
-(run-with-cli "pipers-pie.scm" (list task-1 task-2 task-3))
+(run-tasks-with-cli "pipers-pie.scm" (list task-1 task-2 task-3))

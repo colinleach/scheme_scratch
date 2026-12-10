@@ -42,4 +42,4 @@
     (test-success "6. fix a longer list" equal? fix-counts '((3 8 1 5 0 2)) '(4 9 2 6 1 3))
     (test-success "6. fix an empty list" equal? fix-counts '(()) '())))
 
-(run-with-cli "bird-count.scm" (list task-1 task-2 task-3 task-4 task-5 task-6))
+(run-tasks-with-cli "bird-count.scm" (list task-1 task-2 task-3 task-4 task-5 task-6))

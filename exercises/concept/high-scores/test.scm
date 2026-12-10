@@ -167,4 +167,4 @@
                   (lambda () (players (new-table)))
                   '() '())))
 
-(run-with-cli "high-scores.scm" (list task-1 task-2 task-3 task-4 task-5 task-6 task-7))
+(run-tasks-with-cli "high-scores.scm" (list task-1 task-2 task-3 task-4 task-5 task-6 task-7))

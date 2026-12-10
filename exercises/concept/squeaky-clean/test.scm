@@ -41,4 +41,4 @@
     (test-success "6. everything together" equal? clean '("9 cAbcĐ😀ω") "c-abc-đ😀?")
     (test-success "6. the example from the instructions" equal? clean '("  a2b Cd-ω😀  ") "ab-cd_?😀")))
 
-(run-with-cli "squeaky-clean.scm" (list task-1 task-2 task-3 task-4 task-5 task-6))
+(run-tasks-with-cli "squeaky-clean.scm" (list task-1 task-2 task-3 task-4 task-5 task-6))

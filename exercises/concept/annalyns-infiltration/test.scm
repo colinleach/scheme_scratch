@@ -43,4 +43,4 @@
     (test-success "4. knight, archer and prisoner asleep, dog present" eq? can-free-prisoner? '(#f #f #f #t) #t)
     (test-success "4. knight, archer and prisoner asleep, no dog" eq? can-free-prisoner? '(#f #f #f #f) #f)))
 
-(run-with-cli "annalyns-infiltration.scm" (list task-1 task-2 task-3 task-4))
+(run-tasks-with-cli "annalyns-infiltration.scm" (list task-1 task-2 task-3 task-4))

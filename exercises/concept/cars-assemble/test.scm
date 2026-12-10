@@ -35,4 +35,4 @@
     (test-success "3. working items per minute for speed 9" approx? working-items-per-minute '(9) 26.52)
     (test-success "3. working items per minute for speed 10" approx? working-items-per-minute '(10) 28.3616666667)))
 
-(run-with-cli "cars-assemble.scm" (list task-1 task-2 task-3))
+(run-tasks-with-cli "cars-assemble.scm" (list task-1 task-2 task-3))

@@ -54,7 +54,8 @@ In `exercises/concept/<slug>/`:
 - `test.scm`: start with `(load "test-util.ss")`.
   Define one suite per task, `task-1`, `task-2`, ..., each a quasiquoted list of `test-success` / `test-error` forms.
   Start each description with the task number, as in `"2. preparation time for two layers"`.
-  End with `(run-with-cli "<slug>.scm" (list task-1 task-2 ...))`.
+  End with `(run-tasks-with-cli "<slug>.scm" (list task-1 task-2 ...))`.
+  Use `run-tasks-with-cli`, not the `run-with-cli` of practice exercises: it numbers the suites from 1, so that the website can match each result to its task.
   To test a top-level value rather than a procedure, pass it as the procedure with `'()` as the arguments.
   Aim for 3 or more tests per task, including edge cases from the instructions.
 - `.docs/introduction.md.tpl`: exactly these lines, which pull in the concept's `introduction.md`:

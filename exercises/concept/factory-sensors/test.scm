@@ -141,4 +141,4 @@
                                'no-exception))
                   '() '(humidity-too-high sensor-broken))))
 
-(run-with-cli "factory-sensors.scm" (list task-1 task-2 task-3 task-4))
+(run-tasks-with-cli "factory-sensors.scm" (list task-1 task-2 task-3 task-4))

@@ -36,4 +36,4 @@
     (test-success "5. long format of error" equal? long-format '("3:Invalid operation") "[ERROR]: Invalid operation")
     (test-success "5. long format keeps a colon in the message" equal? long-format '("2:Low memory: 5% free") "[WARNING]: Low memory: 5% free")))
 
-(run-with-cli "log-levels.scm" (list task-1 task-2 task-3 task-4 task-5))
+(run-tasks-with-cli "log-levels.scm" (list task-1 task-2 task-3 task-4 task-5))

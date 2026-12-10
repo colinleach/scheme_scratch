@@ -23,4 +23,4 @@
     (test-success "4. total working time for three layers, 20 minutes in oven" = total-working-time '(3 20) 26)
     (test-success "4. total working time for four layers, 8 minutes in oven" = total-working-time '(4 8) 16)))
 
-(run-with-cli "lasagna.scm" (list task-1 task-2 task-3 task-4))
+(run-tasks-with-cli "lasagna.scm" (list task-1 task-2 task-3 task-4))

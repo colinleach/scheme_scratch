@@ -88,4 +88,4 @@
                 (run-macro '(signal-case 2 (1 'red) (2 'amber)))
                 '())))
 
-(run-with-cli "signal-stencils.scm" (list task-1 task-2 task-3 task-4))
+(run-tasks-with-cli "signal-stencils.scm" (list task-1 task-2 task-3 task-4))
