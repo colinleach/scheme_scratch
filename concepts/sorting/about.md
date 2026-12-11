@@ -127,7 +127,9 @@ Guile's [own sorting procedures][ref-guile-sorting] also include `sort!`, `stabl
 ## How fast is sorting?
 
 Sorting n elements takes time in proportion to n log n, and calls the comparison procedure about that many times.
+
 A slow comparison procedure, such as one that recomputes a key each time, can make the whole sort slow.
+
 For an expensive key, compute it once for each element, sort pairs of key and element, then take the elements back out with `map`.
 
 ## Further reading
