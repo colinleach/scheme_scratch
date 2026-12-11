@@ -4,6 +4,7 @@ Things go wrong in every program: a file is missing, a sensor gives a reading th
 Like most languages, Scheme can *raise* an [exception][wiki-exception] to stop the normal flow of the program, and *handle* it somewhere further out, to recover or report the problem.
 
 In Python or Java, this is `raise` or `throw` with `try` and `except` or `catch`.
+
 In R6RS Scheme, it is `raise` and its relatives, with `guard`.
 
 ## Raising an error
@@ -162,7 +163,13 @@ A record, from the [Records concept][concept-records], can carry as much informa
 ```
 
 A record raised in this way is not a condition, so `condition?` and `error?` are `#f` for it, and the predicates and accessors above do not apply.
-If nothing catches it, the report is less helpful than for a condition: Guile says ``Throw to key `%exception'``, and Chez Scheme says `Exception occurred with non-condition value`, each followed by the value.
+
+If nothing catches it, the report is less helpful than for a condition:
+
+- Guile says ``Throw to key `%exception'``.
+- Chez Scheme says `Exception occurred with non-condition value`.
+
+Each message is followed by the value.
 
 R6RS also has `define-condition-type`, for making new kinds of condition that work with `error?` and the other predicates, and `condition`, for combining several conditions into one.
 Most programs do not need them.
@@ -170,7 +177,9 @@ Most programs do not need them.
 ## Handlers that continue
 
 `guard` stops the code that raised the exception, and continues after the `guard`.
+
 R6RS also has `with-exception-handler`, which calls a handler procedure *where* the exception was raised.
+
 With `raise-continuable`, the handler's result becomes the value of the `raise-continuable` call, and the code carries on:
 
 ```scheme
@@ -180,7 +189,7 @@ With `raise-continuable`, the handler's result becomes the value of the `raise-c
 ; => 11
 ```
 
-It takes two procedures, written with `lambda` from the [Lambda concept][concept-lambda].
+`with-exception-handler` takes two procedures, written with `lambda` from the [Lambda concept][concept-lambda].
 After a plain `raise`, the handler must not return; if it does, a second exception is raised.
 For most programs, `guard` is simpler.
 

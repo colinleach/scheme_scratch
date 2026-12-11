@@ -5,7 +5,7 @@ It is Scheme's version of a `struct` in C, or of a simple class with only data i
 
 A list can also hold several values, but a record has advantages:
 
-- it is a new *type*, with its own predicate, so a coach cannot be mistaken for a list or a string;
+- it is a new *type*, with its own predicate, so a `coach` record (as below) cannot be mistaken for a list or a string;
 - its fields are known in advance, and each has a name, and its own procedure to read it, rather than a position in a list;
 - a misspelled field name is an unbound variable, so the mistake is reported straight away.
 
