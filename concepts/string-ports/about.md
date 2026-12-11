@@ -196,7 +196,7 @@ Each returns the end-of-file object when there is nothing left to read.
 
 ### `format`
 
-`format` fills in a template string, like `printf` in C or f-strings in Python:
+[`format`][ref-guile-format] fills in a template string, like `printf` in C or f-strings in Python:
 
 ```scheme
 (format #f "The value ~a quarter: ~s~%" "last" "x")
@@ -206,13 +206,15 @@ Each returns the end-of-file object when there is nothing left to read.
 `~a` inserts a value as `display` would, `~s` as `write` would, and `~%` is a newline.
 With `#f` as its first argument, `format` returns a string; with `#t`, it prints to the current output port; and with a port, it writes to that port.
 
-`format` works in both Guile and Chez Scheme, but it is not part of R6RS.
+`format` works in both Guile and [Chez Scheme][ref-chez-format], but it is not part of R6RS.
 Guile's built-in `format` handles only the simplest directives, and the full version needs `(use-modules (ice-9 format))`.
 
 ### Other procedures
 
 Guile and Chez Scheme both have `with-output-to-string`, which takes a procedure of no arguments, and returns as a string everything that procedure printed to the current output port.
+
 Both also have `open-output-string` and `get-output-string`, much like `open-string-output-port`, but Guile's `get-output-string` returns everything written so far, while Chez Scheme's empties the port, as the R6RS procedure does.
+
 None of these are part of R6RS.
 
 R6RS also has ports for files, such as `open-file-input-port`, and *binary* ports, which read and write bytes rather than characters.
@@ -231,6 +233,7 @@ R6RS also has ports for files, such as `open-file-input-port`, and *binary* port
 [ref-guile-rnrs-ports]: https://www.gnu.org/software/guile/manual/html_node/rnrs-io-ports.html
 [ref-guile-string-ports]: https://www.gnu.org/software/guile/manual/html_node/String-Ports.html
 [ref-guile-format]: https://www.gnu.org/software/guile/manual/html_node/Formatted-Output.html
+[ref-chez-format]: https://cisco.github.io/ChezScheme/csug9.5/io.html#./io:h13
 [web-tspl-string-ports]: https://www.scheme.com/tspl4/io.html#./io:h4
 [web-tspl-output]: https://www.scheme.com/tspl4/io.html#./io:h8
 [wiki-serialization]: https://en.wikipedia.org/wiki/Serialization
