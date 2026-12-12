@@ -39,7 +39,7 @@ Decisions marked ✅ in `LEARNING_PATH_ROADMAP.md` are built, and reversing one 
   - `bin/configlet lint` accepts a concept that no exercise teaches.
   - No exercise can list a docs-only concept as a prerequisite, since none teaches it.
     So `reporting-for-duty` doesn't depend on `multiple-values`, and uses `call-with-string-output-port` rather than `open-string-output-port`, which returns two values.
-    `signal-stencils` lists only `lambda`, although the roadmap suggests `quasiquote` too.
+    `signal-stencils` lists only `equality`, although the roadmap suggests `quasiquote` too.
   - The flowchart doesn't draw docs-only concepts.
 - **Decided by**: Maintainer.
 
@@ -54,6 +54,19 @@ Decisions marked ✅ in `LEARNING_PATH_ROADMAP.md` are built, and reversing one 
 
 - **Decision**: every exercise adapts an existing Exercism exercise, preferring Julia and R, so every story already has an icon.
   `forked_from` in each `.meta/config.json` names the source.
+- **Decided by**: Maintainer.
+
+### S6. A taller, narrower concept tree
+
+- **Decision**: the prerequisites were redrawn on 2026-12-12, so that the core concepts come one after another, and no arrows cross in the flowchart.
+  `lists` needs `conditionals` and `numbers`; `recursion`, `strings` and `let` each need `lists`; `lambda` needs all three; `tail-recursion`, `higher-order-procedures` and `symbols` each need `lambda`; and `chars` needs those three.
+  Most later concepts then hang from `chars`, and `macros` from `equality`.
+- **Why**: a learner meets the concepts in a clearer order, with some prioritization of what the maintainer wants students to know first.
+- **Check**: every exercise kept, up its new prerequisite chain, every concept it listed before, so no exercise or introduction relies on a concept it no longer has.
+  `config.json` lists only the direct prerequisites, which are the flowchart's arrows.
+- **Cost**: some exercises list a prerequisite they do not use, only to set the order; each `design.md` says which.
+  Concepts such as `symbols` and `chars` come later, so learners wait longer for them.
+- **Reverse by**: restoring the prerequisites in the roadmap and `config.json` from git history, and regenerating the flowchart.
 - **Decided by**: Maintainer.
 
 ## Portability
@@ -199,13 +212,13 @@ New tasks, added so that the exercise practises something from the concept's **T
 - `coordinate-transformation`: coordinates are lists, since vectors come later.
 - `factory-sensors`: Julia's `nothing` is `#f`; Julia's `ArgumentError` and `DomainError` become an assertion violation and an error; checks return `#t` rather than writing log messages.
 - `secrets`: every value is non-negative, since R6RS integers have no fixed size and there is no logical shift; Julia's negative 32-bit test value becomes its unsigned form, `2150633639`, with the same expected result.
-- `reporting-for-duty`: `display`, `write` and `newline` replace Common Lisp's `format` directives, and the tests use numbers, lists, strings and booleans rather than symbols, which aren't a prerequisite.
+- `reporting-for-duty`: `display`, `write` and `newline` replace Common Lisp's `format` directives, and the tests use numbers, lists, strings and booleans rather than symbols, which were not a prerequisite when it was written.
 - **Decided by**: Proposed, except where marked.
 
 ### E4. Prerequisites added beyond the roadmap's first plan
 
-- `factory-sensors` (errors) needs `let`, for `machine-monitor`.
-- `elyses-enchantments` (vectors) needs `higher-order-procedures` (Maintainer).
+- `factory-sensors` (errors) needs `let`, for `machine-monitor`; since S6, it is up the chain through `records`.
+- `elyses-enchantments` (vectors) needs `higher-order-procedures` (Maintainer); since S6, it is up the chain through `chars`.
 - `ordering-ordeal` (sorting) needs `vectors` and `association-lists` (Maintainer).
 - **Decided by**: Proposed, except where marked.
 

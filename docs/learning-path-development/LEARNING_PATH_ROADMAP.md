@@ -24,6 +24,9 @@ The `add-concept` and `add-concept-exercise` skills read it.
   So neither exercise can rely on the other's concept.
 - **Strings without search (decided, 2026-12-06)**: R6RS has no procedure to search inside a string (`string-contains` and `string-index` are Guile-only, and unbound in Chez).
   The `strings` exercise is adapted so that text is found by comparing the start of a line with `string=?`, and at positions worked out from `string-length`, rather than by searching.
+- **A taller, narrower tree (decided, 2026-12-12)**: the user redrew the tree so that the core concepts come one after another, and the arrows do not cross.
+  `strings`, `let` and `symbols` now come later (`symbols` after `lambda`), and `chars` needs `symbols`, `higher-order-procedures` and `tail-recursion`; most later concepts hang from `chars`.
+  Each exercise kept every concept it relied on up its prerequisite chain; the **Prerequisites** lines list only the direct ones.
 
 ## Concepts
 
@@ -58,7 +61,7 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 
 ### `lists` ✅
 
-- **Prerequisites**: `conditionals`
+- **Prerequisites**: `conditionals`, `numbers`
 - **Teaches**: Pairs and proper lists, `cons`, `car` and `cdr` (and `cadr`), `list`, quoted list literals such as `'(1 2 3)`, the empty list `'()`, `null?` and `pair?`, `length`, `append`, `reverse`, `list-ref` and `member`.
 - **Concept Exercise**: *Tracks on Tracks on Tracks* (`tracks-on-tracks-on-tracks`, existing story, from `elm` and `clojure`): build and query a list of programming languages.
 - **Note**: Quoting is introduced here only for list literals; `symbols` covers it properly.
@@ -71,37 +74,31 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 
 ### `strings` ✅
 
-- **Prerequisites**: `conditionals`
+- **Prerequisites**: `lists`
 - **Teaches**: String literals and escapes, `string-length`, `string-ref`, `substring`, `string-append`, `string=?` and `string<?`, `string-upcase` and `string-downcase`, and `number->string` and `string->number`.
 - **Concept Exercise**: *Log Levels* (`log-levels`, existing story, from `julia/log-levels`, adapted): extract the level and message from log lines, and convert them to and from a short format with numeric levels.
 - **Note**: R6RS has no string search, so the level is found by comparing the start of the line with each level, and the message by its position, worked out from `string-length`. `string-ref`, `string<?` and escapes are in `about.md` only.
 
-### `symbols` ✅
-
-- **Prerequisites**: `lists`, `strings`
-- **Teaches**: Symbols, `quote` and `'`, `symbol?`, `symbol->string` and `string->symbol`, and comparing symbols with `eq?`.
-- **Concept Exercise**: *Port of Palermo* (`port-palermo`, existing story, from `ruby/port-palermo`, plus two new tasks): turn port names into symbol identifiers, find each ship's cargo and terminal, and check identifiers with `symbol?`.
-
-### `chars` ✅
-
-- **Prerequisites**: `strings`, `recursion`
-- **Teaches**: Character literals such as `#\a` and `#\space`, `char=?` and `char<?`, `char-alphabetic?`, `char-numeric?` and `char-whitespace?`, `char-upcase` and `char-downcase`, `char->integer` and `integer->char`, and `string->list` and `list->string`.
-- **Concept Exercise**: *Squeaky Clean* (`squeaky-clean`, existing story, from `julia/squeaky-clean`): clean up identifiers character by character.
-- **Note**: Code points (`char->integer` and `integer->char`) are in `about.md` only, since the exercise doesn't need them.
-
 ### `let` ✅
 
-- **Prerequisites**: `numbers`
+- **Prerequisites**: `lists`
 - **Teaches**: Local bindings with `let` and `let*`, internal `define`, and scope.
 - **Concept Exercise**: *Mario's Marvellous Lasagna* (`marios-marvellous-lasagna`, existing story, from `elm/marios-marvellous-lasagna`): the remaining cooking time with `let`, the sauce left over with `let*`, and the cost of the shopping with an internal helper.
 - **Note**: The Elm exercise has only one task, so tasks 2 and 3 are new, one for `let*` and one for internal `define`.
 
 ### `lambda` ✅
 
-- **Prerequisites**: `let`, `lists`
+- **Prerequisites**: `let`, `recursion`, `strings`
 - **Teaches**: Anonymous procedures with `lambda`, procedures as values, procedures that return procedures, and closures.
 - **Concept Exercise**: *Coordinate Transformation* (`coordinate-transformation`, existing story, from `clojure/coordinate-transformation`): build, compose and bound transformation procedures.
 - **Note**: Clojure's task 4 memoizes a transformation, which needs mutation, so it is replaced by `bounded-transform`, which keeps points on a canvas.
+
+### `tail-recursion` ✅
+
+- **Prerequisites**: `lambda`
+- **Teaches**: Tail calls, accumulator arguments, named `let`, and `do`.
+- **Concept Exercise**: *Piper's Pie* (`pipers-pie`, existing story, from `elm/pipers-pie`): factorials and series computed with tail-recursive loops.
+- **Note**: The exercise practises accumulators and named `let`; `do` is in `about.md` only. The tests can't tell a tail-recursive solution from a plain recursive one.
 
 ### `higher-order-procedures` ✅
 
@@ -111,16 +108,22 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Note**: Julia's tasks use dictionaries and a matrix, but `association-lists` and `vectors` come later, so the Scheme exercise holds customers and ratings in plain lists.
   A fifth task, `cheese-scores` (column sums with `apply` or `fold-left`), is added, since Julia's four tasks don't use a fold.
 
-### `tail-recursion` ✅
+### `symbols` ✅
 
-- **Prerequisites**: `recursion`, `let`
-- **Teaches**: Tail calls, accumulator arguments, named `let`, and `do`.
-- **Concept Exercise**: *Piper's Pie* (`pipers-pie`, existing story, from `elm/pipers-pie`): factorials and series computed with tail-recursive loops.
-- **Note**: The exercise practises accumulators and named `let`; `do` is in `about.md` only. The tests can't tell a tail-recursive solution from a plain recursive one.
+- **Prerequisites**: `lambda`
+- **Teaches**: Symbols, `quote` and `'`, `symbol?`, `symbol->string` and `string->symbol`, and comparing symbols with `eq?`.
+- **Concept Exercise**: *Port of Palermo* (`port-palermo`, existing story, from `ruby/port-palermo`, plus two new tasks): turn port names into symbol identifiers, find each ship's cargo and terminal, and check identifiers with `symbol?`.
+
+### `chars` ✅
+
+- **Prerequisites**: `symbols`, `higher-order-procedures`, `tail-recursion`
+- **Teaches**: Character literals such as `#\a` and `#\space`, `char=?` and `char<?`, `char-alphabetic?`, `char-numeric?` and `char-whitespace?`, `char-upcase` and `char-downcase`, `char->integer` and `integer->char`, and `string->list` and `list->string`.
+- **Concept Exercise**: *Squeaky Clean* (`squeaky-clean`, existing story, from `julia/squeaky-clean`): clean up identifiers character by character.
+- **Note**: Code points (`char->integer` and `integer->char`) are in `about.md` only, since the exercise doesn't need them.
 
 ### `association-lists` ✅
 
-- **Prerequisites**: `symbols`, `higher-order-procedures`
+- **Prerequisites**: `chars`
 - **Teaches**: Dotted pairs, association lists, `assq`, `assv` and `assoc`, and updating by building a new list.
 - **Concept Exercise**: *Inventory Management* (`inventory-management`, existing story, from `julia/inventory-management`): count, update and remove items in an inventory held as an alist.
 - **Note**: Items are symbols, so `assq` is the natural lookup. Julia's task 5 sorts the items, but sorting isn't taught yet, so the tests accept entries in any order.
@@ -135,21 +138,28 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 
 ### `vectors` ✅
 
-- **Prerequisites**: `lists`, `tail-recursion`, `higher-order-procedures`
+- **Prerequisites**: `chars`
 - **Teaches**: Vector literals, `make-vector`, `vector-ref`, `vector-set!`, `vector-length`, `vector->list` and `list->vector`, `vector-map` and `vector-for-each`.
 - **Concept Exercise**: *Elyse's Enchantments* (`elyses-enchantments`, existing story, from `julia/elyses-enchantments`; the R version has the same tasks): manage a stack of cards, with seven tasks: `get-card`, `set-card!`, `make-stack`, `enchant`, `swap-top-and-bottom!`, `find-card` and `stack-total`.
-- **Note**: Julia's tasks mostly insert and remove cards, but R6RS vectors have a fixed length, so the user chose on 2026-12-07 to keep the story and tasks 1 and 2, and replace the rest with tasks that suit vectors (`vector-length`, `make-vector`, `vector-map`, swapping with `vector-set!`, converting to a list). `higher-order-procedures` is a prerequisite because `vector-map` and `vector-for-each` take procedures.
+- **Note**: Julia's tasks mostly insert and remove cards, but R6RS vectors have a fixed length, so the user chose on 2026-12-07 to keep the story and tasks 1 and 2, and replace the rest with tasks that suit vectors (`vector-length`, `make-vector`, `vector-map`, swapping with `vector-set!`, converting to a list). `higher-order-procedures` must be up the prerequisite chain (it is, through `chars`), because `vector-map` and `vector-for-each` take procedures.
+
+### `sorting` ✅
+
+- **Prerequisites**: `vectors`, `association-lists`
+- **Teaches**: `list-sort` and `vector-sort` from R6RS, with custom comparison procedures.
+- **Concept Exercise**: *Ordering Ordeal* (`ordering-ordeal`, existing story, from `julia/ordering-ordeal`).
+- **Decision**: the user chose to adapt the story to Scheme rather than follow Julia's sort permutations (`sortperm`), which R6RS lacks: the tasks sort quantities with `list-sort`, a vector in place with `vector-sort!`, and `(customer . quantity)` orders with a custom comparison. `vectors` and `association-lists` (for pairs) were added as prerequisites.
 
 ### `equality` ✅
 
-- **Prerequisites**: `chars`, `symbols`, `vectors`
+- **Prerequisites**: `vectors`
 - **Teaches**: `eq?`, `eqv?` and `equal?`, and the type-specific `=`, `char=?` and `string=?`.
 - **Concept Exercise**: *Key Comparison* (`key-comparison`, existing story, from `common-lisp/key-comparison`): a key (predicate) for each room of a maze.
 - **Note**: Scheme has no `equalp`, so the keys that ignore case or exactness inside pairs and vectors combine `char-ci=?`, `=` and `for-all`. Pairs are explained in the introduction, since `association-lists` is not a prerequisite.
 
 ### `records` ✅
 
-- **Prerequisites**: `symbols`, `conditionals`
+- **Prerequisites**: `chars`
 - **Teaches**: R6RS `define-record-type` with `fields`, `mutable` fields, constructors, predicates, accessors and mutators.
 - **Concept Exercise**: *Bandwagoner* (`bandwagoner`, existing story, from `fsharp/bandwagoner`): model sports teams and their coaches.
 - **Decision**: the user chose the F# version over Elm's, and a team's coach is replaced in place with a mutator (`replace-coach!`), so that mutable fields are practised.
@@ -157,28 +167,21 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 
 ### `errors` ✅
 
-- **Prerequisites**: `records`, `let`
+- **Prerequisites**: `records`
 - **Teaches**: `error`, `assertion-violation`, `raise`, `assert`, `guard`, and conditions with `error?`, `assertion-violation?`, `condition-message`, `condition-who` and `condition-irritants`.
 - **Concept Exercise**: *Factory Sensors* (`factory-sensors`, existing story, from `julia/factory-sensors`).
-- **Note**: Julia's log messages are dropped: checks return `#t`, and the `machine-error` record carries the problems as symbols. `let` was added as a prerequisite so that `machine-monitor` can name both problems before deciding whether to raise.
+- **Note**: Julia's log messages are dropped: checks return `#t`, and the `machine-error` record carries the problems as symbols. `machine-monitor` names both problems with `let` before deciding whether to raise; `let` is up the prerequisite chain through `records`.
 
 ### `rational-numbers` ✅
 
-- **Prerequisites**: `numbers`, `higher-order-procedures`
+- **Prerequisites**: `higher-order-procedures`
 - **Teaches**: Exact fractions as Scheme's default, `numerator` and `denominator`, `exact` and `inexact` on fractions, and `rationalize`.
 - **Concept Exercise**: *Problematic Probabilities* (`problematic-probabilities`, existing story, from `julia/problematic-probabilities`).
 - **Note**: Julia's `rationalize` task is renamed `success-ratios`, since `rationalize` is an R6RS procedure; a new task 5, `simplest-ratio`, practises `rationalize`.
 
-### `sorting` ✅
-
-- **Prerequisites**: `higher-order-procedures`, `vectors`, `association-lists`
-- **Teaches**: `list-sort` and `vector-sort` from R6RS, with custom comparison procedures.
-- **Concept Exercise**: *Ordering Ordeal* (`ordering-ordeal`, existing story, from `julia/ordering-ordeal`).
-- **Decision**: the user chose to adapt the story to Scheme rather than follow Julia's sort permutations (`sortperm`), which R6RS lacks: the tasks sort quantities with `list-sort`, a vector in place with `vector-sort!`, and `(customer . quantity)` orders with a custom comparison. `vectors` and `association-lists` (for pairs) were added as prerequisites.
-
 ### `bitwise-operations` ✅
 
-- **Prerequisites**: `numbers`, `conditionals`
+- **Prerequisites**: `higher-order-procedures`
 - **Teaches**: `bitwise-and`, `bitwise-ior`, `bitwise-xor`, `bitwise-not`, `bitwise-arithmetic-shift-left` and `-right`, and `bitwise-bit-set?`.
 - **Concept Exercise**: *Secrets* (`secrets`, existing story, from `julia/secrets`).
 - **Note**: every value is non-negative, since R6RS integers have no fixed size and no logical shift; a new task 5, `bit-on?`, practises `bitwise-bit-set?`.
@@ -192,7 +195,7 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 
 ### `string-ports` ✅
 
-- **Prerequisites**: `strings`, `higher-order-procedures`
+- **Prerequisites**: `chars`
 - **Teaches**: output to a port with `display`, `write` and `newline`; string output ports with `call-with-string-output-port` and `open-string-output-port`; string input ports with `open-string-input-port` and `read`; and the difference between `display` and `write`.
 - **Concept Exercise**: *Reporting for Duty* (`reporting-for-duty`, existing story, from `common-lisp/reporting-for-duty`): build report lines as strings, write them to a port passed as an argument, and write them in a form that `read` can read back; a new task 4 reads such a report back with `read`.
 - **Note**: `format` works in both Guile and Chez but is not R6RS, so it stays in `about.md`. R6RS leaves the order in which arguments are evaluated unspecified, and Chez evaluates `(list (read port) (read port) (read port))` out of order, giving `(2 3 1)`, so reads from a port must be sequenced with `let*`. `open-string-output-port` returns two values, but `multiple-values` is docs only and can't be a prerequisite, so the exercise uses `call-with-string-output-port`.
@@ -206,10 +209,10 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 
 ### `macros` ✅
 
-- **Prerequisites**: `lambda`, `quasiquote`, `symbols`
+- **Prerequisites**: `equality`, `quasiquote`
 - **Teaches**: `define-syntax` with `syntax-rules`: patterns, templates, ellipses (`...`), literals, recursive macros, and hygiene; when to write a macro rather than a procedure.
 - **Concept Exercise**: *Signal Stencils* (`signal-stencils`, existing story, from `factor/signal-stencils`): `twice` evaluates an expression twice, `collect` evaluates a body for each of several values, `chain` threads a value through steps (recursive), and `signal-case` chooses a result by a numeric code (literals and hygiene).
-- **Note**: `quasiquote` is docs only, so the exercise lists only `lambda` and `symbols` as prerequisites, and doesn't need quasiquote; `symbols`, which `quasiquote` itself needs, is listed directly, since the introduction and task 4 use symbols. Factor's `repeat-quot` needs a literal count, which `syntax-rules` can't count with, so it is dropped; `signal-case` is new. `syntax-case` (hygienic, but able to break hygiene on purpose) and Guile's non-hygienic `define-macro` belong in `about.md` only.
+- **Note**: `quasiquote` is docs only, so the exercise lists only `equality` as a prerequisite, and doesn't need quasiquote; `lambda` and `symbols`, which the introduction and task 4 use, are up the chain through `equality`. Factor's `repeat-quot` needs a literal count, which `syntax-rules` can't count with, so it is dropped; `signal-case` is new. `syntax-case` (hygienic, but able to break hygiene on purpose) and Guile's non-hygienic `define-macro` belong in `about.md` only.
 
 ## Later ideas
 

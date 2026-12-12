@@ -27,75 +27,68 @@ booleans --numbers--> numbers["currency-exchange"]
 style numbers fill:#0f0
 
 conditionals --lists--> lists["tracks-on-tracks-on-tracks"]
+numbers --lists--> lists["tracks-on-tracks-on-tracks"]
 style lists fill:#0f0
 
 lists --recursion--> recursion["bird-count"]
 style recursion fill:#0f0
 
-conditionals --strings--> strings["log-levels"]
+lists --strings--> strings["log-levels"]
 style strings fill:#0f0
 
-lists --symbols--> symbols["port-palermo"]
-strings --symbols--> symbols["port-palermo"]
-style symbols fill:#0f0
-
-strings --chars--> chars["squeaky-clean"]
-recursion --chars--> chars["squeaky-clean"]
-style chars fill:#0f0
-
-numbers --let--> let["marios-marvellous-lasagna"]
+lists --let--> let["marios-marvellous-lasagna"]
 style let fill:#0f0
 
 let --lambda--> lambda["coordinate-transformation"]
-lists --lambda--> lambda["coordinate-transformation"]
+recursion --lambda--> lambda["coordinate-transformation"]
+strings --lambda--> lambda["coordinate-transformation"]
 style lambda fill:#0f0
+
+lambda --tail-recursion--> tail-recursion["pipers-pie"]
+style tail-recursion fill:#0f0
 
 lambda --higher-order-procedures--> higher-order-procedures["cheese-club"]
 style higher-order-procedures fill:#0f0
 
-recursion --tail-recursion--> tail-recursion["pipers-pie"]
-let --tail-recursion--> tail-recursion["pipers-pie"]
-style tail-recursion fill:#0f0
+lambda --symbols--> symbols["port-palermo"]
+style symbols fill:#0f0
 
-symbols --association-lists--> association-lists["inventory-management"]
-higher-order-procedures --association-lists--> association-lists["inventory-management"]
+symbols --chars--> chars["squeaky-clean"]
+higher-order-procedures --chars--> chars["squeaky-clean"]
+tail-recursion --chars--> chars["squeaky-clean"]
+style chars fill:#0f0
+
+chars --association-lists--> association-lists["inventory-management"]
 style association-lists fill:#0f0
 
 association-lists --hash-tables--> hash-tables["high-score-board"]
 style hash-tables fill:#0f0
 
-tail-recursion --vectors--> vectors["elyses-enchantments"]
-higher-order-procedures --vectors--> vectors["elyses-enchantments"]
+chars --vectors--> vectors["elyses-enchantments"]
 style vectors fill:#0f0
-
-chars --equality--> equality["key-comparison"]
-symbols --equality--> equality["key-comparison"]
-vectors --equality--> equality["key-comparison"]
-style equality fill:#0f0
-
-symbols --records--> records["bandwagoner"]
-style records fill:#0f0
-
-records --errors--> errors["factory-sensors"]
-let --errors--> errors["factory-sensors"]
-style errors fill:#0f0
-
-higher-order-procedures --rational-numbers--> rational-numbers["problematic-probabilities"]
-style rational-numbers fill:#0f0
 
 vectors --sorting--> sorting["ordering-ordeal"]
 association-lists --sorting--> sorting["ordering-ordeal"]
 style sorting fill:#0f0
 
-numbers --bitwise-operations--> bitwise-operations["secrets"]
-conditionals --bitwise-operations--> bitwise-operations["secrets"]
+vectors --equality--> equality["key-comparison"]
+style equality fill:#0f0
+
+chars --records--> records["bandwagoner"]
+style records fill:#0f0
+
+records --errors--> errors["factory-sensors"]
+style errors fill:#0f0
+
+higher-order-procedures --rational-numbers--> rational-numbers["problematic-probabilities"]
+style rational-numbers fill:#0f0
+
+higher-order-procedures --bitwise-operations--> bitwise-operations["secrets"]
 style bitwise-operations fill:#0f0
 
-strings --string-ports--> string-ports["reporting-for-duty"]
-higher-order-procedures --string-ports--> string-ports["reporting-for-duty"]
+chars --string-ports--> string-ports["reporting-for-duty"]
 style string-ports fill:#0f0
 
-lambda --macros--> macros["signal-stencils"]
-symbols --macros--> macros["signal-stencils"]
+equality --macros--> macros["signal-stencils"]
 style macros fill:#0f0
 ```

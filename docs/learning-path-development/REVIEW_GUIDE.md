@@ -15,28 +15,28 @@ Every exercise has the status `wip` in `config.json`, and `status.concept_exerci
 | 2  | `booleans`               | `annalyns-infiltration`      | basics                                          | Julia                              |
 | 3  | `conditionals`           | `cars-assemble`              | booleans                                        | Julia                              |
 | 4  | `numbers`                | `currency-exchange`          | booleans                                        | Julia                              |
-| 5  | `lists`                  | `tracks-on-tracks-on-tracks` | conditionals                                    | Elm, Clojure                       |
+| 5  | `lists`                  | `tracks-on-tracks-on-tracks` | conditionals, numbers                           | Elm, Clojure                       |
 | 6  | `recursion`              | `bird-count`                 | lists                                           | Elixir                             |
-| 7  | `strings`                | `log-levels`                 | conditionals                                    | Julia                              |
-| 8  | `symbols`                | `port-palermo`               | lists, strings                                  | Ruby                               |
-| 9  | `chars`                  | `squeaky-clean`              | strings, recursion                              | Julia                              |
-| 10 | `let`                    | `marios-marvellous-lasagna`  | numbers                                         | Elm                                |
-| 11 | `lambda`                 | `coordinate-transformation`  | let, lists                                      | Clojure                            |
-| 12 | `higher-order-procedures` | `cheese-club`                | lambda                                          | Julia                              |
-| 13 | `tail-recursion`         | `pipers-pie`                 | recursion, let                                  | Elm                                |
-| 14 | `association-lists`      | `inventory-management`       | symbols, higher-order-procedures                 | Julia                              |
+| 7  | `strings`                | `log-levels`                 | lists                                           | Julia                              |
+| 8  | `let`                    | `marios-marvellous-lasagna`  | lists                                           | Elm                                |
+| 9  | `lambda`                 | `coordinate-transformation`  | let, recursion, strings                         | Clojure                            |
+| 10 | `tail-recursion`         | `pipers-pie`                 | lambda                                          | Elm                                |
+| 11 | `higher-order-procedures` | `cheese-club`                | lambda                                          | Julia                              |
+| 12 | `symbols`                | `port-palermo`               | lambda                                          | Ruby                               |
+| 13 | `chars`                  | `squeaky-clean`              | symbols, higher-order-procedures, tail-recursion | Julia                              |
+| 14 | `association-lists`      | `inventory-management`       | chars                                           | Julia                              |
 | 15 | `hash-tables`            | `high-score-board`           | association-lists                               | Common Lisp                        |
-| 16 | `vectors`                | `elyses-enchantments`        | lists, tail-recursion, higher-order-procedures   | Julia                              |
-| 17 | `equality`               | `key-comparison`             | chars, symbols, vectors                         | Common Lisp                        |
-| 18 | `records`                | `bandwagoner`                | symbols, conditionals                           | F#                                 |
-| 19 | `errors`                 | `factory-sensors`            | records, let                                    | Julia                              |
-| 20 | `rational-numbers`       | `problematic-probabilities`  | numbers, higher-order-procedures                 | Julia                              |
-| 21 | `sorting`                | `ordering-ordeal`            | higher-order-procedures, vectors, association-lists | Julia                           |
-| 22 | `bitwise-operations`     | `secrets`                    | numbers, conditionals                           | Julia                              |
+| 16 | `vectors`                | `elyses-enchantments`        | chars                                           | Julia                              |
+| 17 | `sorting`                | `ordering-ordeal`            | vectors, association-lists                      | Julia                              |
+| 18 | `equality`               | `key-comparison`             | vectors                                         | Common Lisp                        |
+| 19 | `records`                | `bandwagoner`                | chars                                           | F#                                 |
+| 20 | `errors`                 | `factory-sensors`            | records                                         | Julia                              |
+| 21 | `rational-numbers`       | `problematic-probabilities`  | higher-order-procedures                         | Julia                              |
+| 22 | `bitwise-operations`     | `secrets`                    | higher-order-procedures                         | Julia                              |
 | 23 | `multiple-values`        | none: docs only              | (let, lambda)                                   |                                    |
-| 24 | `string-ports`           | `reporting-for-duty`         | strings, higher-order-procedures                 | Common Lisp                        |
+| 24 | `string-ports`           | `reporting-for-duty`         | chars                                           | Common Lisp                        |
 | 25 | `quasiquote`             | none: docs only              | (symbols, lists)                                |                                    |
-| 26 | `macros`                 | `signal-stencils`            | lambda                                          | Factor                             |
+| 26 | `macros`                 | `signal-stencils`            | equality                                        | Factor                             |
 
 The prerequisites of docs-only concepts are only a suggested reading order, in brackets, since no exercise teaches those concepts.
 `flowchart.md` draws the same graph, without the arrows that a longer path already implies.
