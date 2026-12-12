@@ -34,20 +34,20 @@ The columns:
 | 5  | `lists`                  | `tracks-on-tracks-on-tracks` | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 15–16 fixed; exercise had no findings |
 | 6  | `recursion`              | `bird-count`                 | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 17–19 fixed; tests can't check that a solution recurses |
 | 7  | `strings`                | `log-levels`                 | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 20–22 fixed |
-| 8  | `symbols`                | `port-palermo`               | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 23–25 fixed; tests can't check that task 4 compares symbols |
-| 9  | `chars`                  | `squeaky-clean`              | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Finding 26 fixed; exercise had no findings |
-| 10 | `let`                    | `marios-marvellous-lasagna`  | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 27–29 fixed; tests can't check which form is used |
-| 11 | `lambda`                 | `coordinate-transformation`  | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 30–33 fixed |
-| 12 | `higher-order-procedures` | `cheese-club`                | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 34–39 fixed |
-| 13 | `tail-recursion`         | `pipers-pie`                 | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 40–42 fixed; tests can't check tail recursion |
+| 8  | `let`                    | `marios-marvellous-lasagna`  | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 27–29 fixed; tests can't check which form is used |
+| 9  | `lambda`                 | `coordinate-transformation`  | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 30–33 fixed |
+| 10 | `tail-recursion`         | `pipers-pie`                 | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 40–42 fixed; tests can't check tail recursion |
+| 11 | `higher-order-procedures` | `cheese-club`                | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 34–39 fixed |
+| 12 | `symbols`                | `port-palermo`               | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 23–25 fixed; tests can't check that task 4 compares symbols |
+| 13 | `chars`                  | `squeaky-clean`              | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Finding 26 fixed; exercise had no findings |
 | 14 | `association-lists`      | `inventory-management`       | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 43–46 fixed |
 | 15 | `hash-tables`            | `high-score-board`           | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 47–50 fixed |
 | 16 | `vectors`                | `elyses-enchantments`        | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 51–55 fixed |
-| 17 | `equality`               | `key-comparison`             | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 56–58 fixed |
-| 18 | `records`                | `bandwagoner`                | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | No findings |
-| 19 | `errors`                 | `factory-sensors`            | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Finding 59 fixed |
-| 20 | `rational-numbers`       | `problematic-probabilities`  | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Finding 60 fixed |
-| 21 | `sorting`                | `ordering-ordeal`            | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 61–62 fixed |
+| 17 | `sorting`                | `ordering-ordeal`            | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 61–62 fixed |
+| 18 | `equality`               | `key-comparison`             | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 56–58 fixed |
+| 19 | `records`                | `bandwagoner`                | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | No findings |
+| 20 | `errors`                 | `factory-sensors`            | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Finding 59 fixed |
+| 21 | `rational-numbers`       | `problematic-probabilities`  | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Finding 60 fixed |
 | 22 | `bitwise-operations`     | `secrets`                    | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Finding 63 fixed |
 | 23 | `multiple-values`        | none                         | ✅   | n/a      | n/a    | n/a  | AI review, 2026-12-08 | Findings 67–68 fixed; docs only |
 | 24 | `string-ports`           | `reporting-for-duty`         | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Finding 64 fixed |
@@ -58,7 +58,7 @@ The columns:
 
 | Item                                                               | Status | Reviewers | Notes |
 | ------------------------------------------------------------------ | ------ | --------- | ----- |
-| Syllabus order and prerequisites (`LEARNING_PATH_ROADMAP.md`, `flowchart.md`) | ⬜ | |       |
+| Syllabus order and prerequisites (`LEARNING_PATH_ROADMAP.md`, `flowchart.md`) | ⬜ | | Redrawn as a taller, narrower tree by the maintainer, 2026-12-12 (S6, upstream #461); every exercise keeps its earlier prerequisites up the new chain. The rows above follow the new order |
 | Links between concepts (`concept-` labels, `DECISIONS.md` C3)      | ⬜     |           | Unchecked until the track is published |
 | `test-util.ss`, identical in every exercise                        | ⬜     |           | Reports no per-task `task_id`; `process-condition` calls `condition-message` without checking `message-condition?`, so a Guile condition with no message (such as from the R6RS hashtable procedures) crashes the harness, and `--docker` writes nothing (finding 47) |
 | `REVIEW_GUIDE.md` and `DECISIONS.md`                               | ⬜     |           |       |
@@ -72,6 +72,7 @@ Tick each one once a reviewer agrees with it, or record a finding to change it.
 ### Syllabus
 
 - [x] **S2**: the order `numbers` and `booleans`, then `conditionals` (marked Maintainer, but provisional). Confirmed by the maintainer, 2026-12-07, after the AI review of the first four exercises. Replaced by the maintainer, 2026-12-09: `conditionals` now comes before `numbers`, and both depend only on `booleans`.
+- [x] **S6**: the taller, narrower concept tree. Decided by the maintainer, 2026-12-12.
 
 ### Tests and stubs
 
@@ -109,7 +110,7 @@ Tick each one once a reviewer agrees with it, or record a finding to change it.
 
 ### Prerequisites (E4)
 
-- [ ] `factory-sensors` needs `let`.
+- [ ] `factory-sensors` needs `let`, now up the chain through `records` (S6).
 
 ### `bandwagoner` (E5)
 
