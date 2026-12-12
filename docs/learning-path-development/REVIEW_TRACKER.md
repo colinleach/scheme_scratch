@@ -58,7 +58,7 @@ The columns:
 
 | Item                                                               | Status | Reviewers | Notes |
 | ------------------------------------------------------------------ | ------ | --------- | ----- |
-| Syllabus order and prerequisites (`LEARNING_PATH_ROADMAP.md`, `flowchart.md`) | ⬜ | | Redrawn as a taller, narrower tree by the maintainer, 2026-12-12 (S6, upstream #461); every exercise keeps its earlier prerequisites up the new chain. The rows above follow the new order |
+| Syllabus order and prerequisites (`LEARNING_PATH_ROADMAP.md`, `flowchart.md`) | ⬜ | | Redrawn as a taller, narrower tree by the maintainer, 2026-12-12 (S6, upstream #461); every exercise keeps its earlier prerequisites up the new chain. The rows above follow the new order. The maintainer checked the tree on the website (maintainer login), 2026-12-12: it matches |
 | Links between concepts (`concept-` labels, `DECISIONS.md` C3)      | ⬜     |           | Unchecked until the track is published |
 | `test-util.ss`, identical in every exercise                        | ⬜     |           | Reports no per-task `task_id`; `process-condition` calls `condition-message` without checking `message-condition?`, so a Guile condition with no message (such as from the R6RS hashtable procedures) crashes the harness, and `--docker` writes nothing (finding 47) |
 | `REVIEW_GUIDE.md` and `DECISIONS.md`                               | ⬜     |           |       |
