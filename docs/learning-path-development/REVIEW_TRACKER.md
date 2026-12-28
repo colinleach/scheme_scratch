@@ -35,7 +35,7 @@ The columns:
 | 6  | `recursion`              | `bird-count`                 | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 17–19 fixed; tests can't check that a solution recurses |
 | 7  | `strings`                | `log-levels`                 | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 20–22 fixed |
 | 8  | `let`                    | `marios-marvellous-lasagna`  | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 27–29 fixed; tests can't check which form is used |
-| 9  | `lambda`                 | `coordinate-transformation`  | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 30–33 fixed |
+| 9  | `lambda`                 | `coordinate-transformation`  | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 30–33 and 70 fixed |
 | 10 | `tail-recursion`         | `pipers-pie`                 | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 40–42 fixed; tests can't check tail recursion |
 | 11 | `higher-order-procedures` | `cheese-club`                | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 34–39 fixed |
 | 12 | `symbols`                | `port-palermo`               | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 23–25 fixed; tests can't check that task 4 compares symbols |
@@ -194,6 +194,7 @@ Record one finding per row, numbered in order.
 | 67 | `concepts/multiple-values/about.md:109` | taste | Two blank lines before the table. | AI review | fixed | One |
 | 68 | `concepts/multiple-values/about.md:150` | gap | The `apply values` example used symbols, which aren't up this concept's chain. | AI review | fixed | Now uses numbers |
 | 69 | `exercises/concept/tracks-on-tracks-on-tracks/.docs/hints.md:44` | taste | Task 8's hint said exactly how to get `#t` or `#f` from `member`, with an `if`, so students could not work it out themselves; `cond` and `not` also work. | Student | fixed | The hint now points to what `member` returns and to truth values; the same giveaway is removed from `concepts/lists/introduction.md` |
+| 70 | `concepts/lambda/introduction.md:58`, `about.md:139` | correction | Said a procedure keeps its bindings, then defined a closure as the procedure together with those bindings, so it was unclear whether the bindings are part of the procedure. | Student (upstream #445) | fixed | Now "a procedure that remembers names from the place where it was made" |
 
 ### Known before review
 
