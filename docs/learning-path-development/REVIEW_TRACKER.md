@@ -34,7 +34,7 @@ The columns:
 | 5  | `lists`                  | `tracks-on-tracks-on-tracks` | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 15–16 and 69 fixed |
 | 6  | `recursion`              | `bird-count`                 | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 17–19 fixed; tests can't check that a solution recurses |
 | 7  | `strings`                | `log-levels`                 | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 20–22 fixed |
-| 8  | `let`                    | `marios-marvellous-lasagna`  | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 27–29 fixed; tests can't check which form is used |
+| 8  | `let`                    | `marios-marvellous-lasagna`  | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 27–29 and 71 fixed; tests can't check which form is used |
 | 9  | `lambda`                 | `coordinate-transformation`  | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 30–33 and 70 fixed |
 | 10 | `tail-recursion`         | `pipers-pie`                 | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 40–42 fixed; tests can't check tail recursion |
 | 11 | `higher-order-procedures` | `cheese-club`                | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 34–39 fixed |
@@ -195,6 +195,7 @@ Record one finding per row, numbered in order.
 | 68 | `concepts/multiple-values/about.md:150` | gap | The `apply values` example used symbols, which aren't up this concept's chain. | AI review | fixed | Now uses numbers |
 | 69 | `exercises/concept/tracks-on-tracks-on-tracks/.docs/hints.md:44` | taste | Task 8's hint said exactly how to get `#t` or `#f` from `member`, with an `if`, so students could not work it out themselves; `cond` and `not` also work. | Student | fixed | The hint now points to what `member` returns and to truth values; the same giveaway is removed from `concepts/lists/introduction.md` |
 | 70 | `concepts/lambda/introduction.md:58`, `about.md:139` | correction | Said a procedure keeps its bindings, then defined a closure as the procedure together with those bindings, so it was unclear whether the bindings are part of the procedure. | Student (upstream #445) | fixed | Now "a procedure that remembers names from the place where it was made" |
+| 71 | `exercises/concept/marios-marvellous-lasagna/.docs/instructions.md:6` | gap | Every task can be solved with top-level definitions, and nothing said why to use the form asked for. | Student | fixed | Each task now gives its reason, and `concepts/let/introduction.md` says when to use each form. No task was added: the best candidate, a recursive maximum, would make `recursion` a prerequisite of `let` |
 
 ### Known before review
 
