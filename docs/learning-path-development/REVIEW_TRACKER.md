@@ -31,7 +31,7 @@ The columns:
 | 2  | `booleans`               | `annalyns-infiltration`      | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 10–11 fixed; exercise had no findings |
 | 3  | `conditionals`           | `cars-assemble`              | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 12–14 fixed; task 3 changed after the review, 2026-12-09 (S2) |
 | 4  | `numbers`                | `currency-exchange`          | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 6–9 fixed |
-| 5  | `lists`                  | `tracks-on-tracks-on-tracks` | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 15–16 fixed; exercise had no findings |
+| 5  | `lists`                  | `tracks-on-tracks-on-tracks` | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 15–16 and 69 fixed |
 | 6  | `recursion`              | `bird-count`                 | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 17–19 fixed; tests can't check that a solution recurses |
 | 7  | `strings`                | `log-levels`                 | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-07 | Findings 20–22 fixed |
 | 8  | `let`                    | `marios-marvellous-lasagna`  | ✅   | ✅       | ⬜     | ⬜   | AI review, 2026-12-08 | Findings 27–29 fixed; tests can't check which form is used |
@@ -193,6 +193,7 @@ Record one finding per row, numbered in order.
 | 66 | `concepts/macros/introduction.md:18` | gap | The introduction and task 4 use symbols, but `symbols` was up the chain only through docs-only `quasiquote`. | AI review | fixed | `symbols` added to the prerequisites in `config.json`, the roadmap and `design.md` |
 | 67 | `concepts/multiple-values/about.md:109` | taste | Two blank lines before the table. | AI review | fixed | One |
 | 68 | `concepts/multiple-values/about.md:150` | gap | The `apply values` example used symbols, which aren't up this concept's chain. | AI review | fixed | Now uses numbers |
+| 69 | `exercises/concept/tracks-on-tracks-on-tracks/.docs/hints.md:44` | taste | Task 8's hint said exactly how to get `#t` or `#f` from `member`, with an `if`, so students could not work it out themselves; `cond` and `not` also work. | Student | fixed | The hint now points to what `member` returns and to truth values; the same giveaway is removed from `concepts/lists/introduction.md` |
 
 ### Known before review
 
